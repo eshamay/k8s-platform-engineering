@@ -615,6 +615,12 @@ aux_links_new_tab: true
         lines = ["---", "layout: default", 'title: "Home"', "nav_order: 0",
                  'permalink: "/"', "---", "", f"# {self.cfg['title']}", "",
                  self.cfg["description"], ""]
+        # LOCAL PATCH (k8s-platform-engineering): optional "How these guides are made" explainer from
+        # the config key "home_about"; {repo_url} expands to the repository's web address.
+        about = self.cfg.get("home_about")
+        if about:
+            repo_url = f"https://{self.cfg['host']}/{self.cfg['owner']}/{self.cfg['repo']}"
+            lines += ["## How these guides are made", "", about.replace("{repo_url}", repo_url), ""]
         if (self.wiki / feat).is_dir():
             fp = self.pages_of(feat)
             grouped = sorted({self.group_of(f, feat) for f, _t in fp} - {None},

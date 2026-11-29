@@ -40,5 +40,6 @@
       "dir": "topics",
       "title": "Topics"
     }
-  ]
+  ],
+  "home_about": "These guides are written from a research wiki: a plain-markdown knowledge base of concept, entity, comparison, decision and finding pages built from primary sources such as documentation, design proposals and incident reports. Each guide teaches the design and architecture behind Kubernetes platform tooling and links to the wiki pages it relies on, which open in the repository. The wiki, its sources and the tools that build this site are in the [k8s-platform-engineering repository]({repo_url})."
 }
