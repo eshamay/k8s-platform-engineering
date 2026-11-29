@@ -14,14 +14,17 @@ const MD = (args && args.md) || '/tmp/diagram-opportunities.md'
 const SLUGS = (args && args.slugs) || []
 if (!SLUGS.length) throw new Error('args.slugs is required')
 
-const DOCS = {
-  1: 'k8s-platform-rampup/part-1-core-architectural-principles.md',
-  2: 'k8s-platform-rampup/part-2-krm-and-api-machinery.md',
-  3: 'k8s-platform-rampup/part-3-controller-and-operator-mechanics.md',
-  4: 'k8s-platform-rampup/part-4-platform-abstractions.md',
-  5: 'k8s-platform-rampup/part-5-platform-architecture-principles-and-operating-at-scale.md',
+// Documents by slug prefix: file is relative to outputs/; number is the figure-number prefix
+// ("3." gives Figure 3.1, Figure 3.2; "" gives Figure 1, Figure 2 for a stand-alone document).
+const DEFAULT_DOCS = {
+  p1: { file: 'k8s-platform-rampup/part-1-core-architectural-principles.md', number: '1.' },
+  p2: { file: 'k8s-platform-rampup/part-2-krm-and-api-machinery.md', number: '2.' },
+  p3: { file: 'k8s-platform-rampup/part-3-controller-and-operator-mechanics.md', number: '3.' },
+  p4: { file: 'k8s-platform-rampup/part-4-platform-abstractions.md', number: '4.' },
+  p5: { file: 'k8s-platform-rampup/part-5-platform-architecture-principles-and-operating-at-scale.md', number: '5.' },
 }
-const partOf = (slug) => Number(slug.slice(1, 2))
+const DOCS = Object.assign({}, DEFAULT_DOCS, (args && args.docs) || {})
+const prefixOf = (slug) => slug.split('-')[0]
 
 const RULES = `Figure rules (strict).
 - A figure shows DESIGN and STRUCTURE: components, flows, directions, ownership, stages, comparisons of how designs arrange the same responsibilities. It is a visual guide to the quoted text for a reader who knows Kubernetes but not this subject.
@@ -58,7 +61,7 @@ const REVIEW_SCHEMA = {
 const INSERT_SCHEMA = {
   type: 'object',
   properties: {
-    part: { type: 'number' },
+    part: { type: 'string' },
     inserted: { type: 'array', items: { type: 'object', properties: { slug: { type: 'string' }, number: { type: 'string' } }, required: ['slug', 'number'] } },
     lintErrors: { type: 'number' },
     problems: { type: 'string' },
@@ -67,10 +70,10 @@ const INSERT_SCHEMA = {
 }
 
 function designPrompt(slug, round, issues, prev) {
-  const part = partOf(slug)
+  const doc = DOCS[prefixOf(slug)]
   return `You are drawing one figure for a Kubernetes platform-engineering tutorial in the wiki at ${WIKI}. Figure slug: ${slug}. Read ${WIKI}/CLAUDE.md first.
 
-1. Read the opportunity for this slug in ${MD}: find the line "## ${slug}" and read until the next "## " heading. It gives the section, the kind of diagram, the diagram idea and the verbatim text that drives the figure. Then read the whole H2 section of ${WIKI}/outputs/${DOCS[part]} that contains that text, so the figure fits the surrounding explanation.
+1. Read the opportunity for this slug in ${MD}: find the line "## ${slug}" and read until the next "## " heading. It gives the section, the kind of diagram, the diagram idea and the verbatim text that drives the figure. Then read the whole H2 section of ${WIKI}/outputs/${doc.file} that contains that text, so the figure fits the surrounding explanation.
 2. Learn the generator: run python3 -I ${WIKI}/bin/figure_gen.py --help and read ${WIKI}/bin/figure_example.spec.json (a worked example spec).
 3. Write the spec to ${WIKI}/outputs/figures/${slug}.spec.json (with "slug": "${slug}", a "title", a descriptive "alt", and the elements; add a "legend" when arrows of different kinds appear).
 4. Generate and look: from ${WIKI} run python3 -I bin/figure_gen.py outputs/figures/${slug}.spec.json --out outputs/figures --preview, then view the preview PNG it prints with the Read tool. Fix every ERROR and WARN the checker reports, and fix anything you can see is wrong or hard to read: overlapping or clipped text, an arrow that runs through a box, crowded areas, labels that sit on lines. Repeat until the checker is clean and the picture is legible, at most four iterations.
@@ -82,7 +85,6 @@ Return: the spec path; a figure title in sentence case of at most nine words tha
 }
 
 function reviewPrompt(slug, d) {
-  const part = partOf(slug)
   return `You are an independent reviewer of one figure in the wiki at ${WIKI}. READ-ONLY for the repository: do not edit anything under ${WIKI}. Figure slug: ${slug}.
 
 Read the opportunity for this slug in ${MD} (the line "## ${slug}" until the next "## " heading): section, diagram idea, and the verbatim driving text. Then look at the figure: run python3 -I ${WIKI}/bin/figure_gen.py ${WIKI}/outputs/figures/${slug}.spec.json --out /tmp/figreview-${slug} --preview (this writes to /tmp only), and view the preview PNG it prints with the Read tool. Also read the spec.
@@ -116,30 +118,33 @@ if (failed.length) log('WARNING: no figure for: ' + failed.join(', '))
 log('Figures drawn: ' + figs.length + '/' + SLUGS.length + '; repaired ' + figs.filter(x => x.repaired).length + '; checker-clean ' + figs.filter(x => x.design.checkClean).length)
 
 phase('Insert')
-const byPart = {}
+const byDoc = {}
 for (const f of figs) {
-  const p = partOf(f.slug)
-  ;(byPart[p] = byPart[p] || []).push({ slug: f.slug, title: f.design.title, caption: f.design.caption, alt: f.design.alt, anchorQuote: f.design.anchorQuote })
+  const k = prefixOf(f.slug)
+  ;(byDoc[k] = byDoc[k] || []).push({ slug: f.slug, title: f.design.title, caption: f.design.caption, alt: f.design.alt, anchorQuote: f.design.anchorQuote })
 }
 const inserted = await parallel(
-  Object.keys(byPart).map(p => () => agent(
-    `Insert figures into Part ${p} of the tutorial series in the wiki at ${WIKI}. Read ${WIKI}/CLAUDE.md and ${WIKI}/methodologies/writing-ramp-up-outputs.md (the Figures subsection) first. You may edit ONLY ${WIKI}/outputs/${DOCS[p]}; run no git commands that change anything.
+  Object.keys(byDoc).map(k => () => {
+    const doc = DOCS[k]
+    const np = doc.number
+    return agent(
+    `Insert figures into the tutorial document ${WIKI}/outputs/${doc.file} of the wiki at ${WIKI}. Read ${WIKI}/CLAUDE.md and ${WIKI}/methodologies/writing-ramp-up-outputs.md (the Figures subsection) first. You may edit ONLY that one document; run no git commands that change anything.
 
 For each figure below, find where it belongs: search the document with rg -F for the anchorQuote (its last 120 characters of the paragraph that drives the figure; if the exact string is not found, search a 60-character slice from inside it). The figure goes DIRECTLY AFTER the end of the paragraph (or the run of adjacent paragraphs, if the quote ends one of several that describe the same thing) that contains the anchorQuote.
 
-Insert, in this order, separated by blank lines: (1) a one-sentence lead-in that refers to the figure by number and says what it shows, in the document's narrative timeless voice (skip the lead-in if the paragraph before already points to the figure); (2) the image line ![alt](../figures/<slug>.svg) using the figure's alt text; (3) the caption line in italics: *Figure ${p}.N. <Title>. <caption>* where the title and caption come from the figure data.
+Insert, in this order, separated by blank lines: (1) a one-sentence lead-in that refers to the figure by number and says what it shows, in the document's narrative timeless voice (skip the lead-in if the paragraph before already points to the figure); (2) the image line ![alt](../figures/<slug>.svg) using the figure's alt text; (3) the caption line in italics: *Figure ${np}N. <Title>. <caption>* where N is the figure's number and the title and caption come from the figure data.
 
-Numbering: figures in this part are numbered ${p}.1, ${p}.2, ... by their position in the document from top to bottom, and this includes the figure that already exists in Part 1 (image gitops-delivery-topologies.svg, caption starting "Figure 1." and a lead-in sentence "Figure 1 shows the four arrangements side by side.") when you are editing Part 1: renumber that existing figure's caption and lead-in to its correct ${p}.N number, changing nothing else about it. Make sure no two figures have the same number and that numbers increase down the page. Do not add, remove or rename any heading. If two figures would sit back to back, keep each with its own lead-in so a paragraph of prose separates them where possible.
+Numbering: figures in this document are numbered ${np}1, ${np}2, ... (the text "Figure ${np}1" is the first) by their position in the document from top to bottom. ${k === 'p1' ? 'This includes the figure that already exists in this document (image gitops-delivery-topologies.svg): renumber that existing figure\'s caption and its lead-in sentence to its correct number, changing nothing else about it.' : 'If the document already contains figures (image lines with italic Figure captions), include them in the numbering and renumber their captions and lead-in sentences to the correct numbers, changing nothing else about them.'} Make sure no two figures have the same number and that numbers increase down the page. Do not add, remove or rename any heading. If two figures would sit back to back, keep each with its own lead-in so a paragraph of prose separates them where possible.
 
-The figures for this part (JSON): ${JSON.stringify(byPart[p])}
+The figures for this document (JSON): ${JSON.stringify(byDoc[k])}
 
-After editing: check every referenced image exists (ls ${WIKI}/outputs/figures/<slug>.svg), run python3 -I ${WIKI}/bin/lint_outputs.py ${WIKI}/outputs/${DOCS[p]} and make sure it reports no new errors (the document had 0 errors before), and re-read each insertion to confirm the figure follows the paragraph it illustrates and the prose around it still reads smoothly.
+After editing: check every referenced image exists (ls ${WIKI}/outputs/figures/<slug>.svg), run python3 -I ${WIKI}/bin/lint_outputs.py ${WIKI}/outputs/${doc.file} and make sure it reports no new errors, and re-read each insertion to confirm the figure follows the paragraph it illustrates and the prose around it still reads smoothly.
 
-Prose rules: full-sentence narrative, timeless voice; no wording about the document having changed; avoid these words entirely: anchored, unanchored, bounded, bounds, canonical, carveout, carveouts, genuinely, load-bearing, material, materially.
+Prose rules: full-sentence narrative, timeless voice; no wording about the document having changed; avoid these words entirely: anchored, unanchored, bounded, bounds, canonical, carveout, carveouts, genuinely, gate or gates as a verb, load-bearing, material, materially.
 
-Return the part number, the list of {slug, number} you inserted (number like "${p}.2"), the lint error count, and any problem.`,
-    { label: 'insert:part-' + p, phase: 'Insert', schema: INSERT_SCHEMA, agentType: 'general-purpose' },
-  )),
+Return the document key "${k}", the list of {slug, number} you inserted (number like "${np}2"), the lint error count, and any problem.`,
+    { label: 'insert:' + k, phase: 'Insert', schema: INSERT_SCHEMA, agentType: 'general-purpose' },
+  )}),
 )
 
 return {

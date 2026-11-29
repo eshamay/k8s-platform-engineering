@@ -7,18 +7,20 @@ export const meta = {
 }
 
 const WIKI = '/Users/eshamay/dev/wikis/k8s-platform-engineering'
-const PARTS = [
-  { n: 1, file: 'k8s-platform-rampup/part-1-core-architectural-principles.md' },
-  { n: 2, file: 'k8s-platform-rampup/part-2-krm-and-api-machinery.md' },
-  { n: 3, file: 'k8s-platform-rampup/part-3-controller-and-operator-mechanics.md' },
-  { n: 4, file: 'k8s-platform-rampup/part-4-platform-abstractions.md' },
-  { n: 5, file: 'k8s-platform-rampup/part-5-platform-architecture-principles-and-operating-at-scale.md' },
+const DEFAULT_DOCS = [
+  { key: 'p1', label: 'Part 1', file: 'k8s-platform-rampup/part-1-core-architectural-principles.md' },
+  { key: 'p2', label: 'Part 2', file: 'k8s-platform-rampup/part-2-krm-and-api-machinery.md' },
+  { key: 'p3', label: 'Part 3', file: 'k8s-platform-rampup/part-3-controller-and-operator-mechanics.md' },
+  { key: 'p4', label: 'Part 4', file: 'k8s-platform-rampup/part-4-platform-abstractions.md' },
+  { key: 'p5', label: 'Part 5', file: 'k8s-platform-rampup/part-5-platform-architecture-principles-and-operating-at-scale.md' },
 ]
+// args.docs: [{key, label, file}] where file is relative to outputs/ and key is the slug prefix.
+const PARTS = (args && args.docs) || DEFAULT_DOCS
 
 const SCHEMA = {
   type: 'object',
   properties: {
-    part: { type: 'number' },
+    part: { type: 'string' },
     opportunities: {
       type: 'array',
       items: {
@@ -40,19 +42,19 @@ const SCHEMA = {
 }
 
 function prompt(p) {
-  return 'You are scanning one tutorial document of a Kubernetes platform-engineering knowledge wiki at ' + WIKI + ' to find places where a diagram would help the reader. Read ' + WIKI + '/CLAUDE.md for context, then read the WHOLE document ' + WIKI + '/outputs/' + p.file + ' (Part ' + p.n + '). You are READ-ONLY: edit and create nothing, run no command that changes anything.\n\n' +
-    'The document currently has no diagrams except, in Part 1 only, a figure of the four GitOps delivery topologies (hub-applies-to-remotes, agents connecting out, controllers in every cluster, a Kustomization targeting a remote cluster); do not propose that again.\n\n' +
+  return 'You are scanning one tutorial document of a Kubernetes platform-engineering knowledge wiki at ' + WIKI + ' to find places where a diagram would help the reader. Read ' + WIKI + '/CLAUDE.md for context, then read the WHOLE document ' + WIKI + '/outputs/' + p.file + ' (' + p.label + '). You are READ-ONLY: edit and create nothing, run no command that changes anything.\n\n' +
+    'The document may already contain figures (image lines and italic Figure captions); do not propose a diagram for an idea an existing figure already covers.\n\n' +
     'Find passages where the text describes: an architecture or component layout (what pieces exist and how they connect); a data or control flow (what talks to what, in which direction, in which order); a lifecycle or state sequence (stages an object or process moves through); a comparison of two or more system designs (how different tools or approaches arrange the same responsibilities); or a layering or ownership model (what owns what). A good candidate is a paragraph or a few adjacent paragraphs where the reader has to build a picture in their head from words.\n\n' +
-    'Rules: (1) One candidate per distinct idea; do not propose several diagrams for the same paragraphs. (2) Skip passages that are only lists of configuration values, version details, or product trivia, and skip passages that are pure argument with no structure to draw. (3) Propose about 4 to 8 candidates, ranked (rank 1 = a picture would help the most). (4) For each candidate return: slug (unique, form p' + p.n + '-<short-topic>, lowercase words joined by hyphens, for example p' + p.n + '-reconcile-loop), the H2 heading it sits in (copy the heading text exactly, including its number), kind, one sentence saying what the diagram would show (components, flows, directions), and quote: the exact text that would drive the diagram, copied VERBATIM and character for character from the document (one paragraph or a few adjacent paragraphs, separated by a blank line; do not paraphrase, shorten with ellipses, or reflow; keep any [[wikilinks]] and inline code as written). Before returning, verify each quote by searching for a distinctive 80-character slice of it in the file with rg -F so you know it is present exactly.\n\nReturn the structured result.'
+    'Rules: (1) One candidate per distinct idea; do not propose several diagrams for the same paragraphs. (2) Skip passages that are only lists of configuration values, version details, or product trivia, and skip passages that are pure argument with no structure to draw. (3) Propose about 4 to 8 candidates, ranked (rank 1 = a picture would help the most). (4) For each candidate return: slug (unique, form ' + p.key + '-<short-topic>, lowercase words joined by hyphens, for example ' + p.key + '-reconcile-loop), the H2 heading it sits in (copy the heading text exactly, including its number), kind, one sentence saying what the diagram would show (components, flows, directions), and quote: the exact text that would drive the diagram, copied VERBATIM and character for character from the document (one paragraph or a few adjacent paragraphs, separated by a blank line; do not paraphrase, shorten with ellipses, or reflow; keep any [[wikilinks]] and inline code as written). Before returning, verify each quote by searching for a distinctive 80-character slice of it in the file with rg -F so you know it is present exactly.\n\nReturn the structured result.'
 }
 
 phase('Scan')
 const results = await parallel(
-  PARTS.map(p => () => agent(prompt(p), { label: 'scan:part-' + p.n, phase: 'Scan', schema: SCHEMA, agentType: 'general-purpose' })),
+  PARTS.map(p => () => agent(prompt(p), { label: 'scan:' + p.key, phase: 'Scan', schema: SCHEMA, agentType: 'general-purpose' })),
 )
 
 return {
-  parts: PARTS.map(p => p.n),
+  parts: PARTS.map(p => p.key),
   results: results.filter(Boolean),
-  failed: PARTS.filter((p, i) => !results[i]).map(p => p.n),
+  failed: PARTS.filter((p, i) => !results[i]).map(p => p.key),
 }
