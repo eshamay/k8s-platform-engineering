@@ -976,6 +976,11 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [findings/forcing-namespace-finalization-can-leave-orphan-objects-in-a-namespace-that-no-longer-exists-and-recreating-the-namespace-may-bring-them-back](findings/forcing-namespace-finalization-can-leave-orphan-objects-in-a-namespace-that-no-longer-exists-and-recreating-the-namespace-may-bring-them-back.md) — the blog's warning and recovery step for forced namespace finalization (draft)
 - [findings/one-practitioner-reports-a-terraform-plan-that-showed-an-update-while-the-apply-recreated-the-resource-and-lost-data](findings/one-practitioner-reports-a-terraform-plan-that-showed-an-update-while-the-apply-recreated-the-resource-and-lost-data.md) — an anonymous anecdote that a plan can under-report a recreate when a provider is faulty (draft)
 
+## Methodologies
+
+- [methodologies/writing-ramp-up-outputs](methodologies/writing-ramp-up-outputs.md) — how to write a new ramp-up output from the wiki: audience, content filter, voice, skeleton, process and checklist (active)
+- [methodologies/drawing-diagrams-with-excalidraw](methodologies/drawing-diagrams-with-excalidraw.md) — how to find where a diagram helps, turn the text into an Excalidraw figure, label it, and publish it like the existing set (active)
+
 ## Outputs
 
 - [outputs/k8s-platform-rampup/part-1-core-architectural-principles](outputs/k8s-platform-rampup/part-1-core-architectural-principles.md) — tutorial Part 1: why Kubernetes works as a universal control plane (active)

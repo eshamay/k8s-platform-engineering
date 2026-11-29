@@ -64,3 +64,5 @@ New outputs follow `methodologies/writing-ramp-up-outputs.md`. Run the workflow 
 ## Figures
 
 Diagrams live in `outputs/figures/` as an editable `<name>.excalidraw` (open it at https://excalidraw.com or in Obsidian) and the `<name>.svg` render that documents embed. Both come from one layout script. See `methodologies/writing-ramp-up-outputs.md`.
+
+The full diagram method, including where figures go, how the text becomes a diagram, and the house style, is in `methodologies/drawing-diagrams-with-excalidraw.md`.

@@ -41,7 +41,7 @@ Four classes. The contract is enforced by skill scoping and by warning headers i
 
 ## Writing outputs
 
-New documents for `outputs/` follow `methodologies/writing-ramp-up-outputs.md` (audience, content filter, voice, skeleton, process, checklist) and are produced with `workflows/write-ramp-up-output.js`. Check them with `python3 -I bin/lint_outputs.py`. Outputs teach principles, design and architecture; they never carry versions, dates, flags, defaults, release stages, or issue and commit references.
+New documents for `outputs/` follow `methodologies/writing-ramp-up-outputs.md` (audience, content filter, voice, skeleton, process, checklist) and are produced with `workflows/write-ramp-up-output.js`. Check them with `python3 -I bin/lint_outputs.py`. Outputs teach principles, design and architecture; they never carry versions, dates, flags, defaults, release stages, or issue and commit references. Diagrams for outputs follow `methodologies/drawing-diagrams-with-excalidraw.md` and are generated with `bin/figure_gen.py`.
 
 ## Link convention
 
