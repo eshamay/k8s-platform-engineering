@@ -1,0 +1,30 @@
+{
+  "slug": "rg-crossplane-pipeline",
+  "title": "How a Crossplane function pipeline builds desired state",
+  "alt": "A composite resource feeds observed state to three ordered composition function steps, which pass a revised desired state from step to step until the final desired state, and a dashed loop returns to the composite resource for the next reconcile.",
+  "width": 1000,
+  "height": 420,
+  "elements": [
+    {"id": "frame", "type": "box", "x": 20, "y": 20, "w": 960, "h": 380, "style": "panel"},
+    {"id": "xr", "type": "box", "x": 40, "y": 190, "w": 140, "h": 80, "label": "Composite\nresource", "style": "store"},
+    {"id": "obs", "type": "box", "x": 240, "y": 50, "w": 530, "h": 70, "label": "Observed state\nwhat Crossplane sees now", "style": "store"},
+    {"id": "s1", "type": "box", "x": 240, "y": 190, "w": 130, "h": 80, "label": "Step 1\nfunction", "style": "controller"},
+    {"id": "s2", "type": "box", "x": 440, "y": 190, "w": 130, "h": 80, "label": "Step 2\nfunction", "style": "controller"},
+    {"id": "s3", "type": "box", "x": 640, "y": 190, "w": 130, "h": 80, "label": "Step 3\nfunction", "style": "controller"},
+    {"id": "des", "type": "box", "x": 840, "y": 190, "w": 130, "h": 80, "label": "Desired\nstate", "style": "ok"},
+    {"id": "e0", "type": "arrow", "from": "xr", "to": "obs", "kind": "flow", "from_side": "top", "to_side": "left", "via": [[110, 85]]},
+    {"id": "o1", "type": "arrow", "from": "obs", "to": "s1", "kind": "flow", "from_side": "bottom", "to_side": "top", "from_at": 0.12, "to_at": 0.5},
+    {"id": "o2", "type": "arrow", "from": "obs", "to": "s2", "kind": "flow", "from_side": "bottom", "to_side": "top", "from_at": 0.5, "to_at": 0.5},
+    {"id": "o3", "type": "arrow", "from": "obs", "to": "s3", "kind": "flow", "from_side": "bottom", "to_side": "top", "from_at": 0.88, "to_at": 0.5},
+    {"id": "d1", "type": "arrow", "from": "s1", "to": "s2", "kind": "write"},
+    {"id": "d2", "type": "arrow", "from": "s2", "to": "s3", "kind": "write"},
+    {"id": "d3", "type": "arrow", "from": "s3", "to": "des", "kind": "write"},
+    {"id": "loop", "type": "arrow", "from": "s3", "to": "xr", "kind": "flow", "from_side": "bottom", "to_side": "bottom", "via": [[705, 345], [110, 345]]},
+    {"id": "t1", "type": "text", "x": 215, "y": 300, "text": "Each step receives the desired state so far and returns a revised one", "fs": 15, "color": "green"},
+    {"id": "t2", "type": "text", "x": 330, "y": 362, "text": "The pipeline is called again on every reconcile", "fs": 15, "color": "gray"}
+  ],
+  "legend": [
+    {"kind": "flow", "text": "observed state in; every reconcile"},
+    {"kind": "write", "text": "desired state handed on"}
+  ]
+}

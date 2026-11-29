@@ -1,0 +1,29 @@
+{
+  "slug": "rg-argo-phases-waves",
+  "title": "Phases and waves inside one Argo CD sync",
+  "alt": "One Argo CD sync runs PreSync hooks, then the Sync phase, where waves for CRDs, operators and workloads apply in order and each must be healthy before the next begins, then PostSync; a red arrow from any failure leads to a halted-sync state where nothing later runs.",
+  "width": 1000,
+  "height": 440,
+  "elements": [
+    {"id": "frame", "type": "box", "x": 20, "y": 20, "w": 960, "h": 405, "style": "panel"},
+    {"id": "t1", "type": "text", "x": 40, "y": 40, "text": "One sync, in order", "fs": 16, "color": "purple"},
+    {"id": "pre", "type": "box", "x": 35, "y": 150, "w": 120, "h": 90, "label": "PreSync\nhooks first", "style": "neutral"},
+    {"id": "syncf", "type": "box", "x": 185, "y": 90, "w": 520, "h": 210, "label": "", "style": "cluster", "dashed": true},
+    {"id": "t2", "type": "text", "x": 200, "y": 98, "text": "Sync phase: main body", "fs": 15, "color": "muted"},
+    {"id": "w1", "type": "box", "x": 205, "y": 150, "w": 110, "h": 90, "label": "Earlier wave\nCRDs", "style": "controller"},
+    {"id": "w2", "type": "box", "x": 395, "y": 150, "w": 110, "h": 90, "label": "Next wave\nOperators", "style": "controller"},
+    {"id": "w3", "type": "box", "x": 585, "y": 150, "w": 110, "h": 90, "label": "Later wave\nWorkloads", "style": "controller"},
+    {"id": "post", "type": "box", "x": 840, "y": 150, "w": 125, "h": 90, "label": "PostSync\nafter success", "style": "ok"},
+    {"id": "fail", "type": "box", "x": 300, "y": 350, "w": 280, "h": 60, "label": "Sync halts\nnothing later runs", "style": "danger"},
+    {"id": "e1", "type": "arrow", "from": "pre", "to": "w1", "kind": "flow"},
+    {"id": "e2", "type": "arrow", "from": "w1", "to": "w2", "kind": "flow", "label": "healthy", "label_fs": 15, "label_dy": -20},
+    {"id": "e3", "type": "arrow", "from": "w2", "to": "w3", "kind": "flow", "label": "healthy", "label_fs": 15, "label_dy": -20},
+    {"id": "e4", "type": "arrow", "from": "syncf", "to": "post", "kind": "flow", "from_side": "right", "to_side": "left", "label": "succeeded", "label_fs": 15, "label_dy": -20},
+    {"id": "e5", "type": "arrow", "from": "syncf", "to": "fail", "kind": "delete", "from_side": "bottom", "to_side": "top", "label": "any failure", "label_fs": 15, "label_dx": 75, "label_dy": 8},
+    {"id": "e6", "type": "arrow", "from": "pre", "to": "fail", "kind": "delete", "from_side": "bottom", "to_side": "left"}
+  ],
+  "legend": [
+    {"kind": "flow", "text": "next step", "fs": 15},
+    {"kind": "delete", "text": "failure stops the sync", "fs": 15}
+  ]
+}

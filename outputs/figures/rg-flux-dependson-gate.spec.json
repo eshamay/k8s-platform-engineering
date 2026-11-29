@@ -1,0 +1,165 @@
+{
+ "slug": "rg-flux-dependson-gate",
+ "title": "A dependent Kustomization waits for Ready",
+ "alt": "A dependent Kustomization is held back until the Kustomization it depends on reports Ready, then it applies its resources.",
+ "width": 1000,
+ "height": 420,
+ "elements": [
+  {
+   "id": "frame",
+   "type": "box",
+   "x": 20,
+   "y": 20,
+   "w": 960,
+   "h": 380,
+   "style": "panel"
+  },
+  {
+   "id": "a",
+   "type": "box",
+   "x": 50,
+   "y": 70,
+   "w": 200,
+   "h": 90,
+   "label": "First Kustomization\napplies CRDs",
+   "style": "controller"
+  },
+  {
+   "id": "crds",
+   "type": "box",
+   "x": 380,
+   "y": 70,
+   "w": 200,
+   "h": 90,
+   "label": "Applied objects\nCRDs and controller",
+   "style": "store"
+  },
+  {
+   "id": "ready",
+   "type": "box",
+   "x": 740,
+   "y": 70,
+   "w": 200,
+   "h": 90,
+   "label": "Ready\nonly when healthy",
+   "style": "ok"
+  },
+  {
+   "id": "b",
+   "type": "box",
+   "x": 50,
+   "y": 270,
+   "w": 200,
+   "h": 90,
+   "label": "Second Kustomization\napplies custom resources",
+   "style": "controller"
+  },
+  {
+   "id": "wait",
+   "type": "box",
+   "x": 380,
+   "y": 270,
+   "w": 200,
+   "h": 90,
+   "label": "Held back\nuntil dependency Ready",
+   "style": "danger"
+  },
+  {
+   "id": "crs",
+   "type": "box",
+   "x": 740,
+   "y": 270,
+   "w": 200,
+   "h": 90,
+   "label": "Custom resources\napplied",
+   "style": "store"
+  },
+  {
+   "id": "e1",
+   "type": "arrow",
+   "from": "a",
+   "to": "crds",
+   "kind": "apply",
+   "label": "apply"
+  },
+  {
+   "id": "e2",
+   "type": "arrow",
+   "from": "crds",
+   "to": "ready",
+   "kind": "write",
+   "label": "health checks pass"
+  },
+  {
+   "id": "e3",
+   "type": "arrow",
+   "from": "b",
+   "to": "wait",
+   "kind": "flow",
+   "label": "not Ready"
+  },
+  {
+   "id": "e4",
+   "type": "arrow",
+   "from": "wait",
+   "to": "crs",
+   "kind": "apply",
+   "label": "Ready"
+  },
+  {
+   "id": "e5",
+   "type": "arrow",
+   "from": "wait",
+   "to": "ready",
+   "kind": "watch",
+   "label": "dependsOn: waits for Ready",
+   "from_side": "top",
+   "from_at": 0.8,
+   "to_side": "bottom",
+   "to_at": 0.5,
+   "label_pos": [
+    505,
+    185
+   ]
+  },
+  {
+   "id": "e6",
+   "type": "arrow",
+   "from": "wait",
+   "to": "b",
+   "kind": "flow",
+   "label": "retry",
+   "from_side": "bottom",
+   "to_side": "bottom",
+   "via": [
+    [
+     480,
+     385
+    ],
+    [
+     150,
+     385
+    ]
+   ]
+  }
+ ],
+ "legend": [
+  {
+   "kind": "apply",
+   "text": "apply"
+  },
+  {
+   "kind": "write",
+   "text": "status result"
+  },
+  {
+   "kind": "watch",
+   "text": "depends on"
+  },
+  {
+   "kind": "flow",
+   "text": "retry"
+  }
+ ],
+ "caption": "The second Kustomization checks the first one's status through dependsOn and applies its custom resources only after Ready; until then it is held back and tried again on a later pass."
+}

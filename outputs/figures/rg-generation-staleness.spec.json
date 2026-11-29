@@ -1,0 +1,24 @@
+{
+  "slug": "rg-generation-staleness",
+  "title": "The window in which status is stale",
+  "alt": "A left-to-right timeline in which a spec edit raises generation, a stale window follows until observedGeneration catches up, and a readiness gate that skips the comparison reads a Ready status describing the older spec.",
+  "width": 1000,
+  "height": 440,
+  "elements": [
+    {"id": "frame", "type": "box", "x": 20, "y": 20, "w": 960, "h": 400, "style": "panel"},
+    {"id": "t1", "type": "text", "x": 50, "y": 45, "text": "Time moves left to right", "fs": 15, "color": "muted"},
+    {"id": "a", "type": "box", "x": 50, "y": 100, "w": 200, "h": 90, "label": "Spec edited\ngeneration goes up", "style": "store"},
+    {"id": "b", "type": "box", "x": 400, "y": 100, "w": 200, "h": 90, "label": "Stale window\ngeneration > observed", "style": "danger"},
+    {"id": "c", "type": "box", "x": 750, "y": 100, "w": 200, "h": 90, "label": "Status catches up\nobserved = generation", "style": "ok"},
+    {"id": "s", "type": "box", "x": 50, "y": 260, "w": 200, "h": 80, "label": "Ready status\ndescribes older spec", "style": "store"},
+    {"id": "g", "type": "box", "x": 400, "y": 260, "w": 200, "h": 80, "label": "Readiness gate\nskips the comparison", "style": "controller"},
+    {"id": "e1", "type": "arrow", "from": "a", "to": "b", "kind": "flow", "label": "takes time"},
+    {"id": "e2", "type": "arrow", "from": "b", "to": "c", "kind": "flow", "label": "status updated"},
+    {"id": "e3", "type": "arrow", "from": "g", "to": "s", "kind": "pull", "label": "reads"},
+    {"id": "n", "type": "text", "x": 50, "y": 375, "text": "The gate may release early on a record that predates the change", "fs": 15, "color": "red"}
+  ],
+  "legend": [
+    {"kind": "flow", "text": "progress over time"},
+    {"kind": "pull", "text": "gate reads status"}
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "rg-ordering-layers",
+  "title": "Where ordering lives in each stack",
+  "alt": "Two side-by-side panels contrast ordering in the delivery layer, where Flux and Argo CD deliver resources in order, with ordering inside an abstraction, where kro and Crossplane create a bundle of resources in sequence from one custom resource.",
+  "width": 1000,
+  "height": 500,
+  "elements": [
+    {"id": "pl", "type": "box", "x": 20, "y": 20, "w": 470, "h": 460, "style": "panel"},
+    {"id": "pr", "type": "box", "x": 510, "y": 20, "w": 470, "h": 460, "style": "panel"},
+    {"id": "tl", "type": "text", "x": 20, "y": 36, "w": 470, "align": "center", "text": "Ordering in the delivery layer", "fs": 17, "color": "purple"},
+    {"id": "tr", "type": "text", "x": 510, "y": 36, "w": 470, "align": "center", "text": "Ordering in an abstraction", "fs": 17, "color": "purple"},
+
+    {"id": "deliv", "type": "box", "x": 125, "y": 100, "w": 240, "h": 100, "label": "Flux and Argo CD\nOrder what they deliver", "style": "controller"},
+    {"id": "res1", "type": "box", "x": 125, "y": 340, "w": 240, "h": 100, "label": "Delivered resources\nKnow nothing of order", "style": "store"},
+    {"id": "a1", "type": "arrow", "from": "deliv", "to": "res1", "kind": "apply", "label": "deliver in order", "label_dx": 75},
+
+    {"id": "cr", "type": "box", "x": 615, "y": 90, "w": 240, "h": 70, "label": "One custom resource\nStands for a bundle", "style": "store"},
+    {"id": "abs", "type": "box", "x": 615, "y": 220, "w": 240, "h": 80, "label": "kro and Crossplane\nSets the order", "style": "controller"},
+    {"id": "res2", "type": "box", "x": 615, "y": 360, "w": 240, "h": 80, "label": "Bundle of resources", "style": "store"},
+    {"id": "b1", "type": "arrow", "from": "cr", "to": "abs", "kind": "flow", "label": "handled by", "label_dx": 60},
+    {"id": "b2", "type": "arrow", "from": "abs", "to": "res2", "kind": "apply", "label": "create in sequence", "label_dx": 85}
+  ]
+}

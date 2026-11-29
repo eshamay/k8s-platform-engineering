@@ -1,0 +1,286 @@
+{
+ "slug": "rg-teardown-mechanisms",
+ "title": "Default teardown versus kro's ordered waves",
+ "alt": "Two panels show owner-reference deletion in background and foreground modes with no ordering between children, and a third shows a kro instance reading an ApplySet inventory and deleting a first wave then a next wave, with a stuck finalizer blocking the first wave.",
+ "width": 1000,
+ "height": 580,
+ "elements": [
+  {
+   "id": "f1",
+   "type": "box",
+   "x": 20,
+   "y": 20,
+   "w": 470,
+   "h": 230,
+   "style": "panel"
+  },
+  {
+   "id": "f2",
+   "type": "box",
+   "x": 510,
+   "y": 20,
+   "w": 470,
+   "h": 230,
+   "style": "panel"
+  },
+  {
+   "id": "f3",
+   "type": "box",
+   "x": 20,
+   "y": 270,
+   "w": 960,
+   "h": 290,
+   "style": "panel"
+  },
+  {
+   "id": "t1",
+   "type": "text",
+   "x": 40,
+   "y": 34,
+   "text": "Background deletion",
+   "fs": 16,
+   "color": "purple"
+  },
+  {
+   "id": "t2",
+   "type": "text",
+   "x": 530,
+   "y": 34,
+   "text": "Foreground deletion",
+   "fs": 16,
+   "color": "purple"
+  },
+  {
+   "id": "t3",
+   "type": "text",
+   "x": 40,
+   "y": 284,
+   "text": "kro: ApplySet and reverse dependency waves",
+   "fs": 16,
+   "color": "purple"
+  },
+  {
+   "id": "p1",
+   "type": "box",
+   "x": 40,
+   "y": 105,
+   "w": 120,
+   "h": 70,
+   "style": "neutral",
+   "label": "Parent\nobject"
+  },
+  {
+   "id": "db",
+   "type": "box",
+   "x": 340,
+   "y": 70,
+   "w": 130,
+   "h": 55,
+   "style": "neutral",
+   "label": "Child A"
+  },
+  {
+   "id": "net",
+   "type": "box",
+   "x": 340,
+   "y": 160,
+   "w": 130,
+   "h": 55,
+   "style": "neutral",
+   "label": "Child B"
+  },
+  {
+   "id": "a1",
+   "type": "arrow",
+   "from": "p1",
+   "to": "db",
+   "kind": "delete",
+   "label": "owner reference",
+   "label_dy": -14
+  },
+  {
+   "id": "a2",
+   "type": "arrow",
+   "from": "p1",
+   "to": "net",
+   "kind": "delete",
+   "label": "owner reference",
+   "label_dy": 14
+  },
+  {
+   "id": "n1",
+   "type": "text",
+   "x": 40,
+   "y": 222,
+   "text": "Children go together",
+   "fs": 15,
+   "color": "muted"
+  },
+  {
+   "id": "p2",
+   "type": "box",
+   "x": 530,
+   "y": 105,
+   "w": 130,
+   "h": 70,
+   "style": "neutral",
+   "label": "Parent held\nby finalizer"
+  },
+  {
+   "id": "d2",
+   "type": "box",
+   "x": 800,
+   "y": 70,
+   "w": 150,
+   "h": 55,
+   "style": "neutral",
+   "label": "Child A\nblocks owner"
+  },
+  {
+   "id": "d3",
+   "type": "box",
+   "x": 800,
+   "y": 160,
+   "w": 150,
+   "h": 55,
+   "style": "neutral",
+   "label": "Child B\nblocks owner"
+  },
+  {
+   "id": "a3",
+   "type": "arrow",
+   "from": "p2",
+   "to": "d2",
+   "kind": "flow",
+   "label": "waits for",
+   "label_dy": -14
+  },
+  {
+   "id": "a4",
+   "type": "arrow",
+   "from": "p2",
+   "to": "d3",
+   "kind": "flow"
+  },
+  {
+   "id": "n2",
+   "type": "text",
+   "x": 530,
+   "y": 222,
+   "text": "No order between children",
+   "fs": 15,
+   "color": "muted"
+  },
+  {
+   "id": "inst",
+   "type": "box",
+   "x": 40,
+   "y": 340,
+   "w": 180,
+   "h": 80,
+   "style": "controller",
+   "label": "kro instance\n(own finalizer)"
+  },
+  {
+   "id": "aps",
+   "type": "box",
+   "x": 50,
+   "y": 490,
+   "w": 150,
+   "h": 60,
+   "style": "store",
+   "label": "ApplySet\ninventory"
+  },
+  {
+   "id": "w1",
+   "type": "box",
+   "x": 400,
+   "y": 340,
+   "w": 170,
+   "h": 80,
+   "style": "neutral",
+   "label": "First wave\ndependents"
+  },
+  {
+   "id": "w2",
+   "type": "box",
+   "x": 790,
+   "y": 340,
+   "w": 170,
+   "h": 80,
+   "style": "neutral",
+   "label": "Next wave\ntheir dependencies"
+  },
+  {
+   "id": "b1",
+   "type": "arrow",
+   "from": "inst",
+   "to": "aps",
+   "kind": "pull",
+   "label": "reads",
+   "label_dx": 40
+  },
+  {
+   "id": "b2",
+   "type": "arrow",
+   "from": "inst",
+   "to": "w1",
+   "kind": "delete",
+   "label": "deletes",
+   "label_dy": -14
+  },
+  {
+   "id": "b3",
+   "type": "arrow",
+   "from": "w1",
+   "to": "w2",
+   "kind": "delete",
+   "label": "when gone",
+   "label_dy": -14
+  },
+  {
+   "id": "st",
+   "type": "box",
+   "x": 400,
+   "y": 490,
+   "w": 170,
+   "h": 60,
+   "style": "danger",
+   "label": "Child with stuck\nfinalizer"
+  },
+  {
+   "id": "b4",
+   "type": "arrow",
+   "from": "st",
+   "to": "w1",
+   "kind": "flow",
+   "label": "never disappears",
+   "label_dx": 95
+  },
+  {
+   "id": "n3",
+   "type": "text",
+   "x": 790,
+   "y": 500,
+   "text": "Later waves\nwait behind it",
+   "fs": 15,
+   "color": "muted",
+   "align": "center",
+   "w": 170
+  }
+ ],
+ "legend": [
+  {
+   "kind": "delete",
+   "text": "deletes"
+  },
+  {
+   "kind": "pull",
+   "text": "reads"
+  },
+  {
+   "kind": "flow",
+   "text": "waits or blocks"
+  }
+ ]
+}

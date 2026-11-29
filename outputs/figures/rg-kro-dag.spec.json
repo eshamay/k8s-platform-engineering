@@ -1,0 +1,24 @@
+{
+  "slug": "rg-kro-dag",
+  "title": "kro derives creation order from references",
+  "alt": "A resource graph read left to right in creation order: the user's input, then a Bucket and a Database created in parallel, then a Deployment; arrows point left from each resource to the one it needs a value from.",
+  "caption": "Each arrow points from a resource to the one it needs a value from, so the Bucket and Database, which need only the user's input, are created in parallel and the Deployment comes last. Teardown reads the same graph backwards.",
+  "width": 1000,
+  "height": 420,
+  "elements": [
+    {"id": "frame", "type": "box", "x": 20, "y": 20, "w": 960, "h": 380, "style": "panel"},
+    {"id": "h3", "type": "text", "x": 50, "y": 45, "text": "Given by the user", "fs": 16, "color": "green", "w": 220, "align": "center"},
+    {"id": "h2", "type": "text", "x": 390, "y": 45, "text": "Created in parallel", "fs": 16, "color": "purple", "w": 220, "align": "center"},
+    {"id": "h1", "type": "text", "x": 730, "y": 45, "text": "Created last, removed first", "fs": 16, "color": "red", "w": 220, "align": "center"},
+    {"id": "input", "type": "box", "x": 60, "y": 110, "w": 200, "h": 200, "label": "User's input", "style": "git"},
+    {"id": "bucket", "type": "box", "x": 400, "y": 110, "w": 200, "h": 80, "label": "Bucket\ntemplate", "style": "store"},
+    {"id": "db", "type": "box", "x": 400, "y": 230, "w": 200, "h": 80, "label": "Database\ntemplate", "style": "store"},
+    {"id": "dep", "type": "box", "x": 740, "y": 160, "w": 200, "h": 90, "label": "Deployment\ntemplate", "style": "controller"},
+    {"id": "e1", "type": "arrow", "from": "dep", "to": "bucket", "kind": "flow", "label": "needs value", "label_dy": -22},
+    {"id": "e2", "type": "arrow", "from": "dep", "to": "db", "kind": "flow", "label": "needs value", "label_dy": 22},
+    {"id": "e3", "type": "arrow", "from": "bucket", "to": "input", "kind": "flow", "from_side": "left", "to_side": "right", "to_at": 0.2},
+    {"id": "e4", "type": "arrow", "from": "db", "to": "input", "kind": "flow", "from_side": "left", "to_side": "right", "to_at": 0.8},
+    {"id": "n1", "type": "text", "x": 50, "y": 345, "text": "Each arrow reads: this resource needs a value from that one.", "fs": 15, "color": "muted"},
+    {"id": "n2", "type": "text", "x": 50, "y": 368, "text": "Following the arrows never loops back, so a valid order exists.", "fs": 15, "color": "muted"}
+  ]
+}
