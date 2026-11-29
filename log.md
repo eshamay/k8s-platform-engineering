@@ -275,3 +275,8 @@ Structural lint over 927 content pages (concepts 27, entities 37, sources 67, ex
 ## [2026-11-27] outputs | diagrams for Parts 1 to 5
 - drew 38 diagrams from the reviewed opportunity list and inserted them into Parts 1 to 5 as Figures 1.1 to 5.7 (Part 1 includes the earlier GitOps delivery topologies figure); each is an Excalidraw file, a matching SVG and a JSON spec in outputs/figures/
 - added bin/figure_gen.py (spec to Excalidraw and SVG, with layout checks) and the draw-figures workflow
+
+## [2026-11-28] outputs | Topics page diagrams and Home explainer
+- added seven diagrams to Resource Graphs and Ordering (Figures 1 to 7) with the same generator and review process as Parts 1 to 5
+- added a "How these guides are made" explainer on the Home page linking to the wiki repository
+- added methodologies/drawing-diagrams-with-excalidraw.md and generalized the figure workflows to stand-alone documents
