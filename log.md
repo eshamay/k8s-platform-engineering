@@ -280,3 +280,6 @@ Structural lint over 927 content pages (concepts 27, entities 37, sources 67, ex
 - added seven diagrams to Resource Graphs and Ordering (Figures 1 to 7) with the same generator and review process as Parts 1 to 5
 - added a "How these guides are made" explainer on the Home page linking to the wiki repository
 - added methodologies/drawing-diagrams-with-excalidraw.md and generalized the figure workflows to stand-alone documents
+
+## [2026-12-03] schema-change | bounded read order
+- CLAUDE.md read order: replaced whole-file reads of index.md and open-knowledge-gaps.md with sticki-wiki 1.7.0 bounded lookups.
