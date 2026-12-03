@@ -9,13 +9,13 @@ sources:
     hash: c78dc9a9635e
     ingested: 2026-11-26
   - id: research-declarative-vs-imperative
-    hash: 570767ba4094
+    hash: 570767ba4095
     ingested: 2026-11-25
   - id: research-self-healing-and-drift-detection
     hash: 98edc2019c6b
     ingested: 2026-11-25
   - id: research-gap-g3-reconcile-defaults
-    hash: b7be72012393
+    hash: b7be7201239c
     ingested: 2026-11-26
   - id: research-gap-o1-argocd-flux-gitops
     hash: 3a5f956bbd5a

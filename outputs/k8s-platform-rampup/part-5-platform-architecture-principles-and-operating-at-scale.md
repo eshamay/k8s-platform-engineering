@@ -37,7 +37,7 @@ sources:
     hash: e8d7c5923d98
     ingested: 2026-11-26
   - id: research-gap-g3-reconcile-defaults
-    hash: b7be72012393
+    hash: b7be7201239c
     ingested: 2026-11-26
   - id: research-gap-g3-k8s-and-controller-runtime
     hash: 2b4e3378c119

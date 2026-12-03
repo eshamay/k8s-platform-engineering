@@ -9,7 +9,7 @@ sources:
     hash: 7e43edcd71be
     ingested: 2026-11-25
   - id: research-gap-g3-reconcile-defaults
-    hash: b7be72012393
+    hash: b7be7201239c
     ingested: 2026-11-26
   - id: research-gap-m7-operators-idempotency
     hash: 6c986668a6dc

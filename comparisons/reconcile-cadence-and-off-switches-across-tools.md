@@ -18,7 +18,7 @@ sources:
     hash: 98edc2019c6b
     ingested: 2026-11-25
   - id: research-gap-g3-reconcile-defaults
-    hash: b7be72012393
+    hash: b7be7201239c
     ingested: 2026-11-26
   - id: research-gap-g3-argocd-capi
     hash: c3d485fa58ae

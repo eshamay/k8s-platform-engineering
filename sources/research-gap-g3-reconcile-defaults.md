@@ -6,7 +6,7 @@ created: 2026-11-26
 updated: 2026-11-26
 sources:
   - id: research-gap-g3-reconcile-defaults
-    hash: b7be72012393
+    hash: b7be7201239c
     ingested: 2026-11-26
 aliases: []
 tags: [reconcile-interval, flux, argo-cd, crossplane, ack, cluster-api, config-connector, research-dossier, gap-closing, targeted-pass]
@@ -15,7 +15,7 @@ tags: [reconcile-interval, flux, argo-cd, crossplane, ack, cluster-api, config-c
 # Research dossier: reconcile defaults gap cluster (Flux, Argo CD, Crossplane, ACK, Cluster API, Config Connector)
 
 > [!NOTE]
-> **Raw file:** `raw/research-gap-g3-reconcile-defaults.md` (sha256 prefix b7be72012393)<br>
+> **Raw file:** `raw/research-gap-g3-reconcile-defaults.md` (sha256 prefix b7be7201239c)<br>
 > **Kind:** Verified research dossier for gap cluster g3-reconcile-defaults, dated 2026-11-26<br>
 > **Ingested:** 2026-11-26 as a targeted pass over existing cadence, drift, and entity pages<br>
 > **Caveat:** Claims are labeled VERIFIED or UNVERIFIED in the dossier. Only VERIFIED claims enter wiki pages as fact. Where a source is a repository default branch, the dossier reads it as of 2026-11-26 with no tag pinned.

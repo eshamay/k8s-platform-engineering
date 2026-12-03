@@ -283,3 +283,7 @@ Structural lint over 927 content pages (concepts 27, entities 37, sources 67, ex
 
 ## [2026-12-03] schema-change | bounded read order
 - CLAUDE.md read order: replaced whole-file reads of index.md and open-knowledge-gaps.md with sticki-wiki 1.7.0 bounded lookups.
+
+## [2026-12-03] schema-change | correct three source hashes
+- The recorded sha256 prefixes of three research dossiers did not match their raw files: research-gap-m3-status-conditions 07099fedb0c8 -> 07099fedb0c0, research-declarative-vs-imperative 570767ba4094 -> 570767ba4095, research-gap-g3-reconcile-defaults b7be72012393 -> b7be7201239c.
+- Replaced in the source pages and in every page that copied them. Earlier log entries and events keep the old values.

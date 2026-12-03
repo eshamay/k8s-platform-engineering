@@ -21,7 +21,7 @@ sources:
     hash: df7d66206baf
     ingested: 2026-11-25
   - id: research-gap-g3-reconcile-defaults
-    hash: b7be72012393
+    hash: b7be7201239c
     ingested: 2026-11-26
   - id: research-gap-g1-operator-loop-failures
     hash: baca2cdf965d

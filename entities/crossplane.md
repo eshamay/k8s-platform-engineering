@@ -24,7 +24,7 @@ sources:
     hash: 037575049a4c
     ingested: 2026-11-25
   - id: research-declarative-vs-imperative
-    hash: 570767ba4094
+    hash: 570767ba4095
     ingested: 2026-11-25
   - id: research-level-triggered-vs-edge-triggered
     hash: 27a34aa0de59
@@ -105,7 +105,7 @@ sources:
     hash: 073a1fe74dec
     ingested: 2026-11-26
   - id: research-gap-g3-reconcile-defaults
-    hash: b7be72012393
+    hash: b7be7201239c
     ingested: 2026-11-26
   - id: research-gap-g1-operator-loop-failures
     hash: baca2cdf965d

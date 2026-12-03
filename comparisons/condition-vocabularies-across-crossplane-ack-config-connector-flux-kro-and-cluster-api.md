@@ -12,7 +12,7 @@ sources:
     hash: e8d7c5923d98
     ingested: 2026-11-26
   - id: research-gap-m3-status-conditions
-    hash: 07099fedb0c8
+    hash: 07099fedb0c0
     ingested: 2026-11-26
 aliases: []
 tags: [conditions, comparison, crossplane, ack, config-connector, flux, kro, cluster-api]

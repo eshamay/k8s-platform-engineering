@@ -12,7 +12,7 @@ sources:
     hash: 98edc2019c6b
     ingested: 2026-11-25
   - id: research-gap-g3-reconcile-defaults
-    hash: b7be72012393
+    hash: b7be7201239c
     ingested: 2026-11-26
 aliases: []
 tags: [gitops, drift, flux, argo-cd]

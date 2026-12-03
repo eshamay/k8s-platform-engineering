@@ -9,7 +9,7 @@ sources:
     hash: eb353fed45cd
     ingested: 2026-11-26
   - id: research-gap-g3-reconcile-defaults
-    hash: b7be72012393
+    hash: b7be7201239c
     ingested: 2026-11-26
 aliases: []
 tags: [pitfall, config-connector, reconcile-interval, drift, jitter, defaults]

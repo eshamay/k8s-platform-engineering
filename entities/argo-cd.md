@@ -24,7 +24,7 @@ sources:
     hash: 037575049a4c
     ingested: 2026-11-25
   - id: research-declarative-vs-imperative
-    hash: 570767ba4094
+    hash: 570767ba4095
     ingested: 2026-11-25
   - id: research-level-triggered-vs-edge-triggered
     hash: 27a34aa0de59
@@ -99,7 +99,7 @@ sources:
     hash: 9407913c2448
     ingested: 2026-11-25
   - id: research-gap-g3-reconcile-defaults
-    hash: b7be72012393
+    hash: b7be7201239c
     ingested: 2026-11-26
   - id: research-gap-g3-argocd-capi
     hash: c3d485fa58ae
@@ -117,7 +117,7 @@ sources:
     hash: 832b86e20750
     ingested: 2026-11-26
   - id: research-gap-m3-status-conditions
-    hash: 07099fedb0c8
+    hash: 07099fedb0c0
     ingested: 2026-11-26
   - id: research-gap-m4-ssa-conflict-policy
     hash: 28e595eae3e0

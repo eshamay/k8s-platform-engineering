@@ -6,7 +6,7 @@ created: 2026-11-25
 updated: 2026-11-25
 sources:
   - id: research-declarative-vs-imperative
-    hash: 570767ba4094
+    hash: 570767ba4095
     ingested: 2026-11-25
 aliases: []
 tags: [declarative-vs-imperative, research-dossier, gitops, server-side-apply, pitfalls]
@@ -15,7 +15,7 @@ tags: [declarative-vs-imperative, research-dossier, gitops, server-side-apply, p
 # Research dossier: Declarative vs Imperative
 
 > [!NOTE]
-> **Raw file:** `raw/research-declarative-vs-imperative.md` (sha256 prefix 570767ba4094)<br>
+> **Raw file:** `raw/research-declarative-vs-imperative.md` (sha256 prefix 570767ba4095)<br>
 > **Kind:** Research dossier summarizing 22 web pages, dated 2026-11-25<br>
 > **Ingested:** 2026-11-25<br>
 > **Caveat:** The dossier author read pages through a summarizing fetch tool and only the first 100,000 characters of long Kubernetes pages, so quotes should be re-checked against the live pages before publication.

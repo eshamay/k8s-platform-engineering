@@ -9,7 +9,7 @@ sources:
     hash: 832b86e20750
     ingested: 2026-11-26
   - id: research-gap-m3-status-conditions
-    hash: 07099fedb0c8
+    hash: 07099fedb0c0
     ingested: 2026-11-26
 aliases: [kstatus unknown resource fallback]
 tags: [pitfall, kstatus, readiness, cluster-api, conditions, verified]

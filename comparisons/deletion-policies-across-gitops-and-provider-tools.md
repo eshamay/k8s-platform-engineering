@@ -6,7 +6,7 @@ created: 2026-11-25
 updated: 2026-11-26
 sources:
   - id: research-declarative-vs-imperative
-    hash: 570767ba4094
+    hash: 570767ba4095
     ingested: 2026-11-25
   - id: research-idempotency
     hash: 4704ffd77903
