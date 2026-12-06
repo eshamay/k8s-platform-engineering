@@ -6,3 +6,4 @@ build/
 vendor/
 _site/
 .jekyll-cache/
+.sticki/op/
