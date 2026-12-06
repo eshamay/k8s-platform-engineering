@@ -9,7 +9,7 @@ sources:
     hash: 014549e333b6
     ingested: 2026-11-26
   - id: research-finalizers
-    hash: ca11dffc241b
+    hash: ca11dffc241e
     ingested: 2026-11-25
 aliases: []
 tags: [decision, crossplane, credentials, deletion-ordering]

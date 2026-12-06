@@ -19,7 +19,7 @@ sources:
     hash: f9de5ca73ab6
     ingested: 2026-11-25
   - id: research-finalizers
-    hash: ca11dffc241b
+    hash: ca11dffc241e
     ingested: 2026-11-25
   - id: research-owner-references-and-garbage-collection
     hash: bd4cc1219f2d
@@ -40,7 +40,7 @@ sources:
     hash: e8d7c5923d98
     ingested: 2026-11-26
   - id: research-gap-g3-reconcile-defaults
-    hash: b7be72012393
+    hash: b7be7201239c
     ingested: 2026-11-26
   - id: research-gap-g3-argocd-capi
     hash: c3d485fa58ae

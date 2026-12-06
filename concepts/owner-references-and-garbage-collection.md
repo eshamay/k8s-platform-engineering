@@ -12,7 +12,7 @@ sources:
     hash: 731a6941f9db
     ingested: 2026-11-25
   - id: research-finalizers
-    hash: ca11dffc241b
+    hash: ca11dffc241e
     ingested: 2026-11-25
   - id: research-owner-references-and-garbage-collection
     hash: bd4cc1219f2d

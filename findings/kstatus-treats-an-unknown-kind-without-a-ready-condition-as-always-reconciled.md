@@ -6,10 +6,10 @@ created: 2026-11-26
 updated: 2026-11-26
 sources:
   - id: research-gap-b1-recheck-capi-argocd
-    hash: 832b86e20750
+    hash: 8ddfe827b22b
     ingested: 2026-11-26
   - id: research-gap-m3-status-conditions
-    hash: 07099fedb0c8
+    hash: 07099fedb0c0
     ingested: 2026-11-26
 aliases: [kstatus unknown resource fallback]
 tags: [pitfall, kstatus, readiness, cluster-api, conditions, verified]

@@ -6,7 +6,7 @@ created: 2026-11-25
 updated: 2026-11-26
 sources:
   - id: research-finalizers
-    hash: ca11dffc241b
+    hash: ca11dffc241e
     ingested: 2026-11-25
   - id: research-gap-o3-gitops-provider-managed
     hash: 55252dbb507a

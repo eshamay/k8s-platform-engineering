@@ -6,13 +6,13 @@ created: 2026-11-26
 updated: 2026-11-26
 sources:
   - id: research-gap-g3-reconcile-defaults
-    hash: b7be72012393
+    hash: b7be7201239c
     ingested: 2026-11-26
   - id: research-gap-b1-unverified-claims
     hash: d152f98abb04
     ingested: 2026-11-26
   - id: research-gap-b1-recheck-capi-argocd
-    hash: 832b86e20750
+    hash: 8ddfe827b22b
     ingested: 2026-11-26
 aliases: []
 tags: [pitfall, argo-cd, interval, defaults, version-drift, documentation-conflict]

@@ -24,7 +24,7 @@ sources:
     hash: 62aafaded9c0
     ingested: 2026-11-26
   - id: research-gap-m3-status-conditions
-    hash: 07099fedb0c8
+    hash: 07099fedb0c0
     ingested: 2026-11-26
   - id: research-gap-m4-ssa-conflict-policy
     hash: 28e595eae3e0

@@ -6,7 +6,7 @@ created: 2026-11-26
 updated: 2026-11-26
 sources:
   - id: research-gap-b1-recheck-capi-argocd
-    hash: 832b86e20750
+    hash: 8ddfe827b22b
     ingested: 2026-11-26
 aliases: [cluster api v1.15 not released]
 tags: [pitfall, cluster-api, release, pre-release, clusterclass, machinehealthcheck, verified]

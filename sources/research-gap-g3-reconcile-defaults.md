@@ -6,7 +6,7 @@ created: 2026-11-26
 updated: 2026-11-26
 sources:
   - id: research-gap-g3-reconcile-defaults
-    hash: b7be72012393
+    hash: b7be7201239c
     ingested: 2026-11-26
 aliases: []
 tags: [reconcile-interval, flux, argo-cd, crossplane, ack, cluster-api, config-connector, research-dossier, gap-closing, targeted-pass]

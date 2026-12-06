@@ -39,13 +39,13 @@ sources:
     hash: 6c26f7f89147
     ingested: 2026-11-25
   - id: research-declarative-vs-imperative
-    hash: 570767ba4094
+    hash: 570767ba4095
     ingested: 2026-11-25
   - id: research-eventual-consistency-and-convergence
     hash: bb35eafbd239
     ingested: 2026-11-25
   - id: research-finalizers
-    hash: ca11dffc241b
+    hash: ca11dffc241e
     ingested: 2026-11-25
   - id: research-flux-deep-dive
     hash: e640ec8046bc
@@ -93,7 +93,7 @@ sources:
     hash: e8d7c5923d98
     ingested: 2026-11-26
   - id: research-gap-g3-reconcile-defaults
-    hash: b7be72012393
+    hash: b7be7201239c
     ingested: 2026-11-26
   - id: research-gap-m1-finalizers
     hash: 014549e333b6
@@ -102,7 +102,7 @@ sources:
     hash: 62aafaded9c0
     ingested: 2026-11-26
   - id: research-gap-m3-status-conditions
-    hash: 07099fedb0c8
+    hash: 07099fedb0c0
     ingested: 2026-11-26
   - id: research-gap-m4-ssa-conflict-policy
     hash: 28e595eae3e0

@@ -12,7 +12,7 @@ sources:
     hash: 731a6941f9db
     ingested: 2026-11-25
   - id: research-declarative-vs-imperative
-    hash: 570767ba4094
+    hash: 570767ba4095
     ingested: 2026-11-25
   - id: research-level-triggered-vs-edge-triggered
     hash: 27a34aa0de59

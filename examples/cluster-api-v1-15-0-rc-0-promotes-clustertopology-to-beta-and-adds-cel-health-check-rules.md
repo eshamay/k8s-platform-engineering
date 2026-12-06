@@ -9,7 +9,7 @@ sources:
     hash: c3d485fa58ae
     ingested: 2026-11-26
   - id: research-gap-b1-recheck-capi-argocd
-    hash: 832b86e20750
+    hash: 8ddfe827b22b
     ingested: 2026-11-26
 aliases: []
 tags: [cluster-api, clusterclass, release, feature-gates, pre-release]

@@ -12,7 +12,7 @@ sources:
     hash: baca2cdf965d
     ingested: 2026-11-26
   - id: research-gap-m3-status-conditions
-    hash: 07099fedb0c8
+    hash: 07099fedb0c0
     ingested: 2026-11-26
 aliases: []
 tags: [pitfall, observedgeneration, conditions, ack, argo-cd]

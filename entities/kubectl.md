@@ -6,7 +6,7 @@ created: 2026-11-25
 updated: 2026-11-25
 sources:
   - id: research-declarative-vs-imperative
-    hash: 570767ba4094
+    hash: 570767ba4095
     ingested: 2026-11-25
   - id: research-server-side-apply-and-field-ownership
     hash: 1f12c486354e

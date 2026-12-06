@@ -7,7 +7,7 @@ updated: 2026-11-27
 delivered: 2026-11-26
 sources:
   - id: research-gap-g3-reconcile-defaults
-    hash: b7be72012393
+    hash: b7be7201239c
     ingested: 2026-11-26
   - id: research-gap-g3-flux-ssa-helm
     hash: e825557fc5c4

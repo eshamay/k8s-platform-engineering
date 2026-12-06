@@ -9,7 +9,7 @@ sources:
     hash: 014549e333b6
     ingested: 2026-11-26
   - id: research-finalizers
-    hash: ca11dffc241b
+    hash: ca11dffc241e
     ingested: 2026-11-25
   - id: research-gap-g1-gitops-drift-incidents
     hash: 0a1a75f3cab5

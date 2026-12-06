@@ -9,7 +9,7 @@ sources:
     hash: d152f98abb04
     ingested: 2026-11-26
   - id: research-gap-b1-recheck-capi-argocd
-    hash: 832b86e20750
+    hash: 8ddfe827b22b
     ingested: 2026-11-26
 aliases: [argo cd default sharding]
 tags: [argo-cd, sharding, defaults, documentation-conflict, verified]

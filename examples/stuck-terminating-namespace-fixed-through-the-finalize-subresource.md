@@ -9,7 +9,7 @@ sources:
     hash: 31da0061e2fb
     ingested: 2026-11-26
   - id: research-finalizers
-    hash: ca11dffc241b
+    hash: ca11dffc241e
     ingested: 2026-11-25
   - id: research-pitfalls-and-case-studies
     hash: 9407913c2448
