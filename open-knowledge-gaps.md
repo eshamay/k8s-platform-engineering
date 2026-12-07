@@ -91,6 +91,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Named production adopters of control-plane tools — status: open
 
+- **Id:** g-20261125-ba07
 - **Question:** Which named organizations run Crossplane, ACK, Config Connector, Cluster API, or kcp in production, and with what object counts?
 - **Why it matters:** The dossier's use cases rest on vendor documentation and announcements, so adoption evidence is missing.
 - **Owner:** unassigned
@@ -111,6 +112,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Independent scale benchmarks for etcd, vcluster, and kcp — status: open
 
+- **Id:** g-20261125-bbf2
 - **Question:** What do independent benchmarks show for the 30,000 to 40,000 object degradation point, roughly 100 vCluster tenants, 1000+ kcp tenants, and the million-workspace kcp goal?
 - **Why it matters:** These figures come from vendors with a stake in the answer and depend on the workload.
 - **Owner:** unassigned
@@ -123,6 +125,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Control-plane-as-platform outage postmortems — status: open
 
+- **Id:** g-20261125-900f
 - **Question:** Are there public postmortems of outages caused by CRD deletion cascades, etcd quota alarms, or controller storms?
 - **Why it matters:** The pitfalls pages lack real incident evidence.
 - **Owner:** unassigned
@@ -138,6 +141,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Community direction for the Kubernetes-as-a-kernel distribution model — status: open
 
+- **Id:** g-20261125-8989
 - **Question:** Does the Ænix "distribution" model reflect community direction, for example in a SIG or KEP, or only one vendor's view?
 - **Why it matters:** It determines how much weight the non-container use cases deserve.
 - **Owner:** unassigned
@@ -150,6 +154,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Argo CD versus Flux head-to-head behavior — status: open
 
+- **Id:** g-20261125-acc1
 - **Question:** How do Argo CD and Flux compare in practice on drift correction, pruning, multi-tenancy, and failure behavior, according to neutral sources?
 - **Why it matters:** The current comparison page merges separate documentation pages and is not a head-to-head analysis.
 - **Owner:** unassigned
@@ -163,6 +168,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Current Crossplane terminology versus the early claims-and-classes model — status: open
 
+- **Id:** g-20261125-02cb
 - **Question:** Which parts of Crossplane's 2018-era claims and resource classes design survive in the current composite resource, composition, and function model?
 - **Why it matters:** The original announcement is still widely quoted, and its terminology may mislead readers of current documentation.
 - **Owner:** unassigned
@@ -175,6 +181,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Origin of the Level driven, not edge driven guidance — status: open
 
+- **Id:** g-20261125-b37d
 - **Question:** Where is the Kubernetes Controller Writing Guide that the Ayson post quotes as "Level driven, not edge driven," and does it say more about expectations?
 - **Why it matters:** The quote is cited second-hand, and the original guide URL was not located.
 - **Owner:** unassigned
@@ -187,6 +194,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Incidents caused by lost events or edge-triggered design — status: open
 
+- **Id:** g-20261125-3c80
 - **Question:** Are there named-company postmortems or case studies where a lost event, stale cache, or edge-triggered design caused an outage?
 - **Why it matters:** The pitfalls pages rely on explainers and framework docs. The Render informer blog post and the ondemandenv.dev Thermostat article could not be fetched, so they may hold evidence.
 - **Owner:** unassigned
@@ -200,6 +208,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Reconcile defaults for Crossplane, ACK, and Cluster API — status: open
 
+- **Id:** g-20261125-3c0f
 - **Question:** What are the default poll or resync intervals and drift-recovery behaviors of Crossplane providers, ACK controllers, and Cluster API controllers?
 - **Why it matters:** The cadence comparison has empty cells for these tools because the pages fetched did not state the values.
 - **Owner:** unassigned
@@ -217,6 +226,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Named end-user case study of convergence trouble — status: open
 
+- **Id:** g-20261125-283f
 - **Question:** Is there a named-company case study or primary postmortem in which retry amplification, stale caches, or slow convergence in a Kubernetes controller caused an incident?
 - **Why it matters:** The dossier found none, and its only retry-storm postmortem is a secondary vendor-blog account of a GitHub incident that did not involve Kubernetes. See [findings/retry-storms-and-unbounded-retries](findings/retry-storms-and-unbounded-retries.md).
 - **Owner:** unassigned
@@ -230,6 +240,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Flux helm-controller override-manager and dry-run failure recovery — status: open
 
+- **Id:** g-20261125-e6c2
 - **Question:** Does official Flux documentation confirm the `--override-manager` flag, its availability since helm-controller v1.5.0, and the recommended recovery when the server-side dry-run fails on a conflicting field manager?
 - **Why it matters:** The only source is a community reply, and the dry-run failure stops all drift correction. See [findings/field-ownership-blocks-drift-correction](findings/field-ownership-blocks-drift-correction.md).
 - **Owner:** unassigned
@@ -246,6 +257,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Production incidents from drift correction — status: open
 
+- **Id:** g-20261125-fd98
 - **Question:** Which named companies run drift-correcting controllers in production, and has any published postmortem described a revert loop, a blocked correction, or a remediation storm?
 - **Why it matters:** The dossier found no named adopters or incident accounts, so the pitfalls rest on documentation and issue threads. See [findings/controllers-fighting-over-fields-cause-revert-loops](findings/controllers-fighting-over-fields-cause-revert-loops.md) and [findings/remediation-can-amplify-an-outage](findings/remediation-can-amplify-an-outage.md).
 - **Owner:** unassigned
@@ -258,6 +270,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## kro drift issue history and comparability of ten-hour resyncs — status: open
 
+- **Id:** g-20261125-c4d0
 - **Question:** What is the true history of kro issue 753 (reported bug, duplicate of issue 323, closed 2025-11-04), and are ACK's 10-hour resync and kro's 10-hour resync comparable mechanisms (informer resync versus explicit requeue)?
 - **Why it matters:** The digest of the issue was internally inconsistent, and the comparison table treats the two figures side by side. See [comparisons/drift-detection-mechanisms-across-tools](comparisons/drift-detection-mechanisms-across-tools.md).
 - **Owner:** unassigned
@@ -269,6 +282,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Argo CD multi-cluster hub-and-spoke and ApplicationSets — status: open
 
+- **Id:** g-20261125-a344
 - **Question:** How does Argo CD handle hub-and-spoke multi-cluster delivery (pull versus push from a central instance), and how do ApplicationSets generate applications across a fleet?
 - **Why it matters:** The dossier's AWS multi-cluster GitOps article returned only site navigation, so the fleet story for Argo CD is missing, and "pull" is less clear when one central Argo CD instance reaches into many clusters.
 - **Owner:** unassigned
@@ -281,6 +295,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Secret management in GitOps agents — status: open
 
+- **Id:** g-20261125-d2a9
 - **Question:** How do Argo CD and Flux handle secrets (SOPS, KMS, external secret operators), and what are the failure modes?
 - **Why it matters:** The dossier says Flux decrypts SOPS and KMS secrets in the controller but did not read Argo CD's secret-management page, so the comparison is one-sided.
 - **Owner:** unassigned
@@ -294,6 +309,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Named GitOps adopters and GitOps-caused outages — status: open
 
+- **Id:** g-20261125-feca
 - **Question:** Which named organizations run pull-based GitOps at scale, and what outages or near-misses has it caused (bad prune, runaway sync, credential compromise of the agent)?
 - **Why it matters:** The dossier found no named production case studies, scale figures, or postmortems, so pitfalls on the GitOps pages rest on documentation warnings.
 - **Owner:** unassigned
@@ -310,6 +326,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Config Connector and ACK behavior under a GitOps agent — status: open
 
+- **Id:** g-20261125-db84
 - **Question:** What happens to cloud resources when a GitOps agent prunes a Config Connector or ACK object, and how do deletion and abandon policies interact with Argo CD prune and Flux garbage collection?
 - **Why it matters:** The dossier covered neither ACK specifics nor Config Connector deletion and abandon behavior, yet pruning a custom resource can delete real infrastructure.
 - **Owner:** unassigned
@@ -324,6 +341,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Git versus OCI as the canonical GitOps source — status: open
 
+- **Id:** g-20261125-e797
 - **Question:** Do independent sources show measurable security or operational benefits from signed OCI artifacts over direct Git pulls, and when does Argo CD support equivalent flows?
 - **Why it matters:** The only evidence in the dossier is a vendor reference architecture, and Flux and Argo CD documentation frame the choice differently. See [decisions/git-versus-oci-as-the-canonical-source](decisions/git-versus-oci-as-the-canonical-source.md).
 - **Owner:** unassigned
@@ -336,6 +354,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## How Argo CD, Config Connector, ACK, and Cluster API key resources by GVK — status: open
 
+- **Id:** g-20261125-194c
 - **Question:** How do Argo CD's resource tracking, Config Connector, ACK, and Cluster API identify and prune resources by GVK, especially across API version changes?
 - **Why it matters:** The dossier read no source on this, and the answer determines whether an upstream API version removal or a CRD version change orphans or mis-prunes resources under these tools. See [concepts/gvk-and-gvr](concepts/gvk-and-gvr.md).
 - **Owner:** unassigned
@@ -349,6 +368,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Informer and cache behavior keyed by GVR — status: open
 
+- **Id:** g-20261125-a3dc
 - **Question:** How do informers and client caches key their watches and stores by GVR or GVK, and what happens to them when a CRD is added, removed, or changes served versions?
 - **Why it matters:** The dossier's source on clients and caches returned empty content, so cache behavior is uncovered. See [concepts/informers-reflectors-and-workqueues](concepts/informers-reflectors-and-workqueues.md).
 - **Owner:** unassigned
@@ -361,6 +381,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## CRD scale limits — status: open
 
+- **Id:** g-20261125-7831
 - **Question:** What are the authoritative limits on the number of CRDs per cluster, custom resources per type, and apiserver memory per CRD, and is the roughly 1.5 MB object limit from a secondary source correct?
 - **Why it matters:** No source read gives official numbers, and the object-size figure comes from one independent explainer. See [findings/etcd-scale-limits-of-the-shared-store](findings/etcd-scale-limits-of-the-shared-store.md).
 - **Owner:** unassigned
@@ -374,6 +395,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## CRD handling in Cluster API, Config Connector, ACK, and Backstage — status: open
 
+- **Id:** g-20261125-c36a
 - **Question:** How do Cluster API, Config Connector, and ACK handle CRD versioning contracts, very large CRDs, and controller scoping, and how does Backstage consume CRDs?
 - **Why it matters:** The CRD dossier did not cover them because its searches returned nothing, so no entity pages were extended and no Backstage page was created. See [entities/cluster-api](entities/cluster-api.md), [entities/config-connector](entities/config-connector.md), and [entities/ack](entities/ack.md).
 - **Owner:** unassigned
@@ -386,6 +408,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Contents of the k8s.af admission webhook postmortems — status: open
 
+- **Id:** g-20261125-b710
 - **Question:** What do the linked postmortems on admission webhook outages, such as the 2019 Jetstack post and the Airbnb KubeCon NA 2020 talk, actually report?
 - **Why it matters:** The dossier read only index entries. See [findings/admission-webhook-outages-are-a-recurring-failure-class](findings/admission-webhook-outages-are-a-recurring-failure-class.md).
 - **Owner:** unassigned
@@ -397,6 +420,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## kro status schema and Crossplane v2 status propagation — status: open
 
+- **Id:** g-20261125-a9a9
 - **Question:** How do kro ResourceGraphDefinitions define and populate instance status, and how does Crossplane v2 propagate readiness from a function pipeline into composite status?
 - **Why it matters:** The dossier read only the kro overview (the RGD URL returned 404) and not the Crossplane composition-function documentation. See [entities/kro](entities/kro.md) and [examples/crossplane-xr-spec-pins-composition-and-status-reports-synced-and-ready](examples/crossplane-xr-spec-pins-composition-and-status-reports-synced-and-ready.md).
 - **Owner:** unassigned
@@ -411,6 +435,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Config Connector and Argo CD status semantics beyond health checks — status: open
 
+- **Id:** g-20261125-2e82
 - **Question:** What conditions and generation tracking do Config Connector resources publish, and how does Argo CD interpret status beyond its health checks?
 - **Why it matters:** No primary source on Config Connector was fetched and Argo CD was read only for health. See [entities/config-connector](entities/config-connector.md) and [entities/argo-cd](entities/argo-cd.md).
 - **Owner:** unassigned
@@ -424,6 +449,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Where observedGeneration should live — status: open
 
+- **Id:** g-20261125-ff38
 - **Question:** Should `observedGeneration` live at the top level of status, on each condition, or both, given that the conventions say per condition while Flux and Cluster API use a top-level field?
 - **Why it matters:** Consumers need one rule to detect stale status. See [comparisons/observedgeneration-top-level-versus-per-condition](comparisons/observedgeneration-top-level-versus-per-condition.md).
 - **Owner:** unassigned
@@ -437,6 +463,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Generic readiness when Cluster API moves from Ready to Available — status: open
 
+- **Id:** g-20261125-f18e
 - **Question:** How should generic tools such as Flux and kstatus judge Cluster API objects now that Cluster API is replacing `Ready` with `Available`?
 - **Why it matters:** Flux added CEL health checks, but a general answer is unresolved. See [findings/premature-readiness-in-kstatus-based-tools](findings/premature-readiness-in-kstatus-based-tools.md) and [entities/cluster-api](entities/cluster-api.md).
 - **Owner:** unassigned
@@ -450,6 +477,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Named case studies and postmortems for status problems — status: open
 
+- **Id:** g-20261125-d9cc
 - **Question:** Are there named end-user case studies or postmortems about reconcile loops, stale status, or false readiness caused by status handling?
 - **Why it matters:** The dossier found only project docs and issues. See [findings/misleading-readiness-and-stale-status](findings/misleading-readiness-and-stale-status.md).
 - **Owner:** unassigned
@@ -462,6 +490,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Server-side apply behavior in kro, ACK, Config Connector, and Helm 4 — status: open
 
+- **Id:** g-20261125-3042
 - **Question:** How do kro, ACK, Config Connector, and Helm 4 set field managers, force conflicts, and reconcile fields owned by other controllers, and does Helm 4.0.0 really enable server-side apply by default for new releases?
 - **Why it matters:** The dossier could not read a primary source for any of them: the kro page returned empty content, no ACK or Config Connector page was found, and the Helm 4 default rests on one personal blog. See [comparisons/ssa-conflict-policy-across-tools](comparisons/ssa-conflict-policy-across-tools.md) and [entities/helm](entities/helm.md).
 - **Owner:** unassigned
@@ -476,6 +505,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Best default conflict policy for teams running GitOps and in-cluster controllers — status: open
 
+- **Id:** g-20261125-e5eb
 - **Question:** What default conflict policy should a platform team choose when a GitOps tool and in-cluster controllers write the same objects, given that the Kubernetes maintainers advise controllers to force and CD tools to surface conflicts while Argo CD and Flux both force?
 - **Why it matters:** The dossier says its sources do not settle the question, and the answer decides whether revert loops or blocked automation are the more likely failure. See [decisions/force-conflicts-or-surface-them-to-humans](decisions/force-conflicts-or-surface-them-to-humans.md).
 - **Owner:** unassigned
@@ -488,6 +518,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Crossplane v2 server-side apply behavior and external writers — status: open
 
+- **Id:** g-20261125-a88f
 - **Question:** How does Crossplane v2 use server-side apply compared with the v1.20 alpha page, and is Crossplane issue 7453 (an external controller's forced field disappearing from a composite resource on v2.3.1) a real bug or a `managedFields` visibility mistake?
 - **Why it matters:** The dossier read only the v1.20 concept page and an unresolved, stale issue whose claim a maintainer could not reproduce. See [findings/managedfields-are-hidden-from-kubectl-output-by-default](findings/managedfields-are-hidden-from-kubectl-output-by-default.md) and [entities/crossplane](entities/crossplane.md).
 - **Owner:** unassigned
@@ -502,6 +533,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Cluster API field ownership rules and Argo CD Server-Side Diff stability — status: open
 
+- **Id:** g-20261125-9c49
 - **Question:** Which fields does the Cluster API topology controller own compared with infrastructure and control plane providers, and is Argo CD Server-Side Diff stable since 3.1.0 as one blog claims?
 - **Why it matters:** The dossier read only the Cluster API pull request description and relied on a personal blog for the Argo CD stability claim. See [examples/cluster-api-topology-controller-uses-ssa-for-co-authored-objects](examples/cluster-api-topology-controller-uses-ssa-for-co-authored-objects.md) and [examples/argo-cd-server-side-diff-ends-false-out-of-sync-from-server-defaults](examples/argo-cd-server-side-diff-ends-false-out-of-sync-from-server-defaults.md).
 - **Owner:** unassigned
@@ -515,6 +547,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Kyverno webhook failure modes and availability — status: open
 
+- **Id:** g-20261125-88a8
 - **Question:** How does Kyverno configure its own webhook failurePolicy, and how does it behave when its pods are unavailable?
 - **Why it matters:** Kyverno was documented only for its CEL policy types, so the resilience benefit of generated native policies is unquantified. See [comparisons/kyverno-versus-native-validating-admission-policy](comparisons/kyverno-versus-native-validating-admission-policy.md).
 - **Owner:** unassigned
@@ -526,6 +559,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Named operator failure postmortems — status: open
 
+- **Id:** g-20261125-9814
 - **Question:** Which named organizations have published postmortems of operator failures such as stuck finalizers, reconcile storms, or CRD upgrade breakage, and what did they conclude?
 - **Why it matters:** The operator-pattern dossier found no named-company case study, so its pitfall catalog rests on documentation. See [concepts/operator-pattern](concepts/operator-pattern.md) and [findings/finalizers-strand-objects-in-terminating-when-the-controller-is-missing-or-failing](findings/finalizers-strand-objects-in-terminating-when-the-controller-is-missing-or-failing.md).
 - **Owner:** unassigned
@@ -539,6 +573,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Criteria for choosing an operator framework or language — status: open
 
+- **Id:** g-20261125-49a1
 - **Question:** What criteria should a team use to choose among Kubebuilder, Operator SDK, Kopf, the Java Operator SDK, kube-rs, KubeOps, and Metacontroller, given that the CNCF white paper favors Go while the Kubernetes page lists many languages?
 - **Why it matters:** No source in the dossier gives selection criteria. See [entities/operator-sdk](entities/operator-sdk.md) and [entities/kube-rs](entities/kube-rs.md).
 - **Owner:** unassigned
@@ -551,6 +586,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Operator SDK capability levels for composition-based operators — status: open
 
+- **Id:** g-20261125-50c1
 - **Question:** How strictly do the five Operator SDK capability levels apply to non-Go or generic-composition operators such as kro and Crossplane?
 - **Why it matters:** The dossier calls the level descriptions high level and unclear for these tools. See [entities/operator-sdk](entities/operator-sdk.md).
 - **Owner:** unassigned
@@ -564,6 +600,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Argo CD and Config Connector as operators — status: open
 
+- **Id:** g-20261125-8cb8
 - **Question:** How do Argo CD and Config Connector handle failures as operators, and do they follow the one-controller-per-concern guidance?
 - **Why it matters:** The operator-pattern dossier fetched no page on either tool. See [entities/argo-cd](entities/argo-cd.md) and [entities/config-connector](entities/config-connector.md).
 - **Owner:** unassigned
@@ -576,6 +613,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Backstage and the operator pattern — status: open
 
+- **Id:** g-20261125-507f
 - **Question:** How does Backstage relate to the operator pattern, for example as a portal over operator-managed custom resources?
 - **Why it matters:** No source in the wiki covers Backstage, so the platform-engineering layer above operators is missing. See [concepts/operator-pattern](concepts/operator-pattern.md).
 - **Owner:** unassigned
@@ -589,6 +627,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Named postmortems of runaway reconcile loops — status: open
 
+- **Id:** g-20261125-7cee
 - **Question:** Which named organizations have published postmortems of a runaway or self-triggered reconcile loop, and what were the causes and fixes?
 - **Why it matters:** The dossier found only guidance and no incident reports, so the self-triggered loop finding rests on secondary sources. See [findings/self-triggered-reconcile-loops-generate-their-own-events](findings/self-triggered-reconcile-loops-generate-their-own-events.md).
 - **Owner:** unassigned
@@ -600,6 +639,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## kro and Cluster API idempotency for external and infrastructure creates — status: open
 
+- **Id:** g-20261125-18fa
 - **Question:** How do kro (repeated reconciliation and partial failure of a resource graph) and Cluster API (provisioning infrastructure through providers) keep creates idempotent, and do they use markers, deterministic names, or adoption like Crossplane, ACK, and Config Connector?
 - **Why it matters:** The idempotency dossier could not read kro's instance and reconciliation pages (empty scrape) and found no readable Cluster API source, so two of the tools in scope are missing from [comparisons/ambiguous-create-and-adoption-strategies-across-crossplane-sap-ack-and-config-connector](comparisons/ambiguous-create-and-adoption-strategies-across-crossplane-sap-ack-and-config-connector.md).
 - **Owner:** unassigned
@@ -613,6 +653,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Production outcomes of adopt-or-create versus explicit import — status: open
 
+- **Id:** g-20261125-ed95
 - **Question:** What do production teams report when they use ACK `adopt-or-create`, Config Connector acquisition, or Crossplane Observe-then-manage, compared with SAP's explicit-intent design, and which default is safer?
 - **Why it matters:** The dossier says the sources do not compare outcomes, so [decisions/adopt-or-create-or-require-explicit-import](decisions/adopt-or-create-or-require-explicit-import.md) cannot be settled.
 - **Owner:** unassigned
@@ -625,6 +666,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Postmortems of leaked or duplicated cloud resources from ambiguous creates — status: open
 
+- **Id:** g-20261125-bcae
 - **Question:** Are there named postmortems or conference talks describing leaked or duplicated cloud resources after a controller crashed between a create call and recording its result?
 - **Why it matters:** The dossier's evidence is GitHub issues only, such as Crossplane issue 3037, so [findings/an-ambiguous-create-result-halts-reconciliation-until-a-human-intervenes](findings/an-ambiguous-create-result-halts-reconciliation-until-a-human-intervenes.md) lacks incident accounts with cost or scale.
 - **Owner:** unassigned
@@ -637,6 +679,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Cache narrowing options in controller-runtime — status: open
 
+- **Id:** g-20261125-febb
 - **Question:** Which controller-runtime options (cache selectors, transforms, disabling the cache for specific types, metadata-only informers) reduce informer cache memory, and what do they cost?
 - **Why it matters:** The cache blog says memory grows with watched objects and has no eviction, but only about 100,000 of about 150,000 characters were read, so the mitigations may be in the unread part.
 - **Owner:** unassigned
@@ -649,6 +692,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Flux shared caches and Crossplane performance guidance — status: open
 
+- **Id:** g-20261125-941c
 - **Question:** How do Flux controllers share or isolate informer caches, and what does Crossplane's current performance and sharding guidance say?
 - **Why it matters:** The dossier found Flux tuning flags but no informer internals, and the guessed Crossplane performance guide URL returned 404, so the scale gap still has no Flux or Crossplane sharding data.
 - **Owner:** unassigned
@@ -661,6 +705,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Resolution of Crossplane issue 7801 on credential protection — status: open
 
+- **Id:** g-20261125-c6da
 - **Question:** Was Crossplane issue 7801 resolved, and did a fix such as Secret finalizers, credential caching, or ordered teardown ship?
 - **Why it matters:** The issue is a proposal discussion and its outcome is unknown. See [findings/a-credentials-secret-without-a-finalizer-can-vanish-before-managed-resources-finish-cleanup](findings/a-credentials-secret-without-a-finalizer-can-vanish-before-managed-resources-finish-cleanup.md) and [decisions/protect-shared-credentials-with-finalizers-caching-or-ordered-teardown](decisions/protect-shared-credentials-with-finalizers-caching-or-ordered-teardown.md).
 - **Owner:** unassigned
@@ -673,6 +718,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## How ACK, Config Connector, and kro name and remove their finalizers — status: open
 
+- **Id:** g-20261125-2af1
 - **Question:** What finalizer names do ACK, Config Connector, and kro put on objects, and how and when does each remove them?
 - **Why it matters:** Their documentation pages do not explain it, so a comparison would need live objects or source code. See [comparisons/finalizer-gated-teardown-across-argo-cd-flux-kro-and-cluster-api](comparisons/finalizer-gated-teardown-across-argo-cd-flux-kro-and-cluster-api.md).
 - **Owner:** unassigned
@@ -687,6 +733,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## What happens when blockOwnerDeletion is set without finalizers permission — status: open
 
+- **Id:** g-20261125-ff77
 - **Question:** When a controller sets `blockOwnerDeletion: true` without `update` on the owner's `/finalizers` subresource, does the API server reject the write or silently drop the flag?
 - **Why it matters:** An official page describes an admission check and a controller-author blog describes silent dropping, so the failure mode is disputed. See [findings/blockownerdeletion-needs-permission-on-the-owner-and-the-failure-mode-is-disputed](findings/blockownerdeletion-needs-permission-on-the-owner-and-the-failure-mode-is-disputed.md).
 - **Owner:** unassigned
@@ -699,6 +746,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Crossplane v2 namespaced composites and managementPolicies versus garbage collection — status: open
 
+- **Id:** g-20261125-5db7
 - **Question:** How do Crossplane v2 namespaced composite resources and `managementPolicies` interact with owner-reference cascades and the composite deletion policy?
 - **Why it matters:** The dossier read the v2.4 Compositions page only through a summary that did not cover either topic. See [examples/crossplane-foreground-and-pipeline-deletion-policies-order-composed-resource-teardown](examples/crossplane-foreground-and-pipeline-deletion-policies-order-composed-resource-teardown.md).
 - **Owner:** unassigned
@@ -712,6 +760,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## KEPs on cross-namespace ownership and garbage collector performance — status: open
 
+- **Id:** g-20261125-a939
 - **Question:** Do any Kubernetes enhancement proposals or conference talks address cross-namespace ownership or garbage collector performance, and are the design archive's foreground and background labels outdated?
 - **Why it matters:** The dossier fetched no KEPs, and its summaries of the finalizers blog and the design proposal conflicted with current documentation. See [concepts/owner-references-and-garbage-collection](concepts/owner-references-and-garbage-collection.md).
 - **Owner:** unassigned
@@ -725,6 +774,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## How a platform should choose condition polarity — status: open
 
+- **Id:** g-20261125-9f49
 - **Question:** Should new condition types be abnormal-true (as kstatus prefers) or positive (as the Cluster API proposal and the API conventions lean), and what evidence shows which choice produces fewer misreadings by generic tools?
 - **Why it matters:** The sources read leave the choice to authors, so the wiki cannot recommend one. See [decisions/choose-abnormal-true-or-positive-polarity-for-new-condition-types](decisions/choose-abnormal-true-or-positive-polarity-for-new-condition-types.md).
 - **Owner:** unassigned
@@ -738,6 +788,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Adoption and orphaning behavior in Cluster API, kro, and controller-runtime operators — status: open
 
+- **Id:** g-20261125-f6eb
 - **Question:** How do Cluster API, kro, and plain controller-runtime operators handle adopting an existing resource and orphaning one on delete?
 - **Why it matters:** The managed resource dossier found no readable primary source for these tools, so [comparisons/observe-only-and-keep-controls-across-crossplane-config-connector-and-ack](comparisons/observe-only-and-keep-controls-across-crossplane-config-connector-and-ack.md) covers only Crossplane, Config Connector, and ACK.
 - **Owner:** unassigned
@@ -750,6 +801,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Behavior of namespaced v2 managed resources when a namespace is deleted while the provider is down — status: open
 
+- **Id:** g-20261125-c996
 - **Question:** What happens to namespaced Crossplane v2 managed resources when their namespace is deleted while the provider is absent, beyond the finalizer note?
 - **Why it matters:** The dossier says deletion hangs without the provider and that hand-removing the finalizer orphans the real resource, but the Crossplane docs do not state the namespace-deletion case clearly.
 - **Owner:** unassigned
@@ -762,6 +814,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Per-provider external-name defaults — status: open
 
+- **Id:** g-20261125-c2d8
 - **Question:** What is the default `crossplane.io/external-name` for each major provider and resource kind?
 - **Why it matters:** One source says the default is the object name for S3 and another says external resources are named like the Kubernetes object by default, and per-provider variation is not documented in one place.
 - **Owner:** unassigned
@@ -774,6 +827,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Flux handling of composite resources and kro instances — status: open
 
+- **Id:** g-20261125-e53e
 - **Question:** How do Flux health checks, `dependsOn`, and CRD ordering behave with Crossplane XRs and kro instances, and does Flux need the same ownerReference or tracking recipes that Argo CD needs?
 - **Why it matters:** The composite resources dossier read Argo CD interaction only and no Flux material, yet Flux is a primary tool of this wiki. See [examples/kro-resources-need-owner-references-and-tracking-ids-to-be-tracked-by-argo-cd](examples/kro-resources-need-owner-references-and-tracking-ids-to-be-tracked-by-argo-cd.md) and [entities/flux](entities/flux.md).
 - **Owner:** unassigned
@@ -787,6 +841,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Scale of composite resources per controller — status: open
 
+- **Id:** g-20261125-0e18
 - **Question:** How many composites and composed children can a Crossplane function pipeline or a kro dynamic controller reconcile, and what do the tuning pages report?
 - **Why it matters:** The composite resources dossier found no numbers for either tool and did not read kro's tuning documentation, so platform sizing has no evidence. See [comparisons/crossplane-composition-functions-versus-kro-resource-graph-execution-models](comparisons/crossplane-composition-functions-versus-kro-resource-graph-execution-models.md).
 - **Owner:** unassigned
@@ -798,6 +853,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Feature parity of function-kro with standalone kro — status: open
 
+- **Id:** g-20261125-767b
 - **Question:** Does `function-kro` really reach full feature parity with a standalone kro ResourceGraphDefinition, and how do readiness and revision behavior differ when the graph runs inside a Crossplane pipeline?
 - **Why it matters:** The parity claim comes from the Crossplane project's own announcement, and the choice between running kro alone or inside Crossplane depends on it. See [entities/function-kro](entities/function-kro.md) and [decisions/choose-kro-crossplane-or-both-for-a-platform-abstraction-layer](decisions/choose-kro-crossplane-or-both-for-a-platform-abstraction-layer.md).
 - **Owner:** unassigned
@@ -810,6 +866,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Config Connector and ACK behavior when wrapped by compositions — status: open
 
+- **Id:** g-20261125-da0f
 - **Question:** How do Config Connector and ACK readiness conditions and deletion policies interact when their resources are composed by a Crossplane Composition or a kro ResourceGraphDefinition?
 - **Why it matters:** Both are the managed-resource layer that compositions typically wrap, but the dossier's pages say nothing about this interplay, and the ACK drift recovery and deletion policy topics were not opened. See [sources/research-composition](sources/research-composition.md), [entities/config-connector](entities/config-connector.md), and [entities/ack](entities/ack.md).
 - **Owner:** unassigned
@@ -822,6 +879,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Upjet runtime execution model and cost — status: open
 
+- **Id:** g-20261125-268b
 - **Question:** How do Upjet-generated Crossplane controllers run Terraform logic at runtime, as a CLI subprocess or in-process, and what do they cost in memory and performance?
 - **Why it matters:** The Upjet repository summary says controllers reuse Terraform's resource logic, but the runtime shape was not confirmed, and the generated official AWS, Azure, and GCP providers depend on it. See [sources/research-provider](sources/research-provider.md), [entities/upjet](entities/upjet.md), and [findings/generated-provider-catalogs-inherit-the-behavior-and-bugs-of-their-generator](findings/generated-provider-catalogs-inherit-the-behavior-and-bugs-of-their-generator.md).
 - **Owner:** unassigned
@@ -834,6 +892,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Flux and Argo CD handling of provider-managed resources — status: open
 
+- **Id:** g-20261125-8d51
 - **Question:** How do Flux and Argo CD treat provider-managed resources in terms of health checks, pruning, ordering, and deletion, and does a provider's own condition model interact with their health assessment?
 - **Why it matters:** Provider objects delete cloud resources when removed, and the Providers dossier only mentions GitOps through Config Connector's trusted-repository advice. Both agents are a layer that can prune a managed resource. See [sources/research-provider](sources/research-provider.md), [concepts/provider](concepts/provider.md), and [findings/unintended-deletion-through-prune](findings/unintended-deletion-through-prune.md).
 - **Owner:** unassigned
@@ -847,6 +906,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Flux source-controller internals and artifact serving under leader election — status: open
 
+- **Id:** g-20261125-6ed4
 - **Question:** How does the Flux source controller store and serve artifacts, how does leader election affect artifact serving when several replicas run, and how does OCI source verification work?
 - **Why it matters:** The Flux deep dive read the source controller only at overview level, yet every downstream controller depends on its artifacts, and the Git-to-Ready lifecycle trace cannot be completed without it. See [entities/flux](entities/flux.md) and [sources/research-flux-deep-dive](sources/research-flux-deep-dive.md).
 - **Owner:** unassigned
@@ -859,6 +919,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Flux sharding in production and the HelmChart labeling rule — status: open
 
+- **Id:** g-20261125-8cb5
 - **Question:** What do production deployments of Flux sharding look like, and what is the exact labeling rule for HelmChart objects that the sharding page cautions about?
 - **Why it matters:** The only adopter in the dossier lists sharding as future work, and the labeling caveat could cause objects to land on the wrong shard. See [findings/sharded-flux-dependents-must-carry-the-same-shard-label-as-their-parents](findings/sharded-flux-dependents-must-carry-the-same-shard-label-as-their-parents.md) and [decisions/shard-flux-controllers-or-tune-intervals-and-concurrency-first](decisions/shard-flux-controllers-or-tune-intervals-and-concurrency-first.md).
 - **Owner:** unassigned
@@ -871,6 +932,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Flux image automation API status and safe promotion policy — status: open
 
+- **Id:** g-20261125-e6fe
 - **Question:** What are the current API versions and maturity of the Flux image automation controllers, and what promotion policy do adopters use to keep automatic tag updates out of production?
 - **Why it matters:** The dossier read the guide as a digest and says current versions and any beta status should be checked, and automatic tag commits are a documented rollout risk. See [findings/automatic-image-tag-updates-can-roll-unintended-versions-into-production](findings/automatic-image-tag-updates-can-roll-unintended-versions-into-production.md).
 - **Owner:** unassigned
@@ -883,6 +945,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Crossplane package dependency resolution, revision activation, and upgrade policy — status: open
 
+- **Id:** g-20261125-b74e
 - **Question:** How does Crossplane resolve dependencies between Providers, Functions, and Configurations, which revision becomes active on an upgrade, and what upgrade policies apply to packages?
 - **Why it matters:** The packages overview in the deep dive lists the four package types but gave no detail on dependency resolution, revisions, or upgrade policy, and staged rollouts depend on it. See [entities/crossplane](entities/crossplane.md) and [concepts/provider](concepts/provider.md).
 - **Owner:** unassigned
@@ -895,6 +958,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Neutral comparisons of Crossplane with Terraform and single-cloud operators — status: open
 
+- **Id:** g-20261125-0bad
 - **Question:** What do neutral sources, such as practitioner benchmarks or independent write-ups, say about Crossplane versus Terraform, OpenTofu, Pulumi, CDK, Config Connector, ACK, and Azure Service Operator?
 - **Why it matters:** The dossier's comparisons come from the Crossplane project and from Encore, a vendor of a competing product, and no primary documentation was read for Config Connector, ACK, or Azure Service Operator. See [comparisons/crossplane-versus-terraform-reconciliation-versus-plan-and-apply](comparisons/crossplane-versus-terraform-reconciliation-versus-plan-and-apply.md) and [comparisons/crossplane-versus-cloud-vendor-add-ons-ack-config-connector-and-aso](comparisons/crossplane-versus-cloud-vendor-add-ons-ack-config-connector-and-aso.md).
 - **Owner:** unassigned
@@ -909,6 +973,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## kro governance status and the future of the Graph API — status: open
 
+- **Id:** g-20261125-66f0
 - **Question:** Is kro a CNCF project or only a Kubernetes SIG Cloud Provider subproject, and how will the alpha Graph API affect RGD stability and adoption?
 - **Why it matters:** One blog says kro is not a CNCF project while kro.run says only that it is a SIG Cloud Provider subproject, and the Graph versus RGD relationship decides which API platform teams should build on.
 - **Owner:** unassigned
@@ -924,6 +989,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Scaling limits of per-RGD kro controllers and named production kro adopters — status: open
 
+- **Id:** g-20261125-1c81
 - **Question:** How does kro behave at scale when every ResourceGraphDefinition starts a dedicated controller, and which organizations run kro in production?
 - **Why it matters:** The dossier found no named production postmortem and no benchmark, and AWS offering a managed EKS capability is the only adoption evidence.
 - **Owner:** unassigned
@@ -939,6 +1005,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Independent benchmarks for Argo CD footprint and portal claims — status: open
 
+- **Id:** g-20261125-cdc6
 - **Question:** Do independent measurements support the vendor claims that Argo CD has a heavier footprint than Flux, that Port goes beyond Backstage, and that a portal alone leaves ticket queues?
 - **Why it matters:** Every comparative claim in the landscape dossier comes from a vendor and none was independently checked.
 - **Owner:** unassigned
@@ -950,6 +1017,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Direct comparison of Config Connector and Crossplane — status: open
 
+- **Id:** g-20261125-af90
 - **Question:** How do Config Connector and Crossplane compare on Google Cloud for composition, ordering, identity, and deletion behavior?
 - **Why it matters:** The dossier's wiki search for a direct comparison returned nothing useful, and the existing add-on comparison is based on a Crossplane maintainer's post.
 - **Owner:** unassigned
@@ -963,6 +1031,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Cloud API rate limits and Crossplane provider reconcile tuning — status: open
 
+- **Id:** g-20261125-014e
 - **Question:** How do AWS, Azure, and GCP API rate limits constrain Crossplane providers, Config Connector, and ACK, and how are poll intervals and `max-reconcile-rate` tuned in practice?
 - **Why it matters:** Cloud throttling is invisible to the Kubernetes machinery, so an operator can fix every Kubernetes-side limit and still be throttled by the cloud. The scale dossier found no source on it, and a search for Crossplane tuning docs failed with a 503.
 - **Owner:** unassigned
@@ -975,6 +1044,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Scaling behavior of kro, ACK, Cluster API, and Config Connector controllers — status: open
 
+- **Id:** g-20261125-3638
 - **Question:** How do the kro, ACK, Cluster API, and Config Connector controllers behave as managed object counts grow?
 - **Why it matters:** The scale dossier covers Flux, Argo CD, and Crossplane only, and the Config Connector page fetch was redirected and not retried.
 - **Owner:** unassigned
@@ -986,6 +1056,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Current Crossplane v2 scaling guidance — status: open
 
+- **Id:** g-20261125-a18b
 - **Question:** What does current Crossplane v2 documentation say about scaling, and does it change the provider-family guidance from 2023?
 - **Why it matters:** The provider-family sources date from 2023, so the decision recorded in [decisions/split-a-large-provider-into-families-or-filter-or-lazy-load-its-crds](decisions/split-a-large-provider-into-families-or-filter-or-lazy-load-its-crds.md) may have been refined since.
 - **Owner:** unassigned
@@ -1000,6 +1071,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Named Flux sharding adopters and API Priority and Fairness incidents — status: open
 
+- **Id:** g-20261125-765f
 - **Question:** Which organizations run sharded Flux, and are there published incidents or postmortems involving API Priority and Fairness throttling?
 - **Why it matters:** The dossier found no named case studies for either, so sharding thresholds and APF failure modes rest on documentation alone.
 - **Owner:** unassigned
@@ -1013,6 +1085,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## First-party pitfall and incident evidence for kro, Config Connector, ACK, and Cluster API — status: open
 
+- **Id:** g-20261125-f317
 - **Question:** What deletion cascades, adoption problems, and upgrade-ordering pitfalls are documented first-hand for kro, Config Connector, ACK, and Cluster API?
 - **Why it matters:** The pitfalls dossier found no first-party material on these tools, so [concepts/pitfalls-and-case-studies](concepts/pitfalls-and-case-studies.md) is strongest for Crossplane, Flux, and Argo CD only.
 - **Owner:** unassigned
@@ -1029,6 +1102,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Force-conflicts versus strip-or-adopt when two controllers co-own a field — status: open
 
+- **Id:** g-20261125-b161
 - **Question:** Is Argo CD's default `--force-conflicts` server-side apply or Flux's strip-or-adopt ignore rule safer when two controllers legitimately co-own a field?
 - **Why it matters:** Neither the Flux blog nor the Argo CD documentation compares the two, yet the choice decides which controller silently loses its writes. See [comparisons/flux-ignore-rules-versus-argo-cd-ignoredifferences-and-force-conflicts-for-drift-fights](comparisons/flux-ignore-rules-versus-argo-cd-ignoredifferences-and-force-conflicts-for-drift-fights.md).
 - **Owner:** unassigned
@@ -1041,6 +1115,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## How often forced finalizer removal orphans guarded resources — status: open
 
+- **Id:** g-20261125-5da7
 - **Question:** How often does force-removing a finalizer, such as through the namespace `/finalize` subresource, leave cloud or external resources orphaned?
 - **Why it matters:** The Red Hat guide treats force removal as the fix while other sources imply it can orphan guarded resources, and no source quantified the risk. See [findings/forcing-a-finalizer-off-skips-cleanup-and-can-leak-billing-resources-or-corrupt-data](findings/forcing-a-finalizer-off-skips-cleanup-and-can-leak-billing-resources-or-corrupt-data.md).
 - **Owner:** unassigned
@@ -1054,6 +1129,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Recent 2024 to 2026 platform incident evidence — status: open
 
+- **Id:** g-20261125-4f1c
 - **Question:** What public postmortems from 2024 to 2026 involve GitOps tools, infrastructure controllers, or cluster upgrades?
 - **Why it matters:** The k8s.af index is mostly 2017 to 2021 and its repository was archived in 2020, and the Flux ignore-rules blog is the only 2026 primary source read.
 - **Owner:** unassigned
@@ -1066,6 +1142,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Which kro version and feature gates the Amazon EKS managed capability runs — status: open
 
+- **Id:** g-20261126-ad37
 - **Question:** Which kro release does the Amazon EKS kro capability run, how quickly does it follow upstream, and does it expose the alpha Graph kind or any feature gate?
 - **Why it matters:** The AWS overview page names no version and lists only the ResourceGraphDefinition, so a platform team cannot tell from it whether the managed capability matches the upstream behavior documented in this wiki.
 - **Owner:** unassigned
@@ -1077,6 +1154,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Which CVE the kcp speaker said the kcp side discovered — status: open
 
+- **Id:** g-20261126-d4bf
 - **Question:** Which CVE does the kcp KubeCon talk transcript refer to when the speaker says another talk covers "the CVE which we discovered", and which components and versions did it affect?
 - **Why it matters:** A vulnerability in a multi-tenant control plane bears on the isolation claims recorded in [comparisons/tenancy-models-namespaces-vcluster-kcp](comparisons/tenancy-models-namespaces-vcluster-kcp.md), and the transcript names no identifier.
 - **Owner:** unassigned
@@ -1088,6 +1166,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 
 ## Crossplane backup and disaster recovery guidance, including Velero and external-name after a restore — status: open
 
+- **Id:** g-20261126-8083
 - **Question:** Does Crossplane's documentation recommend Velero or another backup tool for restoring a control plane, and what must be done with `crossplane.io/external-name` and managed resources after a restore into a new cluster?
 - **Why it matters:** A Terraform user asserts that Crossplane's default disaster recovery relies on Velero and that the external-name annotation must be patched during a recovery without it, which bears on deletion safety and duplicate creation. The wiki has not read Crossplane's own guidance, and related restore failures exist for ACK and Config Connector, see [examples/ack-issue-3142-a-restored-cluster-copy-or-overlapping-controller-install-can-give-one-aws-resource-two-owners](examples/ack-issue-3142-a-restored-cluster-copy-or-overlapping-controller-install-can-give-one-aws-resource-two-owners.md).
 - **Owner:** unassigned
