@@ -43,6 +43,18 @@ Four classes. The contract is enforced by skill scoping and by warning headers i
 
 New documents for `outputs/` follow `methodologies/writing-ramp-up-outputs.md` (audience, content filter, voice, skeleton, process, checklist) and are produced with `workflows/write-ramp-up-output.js`. Check them with `python3 -I bin/lint_outputs.py`. Outputs teach principles, design and architecture; they never carry versions, dates, flags, defaults, release stages, or issue and commit references. Diagrams for outputs follow `methodologies/drawing-diagrams-with-excalidraw.md` and are generated with `bin/figure_gen.py`.
 
+## Ingest brief
+
+Update the matching concept and entity pages first, and promote a concept from `draft` to `active` once it has more than one source behind it. Then create new pages where the source supports them:
+
+- **`findings/`:** one page per distinct pitfall or failure mode (stuck finalizers, SSA conflicts, drift fights, deletion cascades, upgrade breakage), naming the tools that hit it and how each handles or avoids it.
+- **`comparisons/`:** one page per tool-versus-tool or mechanism-versus-mechanism analysis, titled for what is compared (for example `flux-versus-argo-cd-drift-and-prune-defaults`).
+- **`examples/`:** one page per distinct real-world use case or worked example.
+- **`entities/`:** a page for any tool not yet covered (Argo CD, Config Connector, ACK, Cluster API, Backstage and similar).
+- **`decisions/`:** only for a real architecture decision point with named alternatives.
+
+Create a `sources/` page for a cited URL only when it is rich enough to stand alone; otherwise cite the parent dossier source page and list the URLs in its Key claims. Where sources disagree, say so in the prose and draft a gap.
+
 ## Link convention
 
 GitHub does not render Obsidian-style wikilinks, so the stored form of every link in the wiki is a relative Markdown link whose text is the path as it was written, for example `[examples/foo](../examples/foo.md)`, with `[page#heading](page.md#heading-id)` for headings (heading ids include the ` — status: ...` suffix that gap and todo headings carry, so closing a gap changes its id). The sticki skills and page-writer agents still write `[[wikilinks]]`; after any operation that writes pages, run `python3 -I bin/gh_links.py --write` to convert them, then `python3 -I bin/gh_links.py --check` (it must exit 0). `python3 -I bin/gh_links.py --refresh-anchors` repairs anchors whose heading status changed. `raw/` (immutable) and `outputs/` keep their wikilinks, because `bin/build_site.py` resolves the output links for the Pages site. Frontmatter, fenced code and inline code are never converted.
