@@ -4,6 +4,7 @@ type: overview
 status: active
 created: 2026-11-26
 updated: 2026-11-26
+frozen: 2026-12-07
 sources:
   - id: research-gap-o1-argocd-flux-gitops
     hash: 3a5f956bbd5a
