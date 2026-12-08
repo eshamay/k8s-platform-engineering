@@ -82,6 +82,10 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [entities/cozystack](entities/cozystack.md) — packaged PaaS for building a cloud on bare metal (draft)
 - [entities/terraform-operator](entities/terraform-operator.md) — community CRD that starts Terraform workflow pods (active)
 - [entities/gardener](entities/gardener.md) — managed-Kubernetes project with operator sizing guidance (draft)
+- [entities/kro/kro-resource-graphs](entities/kro/kro-resource-graphs.md) — kro (kube-resource-orchestrator): Resource graphs and readiness: Resource graph details; ResourceGraphDefinition schema as a GVK factory; CRD generation from an RGD; Spec schema and status from composed resources; A no-code alternative to a bespoke operator; Conditions and readyWhen; Resource graph… (active)
+- [entities/kro/kro-controller](entities/kro/kro-controller.md) — kro (kube-resource-orchestrator): Controller, apply and drift: Controller tuning; Drift resync and maturity; Server-side apply coverage gap; Admission behavior; Shared queue and tuning defaults; Idempotency coverage gap; Correction on the controller model and adoption evidence; Source-code recheck … (active)
+- [entities/kro/kro-deletion](entities/kro/kro-deletion.md) — kro (kube-resource-orchestrator): Deletion and ownership: Instance deletion; Ownership of child resources; Wrapping ACK objects and the deletion-policy annotation (o3 dossier); v0.10.0 fixes and the alpha deletion policy (o4 dossier) (active)
+- [entities/kro/kro-releases-and-adoption](entities/kro/kro-releases-and-adoption.md) — kro (kube-resource-orchestrator): Releases, ecosystem and adoption: Relationship to GitOps; Hosting under Argo CD and use inside Crossplane; Released version v0.10.0, the Graph API, and governance; First-party pitfall reports from the other-tool pitfalls dossier; Updates from the o5 kro ecosystem d… (active)
 
 ## Sources
 
