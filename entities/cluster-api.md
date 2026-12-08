@@ -23,45 +23,6 @@ sources:
   - id: research-level-triggered-vs-edge-triggered
     hash: 27a34aa0de59
     ingested: 2026-11-25
-  - id: research-self-healing-and-drift-detection
-    hash: 98edc2019c6b
-    ingested: 2026-11-25
-  - id: research-gitops-pull-based-delivery
-    hash: 335ba8f50b2b
-    ingested: 2026-11-25
-  - id: research-spec-status-split
-    hash: 598e6132ea4f
-    ingested: 2026-11-25
-  - id: research-server-side-apply-and-field-ownership
-    hash: 1f12c486354e
-    ingested: 2026-11-25
-  - id: research-operator-pattern
-    hash: eab72eca2e1b
-    ingested: 2026-11-25
-  - id: research-reconciliation-loop
-    hash: df7d66206baf
-    ingested: 2026-11-25
-  - id: research-finalizers
-    hash: ca11dffc241e
-    ingested: 2026-11-25
-  - id: research-owner-references-and-garbage-collection
-    hash: bd4cc1219f2d
-    ingested: 2026-11-25
-  - id: research-conditions
-    hash: 97b224c63502
-    ingested: 2026-11-25
-  - id: research-composite-resource
-    hash: 8640896d06b9
-    ingested: 2026-11-25
-  - id: research-composition
-    hash: f57d89652816
-    ingested: 2026-11-25
-  - id: research-provider
-    hash: 7e43edcd71be
-    ingested: 2026-11-25
-  - id: research-landscape
-    hash: d28204a90545
-    ingested: 2026-11-25
   - id: research-gap-g3-reconcile-defaults
     hash: b7be7201239c
     ingested: 2026-11-26
@@ -248,3 +209,21 @@ Cluster API v1.15.0-rc.0 (2026-11-24, a pre-release) lists two breaking changes 
 ## Cluster API with kro one layer above (bex.co, secondary)
 
 A bex.co post describes a platform as a service built on Cluster API with providers for Hetzner and Proxmox, and says kro would start "one layer up", once a cluster exists, because kro composes Kubernetes objects and has no opinion on where a cluster comes from. This is the author's reasoning about layering, not a tested integration. See [examples/bex-co-weighs-a-kro-resourcegraphdefinition-against-a-hand-rolled-operator-for-a-cluster-api-paas-on-hetzner](../examples/bex-co-weighs-a-kro-resourcegraphdefinition-against-a-hand-rolled-operator-for-a-cluster-api-paas-on-hetzner.md). [sources/bex-co-kro-radar-post](../sources/bex-co-kro-radar-post.md)
+
+## Sources
+
+<!-- sticki:sources begin; written by the CLI, change with cite add -->
+- research-composite-resource hash:8640896d06b9 ingested:2026-11-25
+- research-composition hash:f57d89652816 ingested:2026-11-25
+- research-conditions hash:97b224c63502 ingested:2026-11-25
+- research-finalizers hash:ca11dffc241e ingested:2026-11-25
+- research-gitops-pull-based-delivery hash:335ba8f50b2b ingested:2026-11-25
+- research-landscape hash:d28204a90545 ingested:2026-11-25
+- research-operator-pattern hash:eab72eca2e1b ingested:2026-11-25
+- research-owner-references-and-garbage-collection hash:bd4cc1219f2d ingested:2026-11-25
+- research-provider hash:7e43edcd71be ingested:2026-11-25
+- research-reconciliation-loop hash:df7d66206baf ingested:2026-11-25
+- research-self-healing-and-drift-detection hash:98edc2019c6b ingested:2026-11-25
+- research-server-side-apply-and-field-ownership hash:1f12c486354e ingested:2026-11-25
+- research-spec-status-split hash:598e6132ea4f ingested:2026-11-25
+<!-- sticki:sources end -->

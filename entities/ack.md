@@ -32,30 +32,6 @@ sources:
   - id: research-idempotency
     hash: 4704ffd77903
     ingested: 2026-11-25
-  - id: research-finalizers
-    hash: ca11dffc241e
-    ingested: 2026-11-25
-  - id: research-conditions
-    hash: 97b224c63502
-    ingested: 2026-11-25
-  - id: research-managed-resource
-    hash: 09ca2f9dcdc6
-    ingested: 2026-11-25
-  - id: research-composite-resource
-    hash: 8640896d06b9
-    ingested: 2026-11-25
-  - id: research-composition
-    hash: f57d89652816
-    ingested: 2026-11-25
-  - id: research-provider
-    hash: 7e43edcd71be
-    ingested: 2026-11-25
-  - id: research-kro-and-abstraction-models
-    hash: d43d3775cbbd
-    ingested: 2026-11-25
-  - id: research-landscape
-    hash: d28204a90545
-    ingested: 2026-11-25
   - id: research-gap-g3-reconcile-defaults
     hash: b7be7201239c
     ingested: 2026-11-26
@@ -213,3 +189,16 @@ The o4 dossier found that ACK's old and new documentation sites disagree on adop
 ## ACK inside the managed kro capability on EKS
 
 The EKS overview page for kro names ACK as one of two integrations with other EKS managed capabilities and says kro lets teams compose workload resources with ACK-managed AWS resources into building blocks with default and immutable settings. The page gives no ACK example of its own and adds nothing on ACK readiness or deletion. [sources/resource-composition-with-kro](../sources/resource-composition-with-kro.md)
+
+## Sources
+
+<!-- sticki:sources begin; written by the CLI, change with cite add -->
+- research-composite-resource hash:8640896d06b9 ingested:2026-11-25
+- research-composition hash:f57d89652816 ingested:2026-11-25
+- research-conditions hash:97b224c63502 ingested:2026-11-25
+- research-finalizers hash:ca11dffc241e ingested:2026-11-25
+- research-kro-and-abstraction-models hash:d43d3775cbbd ingested:2026-11-25
+- research-landscape hash:d28204a90545 ingested:2026-11-25
+- research-managed-resource hash:09ca2f9dcdc6 ingested:2026-11-25
+- research-provider hash:7e43edcd71be ingested:2026-11-25
+<!-- sticki:sources end -->
