@@ -32,7 +32,7 @@ A tool that, like Crossplane, adds vocabulary for building internal developer pl
 
 Google announced kro on 2025-01-30 as a joint effort of Google, AWS, and Microsoft. A ResourceGraphDefinition expands one end-user CRD into a graph of Kubernetes resources, including cloud resources from [entities/ack](ack.md), [entities/config-connector](config-connector.md), and Azure Service Operator. The announcement describes kro as "a Kubernetes-native framework that lets you create reusable APIs to deploy multiple resources as a single unit." The project site describes an in-cluster controller driven by one CRD that reconciles continuously with drift detection, uses CEL (typed and non-Turing-complete) to reference fields across resources, and calls itself a SIG Cloud Provider subproject. The site showed version 0.10.0, so kro is pre-1.0, and the announcement said it was not production-ready. [sources/research-universal-control-plane](../sources/research-universal-control-plane.md)
 
-Use cases from the announcement are in [examples/self-service-gke-cluster-with-kro](../examples/self-service-gke-cluster-with-kro.md). See [findings/immature-abstractions-in-the-control-plane-ecosystem](../findings/immature-abstractions-in-the-control-plane-ecosystem.md). The dependency-graph and readiness mechanics were not visible in that page, and are covered in the sections below from the composite resources dossier.
+Use cases from the announcement are in [examples/self-service-gke-cluster-with-kro](../examples/self-service-gke-cluster-with-kro.md). See [findings/immature-abstractions-in-the-control-plane-ecosystem](../findings/immature-abstractions-in-the-control-plane-ecosystem.md). The dependency-graph and readiness mechanics were not visible in that page, and are covered from the composite resources dossier in [entities/kro/kro-resource-graphs](kro/kro-resource-graphs.md).
 
 ## Facets
 
@@ -47,5 +47,5 @@ Use cases from the announcement are in [examples/self-service-gke-cluster-with-k
 
 ## To research
 
-Production adopters and scale evidence, the Go source behind the documented condition names, and any promotion timeline for the Graph API (see [open-knowledge-gaps](../open-knowledge-gaps.md)). Dependency and ordering semantics, the status schema, version facts, and governance wording are covered in the released-version section below.
+Production adopters and scale evidence, the Go source behind the documented condition names, and any promotion timeline for the Graph API (see [open-knowledge-gaps](../open-knowledge-gaps.md)). Dependency and ordering semantics, the status schema, version facts, and governance wording are covered in [entities/kro/kro-releases-and-adoption#released-version-v0100-the-graph-api-and-governance](kro/kro-releases-and-adoption.md#released-version-v0100-the-graph-api-and-governance).
 

@@ -45,7 +45,7 @@ sources:
 
 ## Controller tuning
 
-kro handles all instances from one shared queue and first documented its tuning values in the unreleased "next" docs, and the released v0.10.0 page repeats them: one worker by default, exponential backoff of 200ms to 1000s with a token bucket of 10 per second and burst 100, client QPS 100 and burst 150, a 10-hour full resync, and 20 retries before an item is dropped. The built-in instance conditions are now documented at v0.10.0, see the released-version section below. [sources/research-eventual-consistency-and-convergence](../../sources/research-eventual-consistency-and-convergence.md) See [examples/kro-shared-queue-tunes-throughput](../../examples/kro-shared-queue-tunes-throughput.md).
+kro handles all instances from one shared queue and first documented its tuning values in the unreleased "next" docs, and the released v0.10.0 page repeats them: one worker by default, exponential backoff of 200ms to 1000s with a token bucket of 10 per second and burst 100, client QPS 100 and burst 150, a 10-hour full resync, and 20 retries before an item is dropped. The built-in instance conditions are now documented at v0.10.0, see [entities/kro/kro-releases-and-adoption#released-version-v0100-the-graph-api-and-governance](kro-releases-and-adoption.md#released-version-v0100-the-graph-api-and-governance). [sources/research-eventual-consistency-and-convergence](../../sources/research-eventual-consistency-and-convergence.md) See [examples/kro-shared-queue-tunes-throughput](../../examples/kro-shared-queue-tunes-throughput.md).
 
 ## Drift resync and maturity
 

@@ -280,3 +280,11 @@ Structural lint over 927 content pages (concepts 27, entities 37, sources 67, ex
 - added seven diagrams to Resource Graphs and Ordering (Figures 1 to 7) with the same generator and review process as Parts 1 to 5
 - added a "How these guides are made" explainer on the Home page linking to the wiki repository
 - added methodologies/drawing-diagrams-with-excalidraw.md and generalized the figure workflows to stand-alone documents
+
+## [2026-12-07] repair | hub pass: five hubs split into facets, review findings frozen, sources tidied, cross-page references linked
+One-time hub pass (sticki-wiki 1.13.0, owner decision OD-17a), reviewed by the owner on a clone first. Pre-pass tag: `pre-hub-pass-2026-12-07` (c54b3a4).
+
+- Split into an overview plus facets, one op each: `entities/kro` (4 facets), `entities/crossplane` (6), `entities/argo-cd` (6), `entities/flux` (5), `entities/config-connector` (5). Sections moved byte for byte; the strict prose check showed 0 lost units, 04_dangling 0 new findings, and `verify --full` the same findings as before the pass.
+- Froze the three review findings: `findings/outputs-review-2026-11-26`, `findings/other-tool-coverage-pass-gap-dispositions`, `findings/mechanics-and-accuracy-pass-gap-dispositions`.
+- Moved sources over the cap of 20 into the generated Sources tail: `entities/ack` (8), `entities/cluster-api` (13).
+- This op: seven passages pointed "above" or "below" at a section the split moved to another page; each now links the facet section. Replaces, word for word: "see the o9 section below" (entities/config-connector); "are covered in the sections below from the composite resources dossier" and "are covered in the released-version section below" (entities/kro); "see the v2.5 verification section below" (entities/crossplane/crossplane-reconciliation); "section above says" (entities/config-connector/config-connector-reconciliation); "see the released-version section below" (entities/kro/kro-controller); "what the correction section above already recorded" (entities/kro/kro-releases-and-adoption).

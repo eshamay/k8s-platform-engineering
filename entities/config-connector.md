@@ -33,5 +33,5 @@ Deleting a Config Connector resource deletes the associated Google Cloud resourc
 
 ## To research
 
-The dossier read only the delete and manage page, through a summarizing fetch. Scale behavior is unknown. Correction note 2026-11-26: resource coverage by controller and the reconcile interval are now read from source, see the o9 section below. See [open-knowledge-gaps](../open-knowledge-gaps.md).
+The dossier read only the delete and manage page, through a summarizing fetch. Scale behavior is unknown. Correction note 2026-11-26: resource coverage by controller and the reconcile interval are now read from source, see [entities/config-connector/config-connector-reconciliation#controller-kind-per-resource-and-cadence-from-the-o9-dossier](config-connector/config-connector-reconciliation.md#controller-kind-per-resource-and-cadence-from-the-o9-dossier). See [open-knowledge-gaps](../open-knowledge-gaps.md).
 
