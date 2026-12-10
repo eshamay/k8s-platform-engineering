@@ -994,3 +994,14 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - replaces: the Airbnb webhook talk "contents are not described here" became a statement that only a video exists and no written account can be cited
 - replaces: "turned up", "surfaced" and "a search ... found" wording became "is known" or "are" statements about public evidence
 - replaces: "Several searches returned nothing, so each absence is weak evidence" became "Each of these absences is weak evidence and not proof that nothing exists"
+
+## [2026-12-10] summarize | outputs: flux-ramp-up: WaitForTermination timeout behavior, reword caveats
+- file: outputs/products/flux-ramp-up.md
+- todos: t-20261126-91cf, t-20261126-efed (Edits 26-30)
+- changes: added the WaitForTermination timeout behavior and its consequence for provider-managed resources, labelled as inference; reworded caveats that narrated the research or the wiki
+- replaces: the WaitForTermination sentence that mentioned only children's finalizers now also states the timeout limit and the provider-resource consequence
+- replaces: "follows the wiki's evidence" became "follows from the design"
+- replaces: "no answer in the available sources" became "no public answer", and "different sources" became "different documents"
+- replaces: "The documentation excerpts behind this document are summaries ..." became an instruction to check field names against the reference pages, since the original narrated how the document was built
+- replaces: "The sources consulted do not say" became "Flux's documentation does not say"
+- replaces: "not stated in the sources, and they do not describe" became a statement about the sharding documentation

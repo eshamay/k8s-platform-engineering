@@ -23,7 +23,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#review-closed-gap-resolutions-refined-by-the-b1-recheck-of-flux-and-kubernetes](#review-closed-gap-resolutions-refined-by-the-b1-recheck-of-flux-and-kubernetes--status-open) — open
 - [#decide-on-the-26-partial-and-3-still-open-mechanics-gaps](#decide-on-the-26-partial-and-3-still-open-mechanics-gaps--status-open) — open
 - [#review-the-unrevised-passages-that-kept-their-caveats-in-the-seven-outputs](#review-the-unrevised-passages-that-kept-their-caveats-in-the-seven-outputs--status-open) — open
-- [#update-flux-ramp-up-waitfortermination-passage-with-the-timeout-behavior](#update-flux-ramp-up-waitfortermination-passage-with-the-timeout-behavior--status-open) — open
 - [#decide-on-the-19-partial-and-5-still-open-other-tool-gaps](#decide-on-the-19-partial-and-5-still-open-other-tool-gaps--status-open) — open
 - [#review-the-radius-single-blog-finding-that-the-other-tool-pass-marked-contradicted](#review-the-radius-single-blog-finding-that-the-other-tool-pass-marked-contradicted--status-open) — open
 
@@ -124,14 +123,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **What:** The diff check found no output todo left unapplied, but several revised passages keep caveats the dossiers could not settle (for example unread KREP documents, the Airbnb webhook talk, Config Connector direct controllers, and managed-distribution defaults for the owner-reference admission plugin). Read each output once for these and decide whether to keep the caveat or reopen research.
 - **Why:** The outputs are still `draft`, and a delivery review is the point at which leftover caveats should be accepted or removed.
 - **Acceptance:** Each remaining caveat is accepted, researched, or dropped.
-- **Drafted by:** agent on 2026-11-26
-
-## Update flux-ramp-up WaitForTermination passage with the timeout behavior — status: open
-
-- **Id:** t-20261126-91cf
-- **What:** In `outputs/products/flux-ramp-up.md`, the paragraph beginning "The `spec.deletionPolicy` takes four values" says WaitForTermination waits for the children to leave etcd. It should add that the wait is bounded by `.spec.timeout`, after which the controller logs an error and lets the Kustomization be deleted, which matters for provider-managed resources with finalizers.
-- **Why:** The passage predates the dossier [[sources/research-gap-o4-config-connector-ack]].
-- **Acceptance:** Passage revised and citing [[findings/a-flux-waitfortermination-deletion-policy-gives-up-at-spec-timeout-and-lets-the-kustomization-be-deleted-while-a-provider-resource-may-still-be-finalizing]].
 - **Drafted by:** agent on 2026-11-26
 
 ## Decide on the 19 partial and 5 still-open other-tool gaps — status: open
@@ -796,6 +787,16 @@ Repair the paragraph in `outputs/k8s-platform-rampup/part-1-core-architectural-p
 - **Acceptance:** Each listed paragraph is read and either left unchanged or reworded, and the result is noted here. Do not edit `outputs/` outside the sticki-summarize flow.
 - **Drafted by:** agent on 2026-12-10
 - **Outcome:** 2026-12-10: done, no edit needed. The six Cluster API paragraphs in Parts 1, 3, 4 and 5 were read and none carries release-candidate, pre-release, alpha or feature-gate wording, so the outputs already match the wiki.
+- **Done by:** agent on 2026-12-10
+
+## Update flux-ramp-up WaitForTermination passage with the timeout behavior — status: done (2026-12-10)
+
+- **Id:** t-20261126-91cf
+- **What:** In `outputs/products/flux-ramp-up.md`, the paragraph beginning "The `spec.deletionPolicy` takes four values" says WaitForTermination waits for the children to leave etcd. It should add that the wait is bounded by `.spec.timeout`, after which the controller logs an error and lets the Kustomization be deleted, which matters for provider-managed resources with finalizers.
+- **Why:** The passage predates the dossier [[sources/research-gap-o4-config-connector-ack]].
+- **Acceptance:** Passage revised and citing [[findings/a-flux-waitfortermination-deletion-policy-gives-up-at-spec-timeout-and-lets-the-kustomization-be-deleted-while-a-provider-resource-may-still-be-finalizing]].
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. [[outputs/products/flux-ramp-up]] now says the WaitForTermination wait is limited by the Kustomization's timeout, that the controller then logs an error and lets the Kustomization be deleted, and why that matters for provider-managed resources, citing [[findings/a-flux-waitfortermination-deletion-policy-gives-up-at-spec-timeout-and-lets-the-kustomization-be-deleted-while-a-provider-resource-may-still-be-finalizing]].
 - **Done by:** agent on 2026-12-10
 
 ## Dropped
