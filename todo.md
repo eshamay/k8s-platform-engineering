@@ -27,7 +27,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#update-flux-ramp-up-waitfortermination-passage-with-the-timeout-behavior](#update-flux-ramp-up-waitfortermination-passage-with-the-timeout-behavior--status-open) — open
 - [#decide-on-the-19-partial-and-5-still-open-other-tool-gaps](#decide-on-the-19-partial-and-5-still-open-other-tool-gaps--status-open) — open
 - [#review-the-radius-single-blog-finding-that-the-other-tool-pass-marked-contradicted](#review-the-radius-single-blog-finding-that-the-other-tool-pass-marked-contradicted--status-open) — open
-- [#find-named-flux-versus-argo-cd-migration-case-studies](#find-named-flux-versus-argo-cd-migration-case-studies--status-open) — open
 - [#add-the-speaker-s-account-of-kcp-workspaces-to-the-part-1-kcp-passage](#add-the-speakers-account-of-kcp-workspaces-to-the-part-1-kcp-passage--status-open) — open
 
 - [#update-the-pitfalls-dossier-finding-that-predates-the-primary-incident-pages](#update-the-pitfalls-dossier-finding-that-predates-the-primary-incident-pages--status-open) — open
@@ -212,14 +211,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **What:** [[findings/radius-maturity-and-governance-claims-rest-on-a-single-third-party-blog]] moved to `contradicted` because primary listings now settle Radius status and governance. Decide whether to narrow it to the Bicep-dependency claim, which still rests on one blog, or archive it, and resolve its Contradictions block.
 - **Why:** The contradiction is documented, but the lifecycle transition is a judgment call.
 - **Acceptance:** The page is `active` (narrowed) or `archived`, with the Contradictions block resolved.
-- **Drafted by:** agent on 2026-11-26
-
-## Find named Flux-versus-Argo-CD migration case studies — status: open
-
-- **Id:** t-20261126-5312
-- **What:** A web search for 'Flux vs Argo CD comparison CNCF case study migrated adopter' returned zero results. Try CNCF case studies, KubeCon talk write-ups and vendor engineering blogs with different queries; save any primary account into `raw/` and ingest it.
-- **Why:** Named adopters who moved between the two tools are the evidence the head-to-head gap lacks. It is listed under "Needs manual fetch" in [[findings/other-tool-coverage-pass-gap-dispositions]] (cluster o1-argocd-flux-gitops).
-- **Acceptance:** The source is saved in `raw/` and ingested, or recorded as unavailable with the reason.
 - **Drafted by:** agent on 2026-11-26
 
 ## Add the speaker's account of kcp workspaces to the part-1 kcp passage — status: open
@@ -749,6 +740,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The source is saved in `raw/` and ingested, or recorded as unavailable with the reason.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. The README and manifests were ingested as [[sources/kro-crossplane-eks-idp-lab]] (seq 99), and the third-party lab example was recorded as [[examples/kro-resource-graph-composes-crossplane-managed-resources-and-reads-their-status-in-a-third-party-lab]], with the caveat that it is a personal lab. A kro ResourceGraphDefinition uses Crossplane managed resources as graph nodes and reads their status. No manifest feeds kro status into a Crossplane composite, so the composite-status question stays open.
+- **Done by:** agent on 2026-12-10
+
+## Find named Flux-versus-Argo-CD migration case studies — status: done (2026-12-10)
+
+- **Id:** t-20261126-5312
+- **What:** A web search for 'Flux vs Argo CD comparison CNCF case study migrated adopter' returned zero results. Try CNCF case studies, KubeCon talk write-ups and vendor engineering blogs with different queries; save any primary account into `raw/` and ingest it.
+- **Why:** Named adopters who moved between the two tools are the evidence the head-to-head gap lacks. It is listed under "Needs manual fetch" in [[findings/other-tool-coverage-pass-gap-dispositions]] (cluster o1-argocd-flux-gitops).
+- **Acceptance:** The source is saved in `raw/` and ingested, or recorded as unavailable with the reason.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. One primary, named account was found: Giant Swarm's 2021 post on choosing Flux over Argo CD for multi-tenancy, ingested as [[sources/giantswarm-argocd-to-flux]] (seq 100). No primary, named-organization account of moving from Flux to Argo CD was found. The near-misses were https://control-plane.io/blog/shift-from-argo-to-flux (vendor advocacy, no named organization), https://dev.to/maricode/argocd-vs-flux-industry-usage-insights-to-guide-migration-decision-amidst-transition-challenges-37k4 (opinion piece, unnamed engineer) and https://developer.harness.io/continuous-delivery/use-gitops/get-started/migrate-flux-to-argo (vendor how-to).
 - **Done by:** agent on 2026-12-10
 
 ## Dropped
