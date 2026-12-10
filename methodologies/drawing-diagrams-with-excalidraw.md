@@ -16,7 +16,7 @@ tags: [outputs, diagrams, excalidraw, figures, method]
 > **Status:** Active<br>
 > **Created:** 2026-11-28<br>
 > **As of:** 2026-11-28<br>
-> **Companions:** [methodologies/writing-ramp-up-outputs](writing-ramp-up-outputs.md) covers the prose; `bin/figure_gen.py` is the generator; `workflows/inventory-diagram-opportunities.js` and `workflows/draw-figures.js` run the process.<br>
+> **Companions:** [[methodologies/writing-ramp-up-outputs]] covers the prose; `bin/figure_gen.py` is the generator; `workflows/inventory-diagram-opportunities.js` and `workflows/draw-figures.js` run the process.<br>
 
 ## 1. Purpose
 

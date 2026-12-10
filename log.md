@@ -298,3 +298,14 @@ One-time hub pass (sticki-wiki 1.13.0, owner decision OD-17a), reviewed by the o
 - new sha256: eab03fa07d076157689c0a16476f3a4941bb04289dc48e585b81588896d63b10
 - (seq, ts, source_id, op) multiset sha256: 1887b53b49108a86b64c970d50c301300745e55c1477945ee3f5544fd5137d52
 - tag: pre-2.0.0-2026-12-09
+
+## [2026-12-09] migrate | links-1: 14822 link(s) converted in 977 file(s)
+- converted by case: to-wikilink 12926, to-path 0, to-relative 1896
+- forms: to-relative path 1895, to-relative root-file 1, to-wikilink page 12781, to-wikilink root-file 145
+- moved edges: 0
+- left: 209 (non-md 46, same-page 163)
+- left by the plan (leave): 0
+- frozen: pages written: findings/mechanics-and-accuracy-pass-gap-dispositions.md, findings/other-tool-coverage-pass-gap-dispositions.md, findings/outputs-review-2026-11-26.md
+- delivered outputs written: outputs/k8s-platform-rampup/part-1-core-architectural-principles.md, outputs/k8s-platform-rampup/part-2-krm-and-api-machinery.md, outputs/k8s-platform-rampup/part-3-controller-and-operator-mechanics.md, outputs/k8s-platform-rampup/part-4-platform-abstractions.md, outputs/k8s-platform-rampup/part-5-platform-architecture-principles-and-operating-at-scale.md, outputs/products/crossplane-ramp-up.md, outputs/products/flux-ramp-up.md
+- tag: pre-2.0.0-2026-12-09
+- plan: sha256 2b70b73f280e25079fccafc9c1e34801b699ae4f2e21d7c25b7bef1e0aa4045f
