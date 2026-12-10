@@ -189,6 +189,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[sources/kro-krep-004]] — Source: kro KREP-004 RGD ownership and deletion protection, unmerged proposal in closed pull request 763 (draft)
 - [[sources/kro-krep-014]] — Source: kro KREP-014 resource lifecycles, unmerged proposal in closed pull request 1091 (draft)
 - [[sources/config-connector-installation-types]] — Config Connector docs page on choosing manual, Config Controller, or GKE add-on install, with identity and namespaced versus cluster mode (draft)
+- [[sources/config-connector-managing-deleting-resources]] — Config Connector docs: Managing and deleting resources; acquisition by name or ID, resourceID restrictions, abandon annotation (draft)
 
 ## Examples
 
@@ -1012,6 +1013,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[findings/kro-krep-014-proposed-a-cel-lifecycle-field-for-retain-and-migration-but-the-pull-request-was-closed-unmerged-and-released-kro-uses-a-deletion-policy]] — KREP-014 proposal: CEL lifecycle field with policy().withRetain(), closed unmerged, versus the released deletionPolicy (draft)
 - [[findings/config-connector-has-three-installation-types-and-they-differ-in-who-picks-the-version-whether-custom-workloads-can-share-the-cluster-and-which-clusters-qualify]] — manual, Config Controller, and add-on compared on version control, workload limits, and cluster type (draft)
 - [[findings/config-connector-identity-uses-workload-identity-federation-on-gke-and-an-imported-service-account-key-elsewhere]] — GKE identity through Workload Identity Federation, other clusters through an imported key (draft)
+- [[findings/config-connector-acquires-by-name-or-id-only-service-generated-id-kinds-need-resourceid-and-three-kinds-cannot-be-acquired]] — Config Connector acquisition limits: 33 kinds need resourceID, 3 kinds cannot be acquired (draft)
 
 ## Methodologies
 

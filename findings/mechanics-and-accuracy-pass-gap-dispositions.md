@@ -48,6 +48,9 @@ sources:
   - id: config-connector-installation-types
     hash: a5e3cf36b072
     ingested: 2026-12-10
+  - id: config-connector-managing-deleting-resources
+    hash: 6f882062213d
+    ingested: 2026-12-10
 aliases: []
 tags: [triage, gaps, mechanics-and-accuracy-pass, batch-1]
 ---
@@ -165,7 +168,7 @@ These sources could not be read by the tools in this pass. Saving the page or a 
 | m5-informers-caches | https://docs.crossplane.io/latest/guides/performance/ | web_scrape returned an empty body; the URL was a guess and the docs repo has no such file |
 | m6-admission-crds | https://raw.githubusercontent.com/kyverno/website/main/content/en/docs/high-availability/_index.md | Scrape returned empty content because the docs moved. The new path was read through the gh API. |
 | m7-operators-idempotency | https://kro.run/docs/concepts/instances/ | web_scrape returned empty content; replaced by the same docs read from GitHub source |
-| m7-operators-idempotency | https://cloud.google.com/config-connector/docs/concepts/resource-acquisition | web_scrape returned empty content (guessed URL, may not exist); replaced by the managing-deleting-resources and managing-conflicts pages |
+| m7-operators-idempotency | https://cloud.google.com/config-connector/docs/concepts/resource-acquisition | web_scrape returned empty content (guessed URL, may not exist). The URL redirects and then returns 404. The page that covers acquisition is `how-to/managing-deleting-resources`, now read in full, see [[sources/config-connector-managing-deleting-resources]]. It covers acquisition by name or ID, the `resourceID` requirement for service-generated-ID kinds, three kinds that cannot be acquired, and the `deletion-policy: abandon` annotation. It does not say what happens to differing field values on acquisition. The managing-conflicts page is still not read in full |
 
 ## What changed, what is missing, and where to go next
 

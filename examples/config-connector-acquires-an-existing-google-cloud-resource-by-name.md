@@ -3,7 +3,7 @@ title: Config Connector acquires an existing Google Cloud resource by name
 type: example
 status: active
 created: 2026-11-25
-updated: 2026-11-26
+updated: 2026-12-10
 sources:
   - id: research-idempotency
     hash: 4704ffd77903
@@ -14,6 +14,9 @@ sources:
   - id: research-gap-m7-operators-idempotency
     hash: 6c986668a6dc
     ingested: 2026-11-26
+  - id: config-connector-managing-deleting-resources
+    hash: 6f882062213d
+    ingested: 2026-12-10
 aliases: []
 tags: [config-connector, gcp, acquire, idempotency, bigquery]
 ---
@@ -31,6 +34,7 @@ Create is built to be idempotent. If the resource does not exist, Config Connect
 ## Deletion
 
 By default, deleting the Kubernetes object deletes the cloud resource. The annotation `cnrm.cloud.google.com/deletion-policy: abandon` keeps the cloud resource. [[sources/research-idempotency]]
+The page's own walkthrough creates an empty BigQuery dataset with `bq`, applies a `BigQueryDataset` manifest of the same name, and then shows that `kubectl delete` removes the dataset (`bq show` returns `Not Found`). Adding `cnrm.cloud.google.com/deletion-policy: abandon` to the manifest before deleting keeps it. Acquisition matches on name, or on resource ID for unnamed resources. Thirty-three kinds need `resourceID`, and three cannot be acquired, see [[findings/config-connector-acquires-by-name-or-id-only-service-generated-id-kinds-need-resourceid-and-three-kinds-cannot-be-acquired]]. [[sources/config-connector-managing-deleting-resources]]
 
 ## Lesson
 

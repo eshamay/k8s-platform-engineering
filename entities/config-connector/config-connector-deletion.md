@@ -27,6 +27,9 @@ sources:
   - id: config-connector-installation-types
     hash: a5e3cf36b072
     ingested: 2026-12-10
+  - id: config-connector-managing-deleting-resources
+    hash: 6f882062213d
+    ingested: 2026-12-10
 ---
 
 # Config Connector: Deletion and acquisition
@@ -46,6 +49,7 @@ Deleting a Config Connector object deletes the real Google Cloud resource by def
 ## Acquire by name and the abandon annotation
 
 Config Connector acquires an existing Google Cloud resource when the manifest name or ID matches it, so import is implicit and not flagged. Deleting the Kubernetes object deletes the cloud resource by default, and the annotation `cnrm.cloud.google.com/deletion-policy: abandon` must be set before deletion to keep it. The dossier read this page through a summarized fetch and found nothing on conflict handling when two objects target the same cloud resource. [[sources/research-managed-resource]] See [[comparisons/observe-only-and-keep-controls-across-crossplane-config-connector-and-ack]].
+Google's managing-and-deleting-resources page, read in full, matches acquisition on resource name, or on resource ID when a resource has no name, and checks the organization, project, or folder. Its BigQuery walkthrough acquires an empty dataset with a manifest of the same name and then deletes it with `kubectl delete`, after which `bq show` returns `Not Found`. The `abandon` annotation has to be in the manifest before deletion. Thirty-three kinds with service-generated IDs can be acquired only through `resourceID`, `Folder` falls back to a `displayName` match, and `DataflowFlexTemplateJob`, `FirestoreIndex`, and `IAMServiceAccountKey` cannot be acquired. The page does not say what happens to field values that differ between the manifest and the existing resource, and it does not mention finalizers. See [[findings/config-connector-acquires-by-name-or-id-only-service-generated-id-kinds-need-resourceid-and-three-kinds-cannot-be-acquired]]. [[sources/config-connector-managing-deleting-resources]]
 
 ## Acquisition side effects and a failed create in the leaked-resources dossier
 

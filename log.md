@@ -390,3 +390,13 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - fact conflicts: none
 - gaps drafted: 0 (note added to g-20261125-3042: the page does not cover field managers or server-side apply)
 - rationale: the guessed ways-to-install URL is 404; the real page was read in full. It covers install types and identity, not the m4 server-side apply question.
+
+## [2026-12-10] ingest | Config Connector docs: Managing and deleting resources
+- source: https://docs.cloud.google.com/config-connector/docs/how-to/managing-deleting-resources
+- raw: raw/config-connector-managing-deleting-resources (sha256: 6f882062213d)
+- pages touched: examples/config-connector-acquires-an-existing-google-cloud-resource-by-name, entities/config-connector/config-connector-deletion, findings/mechanics-and-accuracy-pass-gap-dispositions
+- new pages: sources/config-connector-managing-deleting-resources, findings/config-connector-acquires-by-name-or-id-only-service-generated-id-kinds-need-resourceid-and-three-kinds-cannot-be-acquired
+- contradictions raised: 0
+- fact conflicts: none
+- gaps drafted: none
+- rationale: first full read of the page earlier dossiers cited through a summarizing fetch; the todo's guessed URL returns 404
