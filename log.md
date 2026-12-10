@@ -759,3 +759,11 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - rationale: Separate ACK's ten-hour requeue (a real AWS re-read) from kro's ten-hour informer resync (a cache replay) and drop "now confirmed" history wording.
 - replaces: "kro uses the same figure with a shared rate-limited queue", which equated two different mechanisms; replaced by the per-mechanism explanation, with kro's mechanism marked as the reading of its source.
 - replaces: "now confirmed at" in the Caveat, restated as a plain fact.
+
+## [2026-12-10] repair | Update the Terraform 1.5.7 pairing in the finding, decision and comparison pages
+- todo: t-20261210-a03b
+- pages: findings/terraform-in-cluster-controllers-keep-state-in-secrets-gate-apply-on-git-approval-and-couple-to-specific-versions, decisions/run-existing-terraform-in-the-cluster-with-tofu-controller-or-terraform-operator-or-model-resources-natively-in-crossplane, comparisons/tofu-controller-versus-terraform-operator-as-terraform-in-cluster-controllers
+- rationale: Attribute the 0.16 Terraform 1.5.7 pairing to the documentation page and add the v0.17.0 pairing (OpenTofu 1.12.1, no stated Flux release) from the release source page.
+- replaces: Observation sentence stating the 0.16 pairing alone, now attributed to the project documentation page and followed by the v0.17.0 pairing.
+- replaces: "The documented pairing for 0.16" sentence in Option 1, scoped to the documentation page with the v0.17.0 pairing added.
+- replaces: Version coupling table cell stating only the 0.16 pairing, extended with the v0.17.0 pairing.

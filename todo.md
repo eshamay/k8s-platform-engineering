@@ -59,7 +59,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#decide-whether-to-restore-the-flux-five-minute-origin-speculation-in-part-2](#decide-whether-to-restore-the-flux-five-minute-origin-speculation-in-part-2--status-open) — open
 - [#replace-the-unreproducible-flux-adopter-count-in-the-part-1-output](#replace-the-unreproducible-flux-adopter-count-in-the-part-1-output--status-open) — open
 - [#confirm-cluster-api-outputs-paragraphs-carry-no-release-candidate-or-feature-gate-wording-after-v1150-shipped](#confirm-cluster-api-outputs-paragraphs-carry-no-release-candidate-or-feature-gate-wording-after-v1150-shipped--status-open) — open
-- [#update-the-terraform-157-pairing-in-the-finding-decision-and-comparison-pages](#update-the-terraform-157-pairing-in-the-finding-decision-and-comparison-pages--status-open) — open
 
 ## Open
 
@@ -434,14 +433,6 @@ Repair the paragraph in `outputs/k8s-platform-rampup/part-1-core-architectural-p
 - **Acceptance:** Each listed paragraph is read and either left unchanged or reworded, and the result is noted here. Do not edit `outputs/` outside the sticki-summarize flow.
 - **Drafted by:** agent on 2026-12-10
 
-## Update the Terraform 1.5.7 pairing in the finding, decision and comparison pages — status: open
-
-- **Id:** t-20261210-a03b
-- **What:** Three pages still state that version 0.16 pairs with Terraform 1.5.7 and Flux 2.6.x: [[findings/terraform-in-cluster-controllers-keep-state-in-secrets-gate-apply-on-git-approval-and-couple-to-specific-versions]] (the sentence naming the pairing), [[decisions/run-existing-terraform-in-the-cluster-with-tofu-controller-or-terraform-operator-or-model-resources-natively-in-crossplane]] (Option 1 evidence) and [[comparisons/tofu-controller-versus-terraform-operator-as-terraform-in-cluster-controllers]] (the Version coupling row). Update each to say the 0.16 pairing comes from the project documentation page and that at v0.17.0 the runner bundles OpenTofu 1.12.1 with no stated Flux pairing, per [[sources/tofu-controller-v0-17-0-release]].
-- **Why:** [[entities/tofu-controller]] now carries the v0.17.0 pairing, and these pages would disagree with it. Outputs that draw on them may need the same check, but outputs are not edited by agents.
-- **Acceptance:** The three pages state the v0.17.0 pairing or point to the entity page for it.
-- **Drafted by:** agent on 2026-12-10
-
 ## Done
 
 Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as of 2026-11-26). Move a todo there once it is marked done or dropped.
@@ -775,6 +766,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The page distinguishes the two mechanisms and links the resync finding.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. [[findings/cost-of-constant-reconciliation]] now separates ACK's ten-hour requeue, a real AWS re-read, from kro's ten-hour resync, a cache replay, and links [[findings/the-word-resync-names-three-different-mechanisms-in-client-go-kro-and-ack]].
+- **Done by:** agent on 2026-12-10
+
+## Update the Terraform 1.5.7 pairing in the finding, decision and comparison pages — status: done (2026-12-10)
+
+- **Id:** t-20261210-a03b
+- **What:** Three pages still state that version 0.16 pairs with Terraform 1.5.7 and Flux 2.6.x: [[findings/terraform-in-cluster-controllers-keep-state-in-secrets-gate-apply-on-git-approval-and-couple-to-specific-versions]] (the sentence naming the pairing), [[decisions/run-existing-terraform-in-the-cluster-with-tofu-controller-or-terraform-operator-or-model-resources-natively-in-crossplane]] (Option 1 evidence) and [[comparisons/tofu-controller-versus-terraform-operator-as-terraform-in-cluster-controllers]] (the Version coupling row). Update each to say the 0.16 pairing comes from the project documentation page and that at v0.17.0 the runner bundles OpenTofu 1.12.1 with no stated Flux pairing, per [[sources/tofu-controller-v0-17-0-release]].
+- **Why:** [[entities/tofu-controller]] now carries the v0.17.0 pairing, and these pages would disagree with it. Outputs that draw on them may need the same check, but outputs are not edited by agents.
+- **Acceptance:** The three pages state the v0.17.0 pairing or point to the entity page for it.
+- **Drafted by:** agent on 2026-12-10
+- **Outcome:** 2026-12-10: done. [[findings/terraform-in-cluster-controllers-keep-state-in-secrets-gate-apply-on-git-approval-and-couple-to-specific-versions]], [[decisions/run-existing-terraform-in-the-cluster-with-tofu-controller-or-terraform-operator-or-model-resources-natively-in-crossplane]] and [[comparisons/tofu-controller-versus-terraform-operator-as-terraform-in-cluster-controllers]] now attribute the 0.16 pairing to the documentation page and state the v0.17.0 pairing (OpenTofu 1.12.1, no stated Flux release) with links to [[entities/tofu-controller]].
 - **Done by:** agent on 2026-12-10
 
 ## Dropped

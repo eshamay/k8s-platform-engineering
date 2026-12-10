@@ -24,7 +24,7 @@ A team with a large Terraform estate wants continuous reconciliation under Kuber
 
 ## Options
 
-**Option 1, tofu-controller.** Evidence: a flux-iac project, not archived, with releases on 2026-06-08, 2026-08-06, 2026-10-26, and 2026-11-16, five active maintainers, and the v1alpha1 API removed in v0.17.0. It runs plan and apply in runner pods, keeps state in Kubernetes Secrets, and takes approval through `.spec.approvePlan` in Git. The documented pairing for 0.16 is Terraform 1.5.7 and Flux 2.6.x. See [[findings/tofu-controller-is-community-maintained-under-flux-iac-and-v0-17-0-removed-the-v1alpha1-api]].
+**Option 1, tofu-controller.** Evidence: a flux-iac project, not archived, with releases on 2026-06-08, 2026-08-06, 2026-10-26, and 2026-11-16, five active maintainers, and the v1alpha1 API removed in v0.17.0. It runs plan and apply in runner pods, keeps state in Kubernetes Secrets, and takes approval through `.spec.approvePlan` in Git. The project documentation page pairs the 0.16 line with Terraform 1.5.7 and Flux 2.6.x. At v0.17.0 the runner defaults to OpenTofu 1.12.1 and no file states a supported Flux release, see [[sources/tofu-controller-v0-17-0-release]] and [[entities/tofu-controller]]. See also [[findings/tofu-controller-is-community-maintained-under-flux-iac-and-v0-17-0-removed-the-v1alpha1-api]].
 
 **Option 2, Terraform Operator.** Evidence: a GalleyBytes repository, not archived, with the latest release on 2024-05-17, the last commit on 2025-12-09, and one author behind 196 of about 206 commits. It starts Terraform workflow pods when the manifest changes, and the team still writes Terraform. No deprecation notice was found. See [[findings/terraform-operator-has-had-no-release-since-may-2024-and-is-effectively-single-maintainer]].
 

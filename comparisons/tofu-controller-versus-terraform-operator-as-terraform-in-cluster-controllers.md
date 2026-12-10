@@ -26,7 +26,7 @@ Both projects wrap existing Terraform code in a CRD and run it in pods, so neith
 | State | Kubernetes Secrets | Not described by the dossier |
 | Drift | Detected by default, with fixes | Not described by the dossier |
 | Approval | Plan ID in `.spec.approvePlan` via Git | Not described by the dossier |
-| Version coupling | Version 0.16 pairs with Terraform 1.5.7 and Flux 2.6.x | Not described by the dossier |
+| Version coupling | The project documentation page pairs 0.16 with Terraform 1.5.7 and Flux 2.6.x. At v0.17.0 the runner defaults to OpenTofu 1.12.1 and no file states a Flux pairing, see [[entities/tofu-controller]] | Not described by the dossier |
 | Maintenance | Community maintained at flux-iac, five active maintainers, v0.17.0 on 2026-11-16, last push 2026-11-25 | GalleyBytes repository, v0.17.1 on 2024-05-17, last commit 2025-12-09, one author wrote 196 of about 206 commits |
 
 ## Reading the comparison

@@ -16,7 +16,7 @@ tags: [pitfall, terraform, tofu-controller, state, versions]
 
 ## Observation
 
-tofu-controller stores Terraform state as Kubernetes Secrets, requires explicit approval for plans by putting the plan ID in `.spec.approvePlan` through Git, and is tied to specific releases. Version 0.16 pairs with Terraform 1.5.7 and Flux 2.6.x, and Branch Planner was in technology preview (https://flux-iac.github.io/tofu-controller/). [[sources/research-landscape]]
+tofu-controller stores Terraform state as Kubernetes Secrets, requires explicit approval for plans by putting the plan ID in `.spec.approvePlan` through Git, and is tied to specific releases. The project documentation page pairs the 0.16 line with Terraform 1.5.7 and Flux 2.6.x, and says Branch Planner was in technology preview (https://flux-iac.github.io/tofu-controller/). [[sources/research-landscape]] At v0.17.0 the runner image defaults to OpenTofu 1.12.1, `go.mod` requires `source-controller/api` v1.10.1, and no file in the repository states a supported Flux release, see [[sources/tofu-controller-v0-17-0-release]] and [[entities/tofu-controller]].
 
 ## Further limits
 
