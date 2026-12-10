@@ -90,6 +90,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 - [#release-that-added-the-kro-rgd-owner-reference-on-the-generated-crd-and-released-allowcrddeletion-semantics](#release-that-added-the-kro-rgd-owner-reference-on-the-generated-crd-and-released-allowcrddeletion-semantics--status-open) — open, unassigned
 - [#finalizer-based-deletion-of-in-cluster-dependents-versus-owner-references](#finalizer-based-deletion-of-in-cluster-dependents-versus-owner-references--status-open) — open, unassigned
 - [#argo-cd-self-heal-versus-selective-sync-for-hooks-and-the-predelete-hook-release](#argo-cd-self-heal-versus-selective-sync-for-hooks-and-the-predelete-hook-release--status-open) — open, unassigned
+- [#does-argo-cd-retry-a-failed-same-commit-sync-when-self-heal-is-on-and-retry-is-not-configured](#does-argo-cd-retry-a-failed-same-commit-sync-when-self-heal-is-on-and-retry-is-not-configured--status-open) — open, unassigned
 
 ---
 
@@ -1234,6 +1235,16 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 - **Owner:** unassigned
 - **Drafted by:** agent on 2026-12-10
 - **Tags:** argo-cd, hooks, self-heal
+
+## Does Argo CD retry a failed same-commit sync when self-heal is on and retry is not configured? — status: open
+
+- **Id:** g-20261210-8b67
+- **Question:** After a failed automated sync of the same commit and parameters, does Argo CD retry only when sync retry is configured, or also when self-heal is on?
+- **Why it matters:** [[entities/argo-cd/argo-cd-sync-and-drift]] says the failed-sync no-retry rule holds "unless self-heal is on", while [[examples/argo-cd-does-not-retry-a-failed-sync-of-the-same-commit-unless-retry-is-configured]] quotes the documentation as saying the application stays failed until a new commit, changed parameters or configured retry, and treats self-heal as a separate drift trigger. [[comparisons/retry-and-backoff-controls-across-tools]] follows the documentation quote, so a reader of the entity page gets a different answer.
+- **How to close:** Read the Argo CD automated sync documentation and the controller source for how a failed operation with self-heal enabled is handled, or reproduce it on a test application with self-heal on and retry off, then correct whichever wiki page is wrong.
+- **Owner:** unassigned
+- **Drafted by:** agent on 2026-12-10
+- **Tags:** argo-cd, retry, self-heal
 
 ## Closed gaps
 

@@ -851,3 +851,13 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - pages: concepts/finalizers
 - rationale: Make the first sentence of Definition a full sentence that defines a finalizer before the page uses the term.
 - replaces: the opening fragment "String tokens in `metadata.finalizers` that stop Kubernetes...", now a full definitional sentence with the same meaning.
+
+## [2026-12-10] repair | Finish the retry and backoff comparison
+- todo: t-20261126-c1f3
+- pages: comparisons/retry-and-backoff-controls-across-tools
+- rationale: Separate Argo CD automated-sync retry from self-heal in the table and reading, remove correction-note wording, draft a gap on the entity-page disagreement, and promote the page, which cites five sources.
+- replaces: lead sentence narrating that the kro values first came from unreleased documentation and a "(correction note)" aside, now says where the values are read from.
+- replaces: the Argo CD cells in the Failure retry, Retry cap and Same-input failure rows, rewritten so that retry and self-heal are separate paths.
+- replaces: the first "Reading the table" sentence now names Argo CD's stopping condition as "without configured retry", and a paragraph on the two paths is added.
+- replaces: the heading date and "Correction note:" lead-in in the kro source-code section.
+- replaces: the Retry safety sentence, now naming the automated-sync retry fields.
