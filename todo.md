@@ -27,7 +27,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#update-flux-ramp-up-waitfortermination-passage-with-the-timeout-behavior](#update-flux-ramp-up-waitfortermination-passage-with-the-timeout-behavior--status-open) — open
 - [#decide-on-the-19-partial-and-5-still-open-other-tool-gaps](#decide-on-the-19-partial-and-5-still-open-other-tool-gaps--status-open) — open
 - [#review-the-radius-single-blog-finding-that-the-other-tool-pass-marked-contradicted](#review-the-radius-single-blog-finding-that-the-other-tool-pass-marked-contradicted--status-open) — open
-- [#fetch-the-argo-cd-resource-hooks-and-applicationset-docs](#fetch-the-argo-cd-resource-hooks-and-applicationset-docs--status-open) — open
 - [#find-named-flux-versus-argo-cd-migration-case-studies](#find-named-flux-versus-argo-cd-migration-case-studies--status-open) — open
 - [#fetch-the-crossplane-composition-functions-docs-page](#fetch-the-crossplane-composition-functions-docs-page--status-open) — open
 - [#find-the-function-kro-engine-and-crossplane-package-revision-source-files](#find-the-function-kro-engine-and-crossplane-package-revision-source-files--status-open) — open
@@ -216,14 +215,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **What:** [[findings/radius-maturity-and-governance-claims-rest-on-a-single-third-party-blog]] moved to `contradicted` because primary listings now settle Radius status and governance. Decide whether to narrow it to the Bicep-dependency claim, which still rests on one blog, or archive it, and resolve its Contradictions block.
 - **Why:** The contradiction is documented, but the lifecycle transition is a judgment call.
 - **Acceptance:** The page is `active` (narrowed) or `archived`, with the Contradictions block resolved.
-- **Drafted by:** agent on 2026-11-26
-
-## Fetch the Argo CD resource hooks and ApplicationSet docs — status: open
-
-- **Id:** t-20261126-d04c
-- **What:** The paths docs/user-guide/resource_hooks.md and docs/operator-manual/applicationset.md in argoproj/argo-cd returned 404 (the docs may have moved under docs/operator-manual/applicationset/ or to a new site). Find the current locations, save the pages into `raw/`, and ingest them.
-- **Why:** Hooks and ApplicationSet generators are the Argo CD half of the hub-and-spoke and Argo CD versus Flux gaps. It is listed under "Needs manual fetch" in [[findings/other-tool-coverage-pass-gap-dispositions]] (cluster o1-argocd-flux-gitops).
-- **Acceptance:** The source is saved in `raw/` and ingested, or recorded as unavailable with the reason.
 - **Drafted by:** agent on 2026-11-26
 
 ## Find named Flux-versus-Argo-CD migration case studies — status: open
@@ -745,6 +736,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The source is saved in `raw/` and ingested, or recorded as unavailable with the reason.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. fluxcd/flux2 has no changelog file, so the release history was taken from its GitHub releases and ingested as [[sources/flux-release-history]] (seq 93): the tag and date list for all 218 releases, with full notes for v2.4.0 to v2.10.0. The adopters list lives in fluxcd/website `data/adopters/*.yaml` and was ingested as [[sources/flux-adopters]] (seq 94). It has 244 self-reported entries (127 Flux, 36 Flagger, 81 legacy Flux v1 and Helm Operator), with no use-case detail.
+- **Done by:** agent on 2026-12-10
+
+## Fetch the Argo CD resource hooks and ApplicationSet docs — status: done (2026-12-10)
+
+- **Id:** t-20261126-d04c
+- **What:** The paths docs/user-guide/resource_hooks.md and docs/operator-manual/applicationset.md in argoproj/argo-cd returned 404 (the docs may have moved under docs/operator-manual/applicationset/ or to a new site). Find the current locations, save the pages into `raw/`, and ingest them.
+- **Why:** Hooks and ApplicationSet generators are the Argo CD half of the hub-and-spoke and Argo CD versus Flux gaps. It is listed under "Needs manual fetch" in [[findings/other-tool-coverage-pass-gap-dispositions]] (cluster o1-argocd-flux-gitops).
+- **Acceptance:** The source is saved in `raw/` and ingested, or recorded as unavailable with the reason.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. `docs/user-guide/resource_hooks.md` is now a stub pointing to `docs/user-guide/sync-waves.md`, which was ingested as [[sources/argo-cd-sync-phases-waves-and-hooks]] (seq 95). The ApplicationSet overview and Generators overview pages were ingested as [[sources/argo-cd-applicationset-generators]] (seq 96). The per-generator pages were not fetched.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped
