@@ -102,7 +102,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[entities/flux/flux-apply-and-status]] — Flux: Apply, ordering and status: Ordering around CRDs and discovery; CRD policies in HelmRelease; Status and readiness semantics; Server-side apply and field ownership; Admission webhooks and dry-run; Conditions and health checks; Ordering and pruning of manifest sets in the Compositions dossier; … (active)
 - [[entities/flux/flux-deletion]] — Flux: Deletion and pruning: Deletion policy and finalizers; Pruning without owner references; Prune cascades into managed resource deletion; Provider-managed resources (o3 dossier); Deletion and apply edges re-read (o4 dossier) (active)
 - [[entities/flux/flux-architecture-and-scale]] — Flux: Architecture and scale: Components, sources, and tenancy; One controller per concern; Concurrency and cache knobs; Architecture, tenancy, and scale in the Flux deep dive; Sharding and vertical scaling in the scale dossier; Caches and sharding in the m5 dossier; Internals and edges from the o2… (active)
-- [[entities/flux/flux-adoption]] — Flux: Landscape, security and adoption: Position in the tooling landscape; Incident from the GitOps incidents dossier; Adopters page re-read; Secrets, OCI verification, ignore rules, and remote clusters (o1 dossier) (active)
+- [[entities/flux/flux-adoption]] — Flux landscape, security and adoption; adopter count stated as 127 self-reported entries (active)
 - [[entities/config-connector/config-connector-reconciliation]] — Config Connector: Reconciliation and drift: Reconciliation strategy; Ignoring unspecified fields; Controller types; Coverage gap in the operator-pattern dossier; Reconcile interval and drift cadence in the reconcile-defaults dossier; Cache choices (m5 dossier); Conflict handling when two objects ta… (active)
 - [[entities/config-connector/config-connector-apply-and-status]] — Config Connector: Apply, status and admission: Status semantics; Conditions; Status semantics read from source in the m3 dossier; Server-side apply and field managers (m4 dossier); Admission and CRD footprint (active)
 - [[entities/config-connector/config-connector-deletion]] — Config Connector: Deletion and acquisition: Idempotent create by acquisition; Deletion policy and finalizer behavior; Abandon policy versus owner references; Acquire by name and the abandon annotation; Acquisition side effects and a failed create in the leaked-resources dossier; Install modes, dele… (active)
@@ -194,6 +194,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[sources/oneuptime-finalizers-custom-controllers]] — vendor how-to blog on the finalizer controller pattern, secondary source (2026) (draft)
 - [[sources/flux-ocirepository-docs]] — Source: Flux source-controller OCIRepository v1 spec; digest polling, ref, layer selection, auth, Cosign and Notation verification (draft)
 - [[sources/flux-release-history]] — Flux release history: tag list for 218 releases, notes for minors v2.4.0 to v2.10.0, v2.2.0 drift-detection lookup (draft)
+- [[sources/flux-adopters]] — Flux adopters list from fluxcd/website: 244 self-reported name, URL and logo entries (127 Flux, 36 Flagger, 81 legacy), no use-case detail (draft)
 
 ## Examples
 
@@ -460,7 +461,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[examples/provider-upjet-azure-and-provider-upjet-gcp-template-resource-ids-from-a-user-chosen-name]] — templated IDs built from the name (active)
 - [[examples/red-hat-developer-hub-operator-deploys-backstage-on-kubernetes-and-openshift]] — an operator for Backstage, verified from the repository description (active)
 - [[examples/config-connector-lease-labels-gate-two-namespaces-that-manage-one-google-cloud-resource]] — 40 minute lease and ManagementConflict (active)
-- [[examples/the-flux-adopters-data-file-lists-xenit-sortlist-tietoevry-nexxiot-soulcycle-and-luma-health-among-others-with-no-write-ups]] — Flux adopter list, names only (active)
+- [[examples/the-flux-adopters-data-file-lists-xenit-sortlist-tietoevry-nexxiot-soulcycle-and-luma-health-among-others-with-no-write-ups]] — Flux adopters data file: names only, 244 entries across three project files (active)
 - [[examples/cozystack-s-flux-shard-operator-creates-helm-controller-shards-at-about-100-helmreleases-per-shard]] — label-sharded helm-controllers, design targets only (active)
 - [[examples/flux2-issue-5855-kstatus-saw-crossplane-resources-without-a-ready-condition-as-ready-and-maintainers-recommended-an-observedgeneration-cel-expression]] — kstatus race on Crossplane resources (active)
 - [[examples/kro-issue-1290-external-controllers-fight-kro-over-fields-and-kro-resets-their-changes]] — open kro field-ownership issue (active)

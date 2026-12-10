@@ -24,6 +24,9 @@ sources:
   - id: flux-release-history
     hash: 1dc65cb45743
     ingested: 2026-12-10
+  - id: flux-adopters
+    hash: b8607eb07423
+    ingested: 2026-12-10
 ---
 
 # Flux: Landscape, security and adoption
@@ -38,7 +41,7 @@ Flux issue 2514 (2022) reports replicas dropping to 1 on the first reconciliatio
 
 ## Adopters page re-read
 
-Correction note: the adopters sentence above says the page lists more than 200 organizations. The 2026-11-26 dossier read the data file `1-flux-v2.yaml` and counted 127 `name:` lines, a few of which may not be companies, and the page front matter calls the list "a selection of organisations who self-identified as using any of the Flux projects in production". The earlier figure was not reproduced from that file, so treat it as unverified. The dossier also found that Morgan Stanley lists sharding as future work and that no organization was found running sharded Flux. See [[examples/morgan-stanley-runs-flux-across-more-than-500-clusters-with-self-service-onboarding]]. [[sources/research-gap-g1-named-adopters]]
+The Flux website keeps its adopters list as three YAML data files, and on 2026-12-10 `1-flux-v2.yaml` held 127 entries, `2-flagger.yaml` held 36 and `3-flux-v1.yaml` (legacy Flux and Helm Operator, both archived) held 81. The count of 127 is the number of `name:` lines for Flux and the GitOps Toolkit controllers, and it can be reproduced from fluxcd/website at commit 8692e419ef59246141b8b83e7018c104d40eb43b. Each entry has only a name, a URL and a logo, and the page describes the list as "a selection of organisations who self-identified as using any of the Flux projects in production". It shows that an organization listed itself, and says nothing about how, at what scale or for how long it uses Flux. Some entries are vendors and consultancies rather than end users. The list gives no evidence about sharded Flux, and Morgan Stanley lists sharding as future work, see [[examples/morgan-stanley-runs-flux-across-more-than-500-clusters-with-self-service-onboarding]]. [[sources/flux-adopters]] [[sources/research-gap-g1-named-adopters]]
 
 ## Secrets, OCI verification, ignore rules, and remote clusters (o1 dossier)
 

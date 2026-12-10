@@ -3,11 +3,14 @@ title: "The Flux adopters data file lists Xenit, Sortlist, Tietoevry, Nexxiot, S
 type: example
 status: active
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-10
 sources:
   - id: research-gap-o1-argocd-flux-gitops
     hash: 3a5f956bbd5a
     ingested: 2026-11-26
+  - id: flux-adopters
+    hash: b8607eb07423
+    ingested: 2026-12-10
 aliases: []
 tags: [flux, adopters, gitops, self-reported]
 ---
@@ -20,7 +23,7 @@ The Flux website repository keeps its adopter list as a data file at https://git
 
 ## What the dossier found
 
-The entries are names in a list. No migration story, incident report or measurement was read for any of them, so what these organizations do with Flux, and how well it works, is UNVERIFIED. The Argo CD counterpart is `USERS.md`, which opens "Currently, the following organizations are **officially** using Argo CD" and lists Adobe, IBM, Intuit, Red Hat and Tesla among 461 lines on 2026-11-26, see [[examples/the-argo-cd-users-file-lists-452-self-reported-adopters]] for the earlier count of 452 entries. URL: https://github.com/argoproj/argo-cd/blob/main/USERS.md.
+The entries are names in a list. No migration story, incident report or measurement was read for any of them, so what these organizations do with Flux, and how well it works, is UNVERIFIED. On 2026-12-10 the three data files held 244 entries: 127 for Flux, 36 for Flagger and 81 for legacy Flux and Helm Operator, with no category field beyond that split, see [[sources/flux-adopters]]. Entries include vendors and consultancies as well as end users. The Argo CD counterpart is `USERS.md`, which opens "Currently, the following organizations are **officially** using Argo CD" and lists Adobe, IBM, Intuit, Red Hat and Tesla among 461 lines on 2026-11-26, see [[examples/the-argo-cd-users-file-lists-452-self-reported-adopters]] for the earlier count of 452 entries. URL: https://github.com/argoproj/argo-cd/blob/main/USERS.md.
 
 ## Why it belongs here
 

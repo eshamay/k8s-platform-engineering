@@ -90,6 +90,7 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#date-the-vshn-figures-on-the-vshn-appcat-example](#date-the-vshn-figures-on-the-vshn-appcat-example--status-open) — open
 - [#remove-the-corrects-earlier-statements-section-wording-from-the-crossplane-entity](#remove-the-corrects-earlier-statements-section-wording-from-the-crossplane-entity--status-open) — open
 - [#decide-whether-to-restore-the-flux-five-minute-origin-speculation-in-part-2](#decide-whether-to-restore-the-flux-five-minute-origin-speculation-in-part-2--status-open) — open
+- [#replace-the-unreproducible-flux-adopter-count-in-the-part-1-output](#replace-the-unreproducible-flux-adopter-count-in-the-part-1-output--status-open) — open
 
 ## Open
 
@@ -714,6 +715,12 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **Why:** Two wiki pages disagree, and the output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) removed the speculation from [[outputs/k8s-platform-rampup/part-2-krm-and-api-machinery]] pending a ruling.
 - **Acceptance:** A decision is recorded either to keep the document as it stands or to restore the speculation, and the two findings agree.
 - **Drafted by:** agent on 2026-11-26
+
+## Replace the unreproducible Flux adopter count in the part-1 output — status: open
+
+- **Id:** t-20261210-9d8d
+Repair the paragraph in `outputs/k8s-platform-rampup/part-1-core-architectural-principles.md` that says "Flux's adopters data file lists more than 200 organizations, including Xenit, Sortlist, Tietoevry, Nexxiot, SoulCycle, and Luma Health". The Flux data file `1-flux-v2.yaml` has 127 entries (244 across the Flux, Flagger and legacy files), see [[sources/flux-adopters]] and [[entities/flux/flux-adoption]]. Outputs teach principles and carry no dated counts, so a wording such as "a list of over a hundred self-reported organizations" would fit. The same figure also sits in [[sources/research-flux-deep-dive]] and in gap g-20261125-feca as quoted history, which needs no change.
+- **Drafted by:** agent on 2026-12-10
 
 ## Done
 

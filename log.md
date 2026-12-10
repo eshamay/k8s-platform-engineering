@@ -440,3 +440,14 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - fact conflicts: none
 - gaps drafted: none (note added to g-20261125-e6fe)
 - rationale: settled the v2.2.0 drift-detection claim (t-20261126-cbec) from the v2.2.0 release notes; existing release dates in the wiki matched the tag list; the "no longer a controller-wide feature gate" wording was dropped because the notes do not support it
+
+## [2026-12-10] ingest | Flux adopters list (fluxcd/website data files)
+- source: Flux adopters list, https://fluxcd.io/adopters/ (fluxcd/website data/adopters at commit 8692e419ef59)
+- raw: raw/flux-adopters (sha256: b8607eb07423)
+- pages touched: entities/flux/flux-adoption, entities/flux/flux-architecture-and-scale, examples/the-flux-adopters-data-file-lists-xenit-sortlist-tietoevry-nexxiot-soulcycle-and-luma-health-among-others-with-no-write-ups
+- new pages: sources/flux-adopters
+- contradictions raised: none
+- fact conflicts: none
+- gaps drafted: none (note added to g-20261125-feca)
+- rationale: closes t-20261126-8e1e evidence need; counts 127 Flux, 36 Flagger, 81 legacy entries (244) and states what a self-reported logo list does not show; replaces the unreproducible "more than 200 organizations" figure on the Flux pages with the 127-entry count and removes the correction note from the adopters section; todo added for the part-1 output paragraph
+- replaces: "Correction note" paragraph in flux-adoption; "more than 200 organizations" sentence in flux-architecture-and-scale
