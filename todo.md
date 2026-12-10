@@ -32,7 +32,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#remove-research-process-wording-from-the-universal-control-plane-concept-and-the-evidence-dispositions-finding](#remove-research-process-wording-from-the-universal-control-plane-concept-and-the-evidence-dispositions-finding--status-open) — open
 - [#narrow-or-archive-the-single-blog-radius-finding](#narrow-or-archive-the-single-blog-radius-finding--status-open) — open
 - [#promote-or-corroborate-the-kro-radar-rating-finding-and-add-the-eks-and-bex-co-details](#promote-or-corroborate-the-kro-radar-rating-finding-and-add-the-eks-and-bexco-details--status-open) — open
-- [#remove-evolution-wording-from-the-radius-and-score-sandbox-finding](#remove-evolution-wording-from-the-radius-and-score-sandbox-finding--status-open) — open
 - [#remove-revision-wording-from-the-cluster-api-v1-15-release-candidate-finding](#remove-revision-wording-from-the-cluster-api-v115-release-candidate-finding--status-open) — open
 - [#update-or-supersede-the-scale-dossier-finding-that-tells-readers-to-recheck-digest-figures](#update-or-supersede-the-scale-dossier-finding-that-tells-readers-to-recheck-digest-figures--status-open) — open
 - [#remove-process-wording-from-the-research-landscape-page](#remove-process-wording-from-the-research-landscape-page--status-open) — open
@@ -202,14 +201,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **Acceptance:** The page cites the EKS and bex.co details it supports, or the output cites the entity pages directly.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: partly done. The EKS managed-kro and bex.co build-versus-compose details were added to [[findings/one-blog-reports-that-the-cncf-and-slashdata-q1-2026-radar-rated-kro-adopt-from-a-survey-of-more-than-400-developers]] with links to [[entities/kro/kro-releases-and-adoption]] and the bex.co example. Left open: the radar finding still has one source, so corroborating the radar rating needs the radar itself or an independent report of it.
-
-## Remove evolution wording from the Radius and Score sandbox finding — status: open
-
-- **Id:** t-20261126-048a
-- **What:** Repair [[findings/radius-and-score-are-both-cncf-sandbox-projects-per-the-landscape-file-and-both-passed-sandbox-votes]]. The page uses earlier reading, firmer than earlier drafts and confirms wording, which is evolution and process language.
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-4-platform-abstractions]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** The page states the sandbox facts and their sources directly.
-- **Drafted by:** agent on 2026-11-26
 
 ## Remove revision wording from the Cluster API v1.15 release-candidate finding — status: open
 
@@ -794,6 +785,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The page is consolidated, notes the documented prune wave order, and has a status matching its evidence.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. [[findings/config-connector-has-no-terraform-style-dependency-graph-and-argo-cd-deletes-children-without-ordering]] is consolidated into topical sections, attributes the Argo CD deletion claim to the practitioner, notes that Argo CD documents reverse wave order on prune and that cascade-delete wave behavior is not established, and is promoted to active.
+- **Done by:** agent on 2026-12-10
+
+## Remove evolution wording from the Radius and Score sandbox finding — status: done (2026-12-10)
+
+- **Id:** t-20261126-048a
+- **What:** Repair [[findings/radius-and-score-are-both-cncf-sandbox-projects-per-the-landscape-file-and-both-passed-sandbox-votes]]. The page uses earlier reading, firmer than earlier drafts and confirms wording, which is evolution and process language.
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-4-platform-abstractions]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** The page states the sandbox facts and their sources directly.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. [[findings/radius-and-score-are-both-cncf-sandbox-projects-per-the-landscape-file-and-both-passed-sandbox-votes]] states the Sandbox listings, accepted dates, vote issues and their sources directly, with the reading date and the confirm and still wording removed.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped

@@ -889,3 +889,10 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - replaces: Observation sentence stating Argo CD deletion has no ordering as fact; now attributed to the author.
 - replaces: Evidence strength paragraph "single-author account ... not confirmed"; now graded per half with the documented reverse-wave prune order.
 - replaces: "Update from the o4 dossier" and "Update from the full read of the Medium post" narration ("now read in full", "page stays draft"); now topical sections with the same facts.
+
+## [2026-12-10] repair | Remove evolution wording from the Radius and Score sandbox finding
+- todo: t-20261126-048a
+- pages: findings/radius-and-score-are-both-cncf-sandbox-projects-per-the-landscape-file-and-both-passed-sandbox-votes
+- rationale: Remove the reading date and the "confirms" and "still" process wording; the facts are unchanged.
+- replaces: "read 2026-11-26" reading date in the Observation URL parenthetical (process narration).
+- replaces: "the finding confirms" and "still lists" in the second section, now direct statements.
