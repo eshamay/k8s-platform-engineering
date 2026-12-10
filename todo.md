@@ -29,7 +29,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#add-the-speaker-s-account-of-kcp-workspaces-to-the-part-1-kcp-passage](#add-the-speakers-account-of-kcp-workspaces-to-the-part-1-kcp-passage--status-open) — open
 
 - [#update-the-pitfalls-dossier-finding-that-predates-the-primary-incident-pages](#update-the-pitfalls-dossier-finding-that-predates-the-primary-incident-pages--status-open) — open
-- [#remove-research-process-wording-from-the-universal-control-plane-concept-and-the-evidence-dispositions-finding](#remove-research-process-wording-from-the-universal-control-plane-concept-and-the-evidence-dispositions-finding--status-open) — open
 - [#narrow-or-archive-the-single-blog-radius-finding](#narrow-or-archive-the-single-blog-radius-finding--status-open) — open
 - [#promote-or-corroborate-the-kro-radar-rating-finding-and-add-the-eks-and-bex-co-details](#promote-or-corroborate-the-kro-radar-rating-finding-and-add-the-eks-and-bexco-details--status-open) — open
 - [#update-or-supersede-the-scale-dossier-finding-that-tells-readers-to-recheck-digest-figures](#update-or-supersede-the-scale-dossier-finding-that-tells-readers-to-recheck-digest-figures--status-open) — open
@@ -174,14 +173,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **What:** Repair [[findings/the-pitfalls-dossier-rests-on-index-summaries-an-older-crossplane-version-and-few-primary-incident-reports]]. The page says Skyscanner, Reddit, Spotify and Jetstack appear only as k8s.af index summaries and that the Flux blog is the only 2026 primary source. The wiki now holds primary-source pages for Skyscanner, Reddit, Spotify, Jetstack, Neon and OpenAI, so the page is stale.
 - **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-1-core-architectural-principles]] against the wiki, and the outputs draw on these pages.
 - **Acceptance:** The page is updated to match the primary-source pages, or marked superseded with a successor.
-- **Drafted by:** agent on 2026-11-26
-
-## Remove research-process wording from the universal-control-plane concept and the evidence dispositions finding — status: open
-
-- **Id:** t-20261126-f258
-- **What:** Repair [[concepts/universal-control-plane]], [[findings/evidence-and-fact-check-pass-gap-dispositions]]. Both pages use research-process wording such as so far, later pass and now carrying version labels, which the timeless-voice rule discourages for pages that outputs draw on.
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-1-core-architectural-principles]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** Both pages state facts without process or revision wording.
 - **Drafted by:** agent on 2026-11-26
 
 ## Narrow or archive the single-blog Radius finding — status: open
@@ -786,6 +777,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The page states the sandbox facts and their sources directly.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. [[findings/radius-and-score-are-both-cncf-sandbox-projects-per-the-landscape-file-and-both-passed-sandbox-votes]] states the Sandbox listings, accepted dates, vote issues and their sources directly, with the reading date and the confirm and still wording removed.
+- **Done by:** agent on 2026-12-10
+
+## Remove research-process wording from the universal-control-plane concept and the evidence dispositions finding — status: done (2026-12-10)
+
+- **Id:** t-20261126-f258
+- **What:** Repair [[concepts/universal-control-plane]], [[findings/evidence-and-fact-check-pass-gap-dispositions]]. Both pages use research-process wording such as so far, later pass and now carrying version labels, which the timeless-voice rule discourages for pages that outputs draw on.
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-1-core-architectural-principles]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** Both pages state facts without process or revision wording.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. [[concepts/universal-control-plane]] and [[findings/evidence-and-fact-check-pass-gap-dispositions]] state their facts without dossier-narration, pass, refresh or sequence-number wording, and the dispositions page no longer says the Skyscanner, Reddit and Spotify primaries were unreadable.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped

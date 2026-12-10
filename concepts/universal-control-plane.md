@@ -24,7 +24,7 @@ tags: [architecture, principle]
 
 The idea of using the Kubernetes API server and etcd as a centralized database and orchestration engine for any infrastructure, such as cloud databases, DNS records, and SaaS configuration, instead of treating Kubernetes only as a container scheduler. [[sources/krm-platform-vocabulary]]
 
-The research dossier makes the separation explicit. Kubernetes ships two things together: a container scheduler, and a generic, extensible API machine made of an API server (authentication, RBAC, admission, validation, watch) backed by etcd, plus a convention for controllers that reconcile `spec` toward `status`. The second part has no inherent tie to Pods, so anything that can be described declaratively and reconciled by a loop can be modeled as a custom resource, including a cloud database, a whole cluster, a firewall rule, or an application bundle. [[sources/research-universal-control-plane]]
+The separation is explicit in the architecture. Kubernetes ships two things together: a container scheduler, and a generic, extensible API machine made of an API server (authentication, RBAC, admission, validation, watch) backed by etcd, plus a convention for controllers that reconcile `spec` toward `status`. The second part has no inherent tie to Pods, so anything that can be described declaratively and reconciled by a loop can be modeled as a custom resource, including a cloud database, a whole cluster, a firewall rule, or an application bundle. [[sources/research-universal-control-plane]]
 
 ## Why it matters
 
@@ -34,7 +34,7 @@ The uniform contract is what makes this work. The API conventions fix `spec` and
 
 ## The layers
 
-The dossier describes the stack in four layers.
+The stack has four layers.
 
 1. **Primitives.** Controllers as control loops, CRDs stored in etcd (or an aggregated API, see [[decisions/crd-versus-aggregated-api]]), and the [[concepts/operator-pattern]].
 2. **Provider controllers.** [[entities/ack]], [[entities/config-connector]], Azure Service Operator, and [[entities/cluster-api]] project external APIs into Kubernetes. They are the "direct control" pattern, where a controller acts on an external system.
@@ -45,7 +45,7 @@ At the far end, [[entities/kcp]] hosts many node-less API workspaces for multi-t
 
 ## Real-world use cases
 
-[[examples/self-service-gke-cluster-with-kro]], [[examples/cluster-fleet-lifecycle-with-cluster-api]], [[examples/cloud-services-as-kubernetes-objects]], [[examples/non-container-appliances-on-the-kubernetes-api]], and [[examples/multi-tenant-api-hosting-with-kcp]]. The dossier found no source naming end-user organizations that run these at scale, so adoption evidence remains thin.
+[[examples/self-service-gke-cluster-with-kro]], [[examples/cluster-fleet-lifecycle-with-cluster-api]], [[examples/cloud-services-as-kubernetes-objects]], [[examples/non-container-appliances-on-the-kubernetes-api]], and [[examples/multi-tenant-api-hosting-with-kcp]]. The sources behind this page name no end-user organizations that run these at scale, so the adoption evidence is thin.
 
 ## Limits and critiques
 

@@ -899,3 +899,15 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 
 ## [2026-12-10] todo | dropped | t-20261126-3bdd
 2026-12-10: dropped. [[findings/cluster-api-v1-15-0-final-was-not-released-on-2026-11-26-so-every-v1-15-statement-is-a-release-candidate-claim]] is superseded by [[findings/cluster-api-v1-15-0-shipped-on-2026-12-08-with-clustertopology-at-beta-and-the-mhc-short-circuit-still-off-by-default]] and is frozen, so its revision wording is left as the record.
+
+## [2026-12-10] repair | Remove research-process wording from the universal-control-plane concept and the evidence dispositions finding
+- todo: t-20261126-f258
+- pages: concepts/universal-control-plane, findings/evidence-and-fact-check-pass-gap-dispositions
+- rationale: Remove dossier, pass, refresh and sequence-number narration; keep every fact, and correct the unreadable-primaries sentence that the table contradicts.
+- replaces: Concept page "The research dossier makes the separation explicit", "The dossier describes the stack in four layers" and "The dossier found no source naming end-user organizations", now plain statements.
+- replaces: Dispositions lead sentence "ingested at seq 31 to 44" and "No gap was closed and open-knowledge-gaps.md was not edited", now a plain statement that dispositions do not close gaps.
+- replaces: Table cells with "now", "since 2026-11-26", "earlier" and "on 2026-11-26" wording, now direct statements.
+- replaces: Table and closing-section "recheck at v1.15.0 final" wording, now a pointer to the v1.15.0 finding that exists.
+- replaces: "What the pass changed" section, renamed "What the dispositions settle", with the group 1 paragraph updated to name the Skyscanner, Reddit and Spotify primaries the table already records.
+- replaces: "The Skyscanner, Reddit and Spotify primaries were unreadable" sentence, dropped because the table records them as read.
+- replaces: "Refresh on 2026-11-26" section, renamed "Primary incident reports", as a statement of the current dispositions without seq numbers.
