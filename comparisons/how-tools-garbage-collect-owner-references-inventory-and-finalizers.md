@@ -14,6 +14,9 @@ sources:
   - id: kro-krep-004
     hash: 52120e2d21a0
     ingested: 2026-12-10
+  - id: kro-krep-014
+    hash: d4dc964e9c09
+    ingested: 2026-12-10
 aliases: []
 tags: [garbage-collection, cluster-api, crossplane, flux, argo-cd, config-connector]
 ---
@@ -28,7 +31,7 @@ tags: [garbage-collection, cluster-api, crossplane, flux, argo-cd, config-connec
 | [[entities/flux]] | Inventory in `.status.inventory` with `prune` | `prune: disabled` annotation, `deletionPolicy` | Use of owner references unconfirmed |
 | [[entities/argo-cd]] | Tracking plus `resources-finalizer.argocd.argoproj.io` on the Application | Foreground default for prune and Application delete; `PrunePropagationPolicy` background, foreground, orphan; non-cascading delete; tracking by annotation (default), annotation+label, or label | Interaction of tracking methods with owner-reference child discovery |
 | [[entities/config-connector]] | Finalizer-style controller deleting the cloud resource | `cnrm.cloud.google.com/deletion-policy: abandon` | Namespace deletion, ordering |
-| [[entities/kro]] | No owner references on instance children; kro labels and an ApplySet inventory; deletion in reverse dependency waves; RGD owner reference on the generated CRD and GraphRevisions | Alpha `kro.run/deletion-policy: Orphaned` (gate off by default) | KREP-004 proposed an RGD owner reference on the CRD plus an admission policy against RGD deletion, but its pull request was closed unmerged ([[sources/kro-krep-004]]); KREP-014 not read |
+| [[entities/kro]] | No owner references on instance children; kro labels and an ApplySet inventory; deletion in reverse dependency waves; RGD owner reference on the generated CRD and GraphRevisions | Alpha `kro.run/deletion-policy: Orphaned` (gate off by default) | KREP-004 proposed an RGD owner reference on the CRD plus an admission policy against RGD deletion, but its pull request was closed unmerged ([[sources/kro-krep-004]]); KREP-014 proposed a CEL `lifecycle` field with `policy().withRetain()`, also closed unmerged ([[sources/kro-krep-014]]) |
 | [[entities/ack]] | Not covered by this dossier | Not covered | Deletion policy |
 
 [[sources/research-owner-references-and-garbage-collection]] [[sources/research-gap-m2-ownership-gc]]

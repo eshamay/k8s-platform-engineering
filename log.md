@@ -369,3 +369,14 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - fact conflicts: none
 - gaps drafted: 1 (release that added the RGD owner reference on the CRD, released allowCRDDeletion semantics)
 - rationale: unmerged proposal recorded as a design statement; pull request metadata and the v0.10.0 Helm chart checked read-only to state what is and is not in a release
+
+## [2026-12-10] ingest | kro KREP-014: resource lifecycles (closed unmerged proposal)
+- source: https://github.com/kubernetes-sigs/kro/pull/1091 (KREP-014 proposal file at PR head f7b5bda; PR closed unmerged 2026-11-16)
+- raw: raw/kro-krep-014 (sha256: d4dc964e9c09)
+- pages touched: entities/kro/kro-deletion, comparisons/how-tools-garbage-collect-owner-references-inventory-and-finalizers, findings/kro-sets-no-owner-references-on-instance-children-and-tracks-them-with-labels-and-an-applyset-inventory, findings/mechanics-and-accuracy-pass-gap-dispositions
+- new pages: sources/kro-krep-014, findings/kro-krep-014-proposed-a-cel-lifecycle-field-for-retain-and-migration-but-the-pull-request-was-closed-unmerged-and-released-kro-uses-a-deletion-policy
+- contradictions raised: 0
+- fact conflicts: none
+- gaps drafted: none
+- rationale: Read the closed KREP-014 proposal (todo t-20261126-e191) and replaced every "KREP-014 not read" line. Marked as an unmerged proposal throughout and compared with the released alpha deletionPolicy from PR 1445.
+- replaces: "KREP-014 was not read" / "not read" wording on four pages

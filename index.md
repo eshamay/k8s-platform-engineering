@@ -187,6 +187,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[sources/medium-terraform-opentofu-crossplane]] — secondary Medium opinion post by Gavin Yap, 2025, choosing Terraform or OpenTofu over Crossplane, by an author who has not used Crossplane extensively (draft)
 - [[sources/crossplane-pods-guide]] — Crossplane docs Pods guide: two pods, watch versus poll, sync interval, RBAC manager ClusterRoles, leader election, 2026-12-10 (draft)
 - [[sources/kro-krep-004]] — Source: kro KREP-004 RGD ownership and deletion protection, unmerged proposal in closed pull request 763 (draft)
+- [[sources/kro-krep-014]] — Source: kro KREP-014 resource lifecycles, unmerged proposal in closed pull request 1091 (draft)
 
 ## Examples
 
@@ -1007,6 +1008,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[findings/crossplane-real-time-compositions-watch-every-composed-resource-and-switch-off-poll-interval-for-composites]] — watch per composed resource replaces polling (draft)
 - [[findings/the-crossplane-admin-and-edit-clusterroles-grant-full-access-to-every-secret-in-the-cluster]] — RBAC manager roles and Secret access (draft)
 - [[findings/kro-krep-004-proposed-garbage-collection-of-the-generated-crd-and-an-admission-policy-guarding-rgd-deletion-but-the-pull-request-was-closed-unmerged]] — KREP-004 proposal: RGD owner reference on the CRD and an admission policy against RGD deletion, closed unmerged (draft)
+- [[findings/kro-krep-014-proposed-a-cel-lifecycle-field-for-retain-and-migration-but-the-pull-request-was-closed-unmerged-and-released-kro-uses-a-deletion-policy]] — KREP-014 proposal: CEL lifecycle field with policy().withRetain(), closed unmerged, versus the released deletionPolicy (draft)
 
 ## Methodologies
 
