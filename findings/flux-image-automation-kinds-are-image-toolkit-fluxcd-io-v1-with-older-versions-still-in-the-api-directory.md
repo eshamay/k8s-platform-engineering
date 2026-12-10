@@ -22,7 +22,7 @@ URLs: https://github.com/fluxcd/image-reflector-controller/blob/main/docs/spec/v
 
 ## What remains unverified
 
-The dossier did not read release notes stating when v1 graduated, so the date and the beta history are unknown. It read the ImageUpdateAutomation spec page but not that CRD's storage version, so the storage version is verified only for ImagePolicy. These pages describe `main`, which may be ahead of a cluster's installed release.
+The sources do not include release notes stating when v1 graduated, so the date and the beta history are not known. The ImageUpdateAutomation spec page is covered but that CRD's storage version is not, so the storage version is shown only for ImagePolicy. These pages describe `main`, which may be ahead of a cluster's installed release.
 
 ## Related
 

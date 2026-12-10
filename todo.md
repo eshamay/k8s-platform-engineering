@@ -63,7 +63,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#remove-history-wording-from-the-force-conflicts-strip-or-adopt-decision](#remove-history-wording-from-the-force-conflicts-strip-or-adopt-decision--status-open) — open
 - [#describe-evidence-and-not-research-passes-in-the-o3-pass-flux-postmortem-finding](#describe-evidence-and-not-research-passes-in-the-o3-pass-flux-postmortem-finding--status-open) — open
 - [#remove-self-referential-phrasing-from-the-skyscanner-outage-example](#remove-self-referential-phrasing-from-the-skyscanner-outage-example--status-open) — open
-- [#remove-pass-wording-from-the-flux-image-automation-kinds-finding](#remove-pass-wording-from-the-flux-image-automation-kinds-finding--status-open) — open
 - [#remove-accumulation-wording-from-the-flux-composite-tracking-finding](#remove-accumulation-wording-from-the-flux-composite-tracking-finding--status-open) — open
 - [#describe-the-reddit-outage-example-without-reference-to-a-superseded-index-page](#describe-the-reddit-outage-example-without-reference-to-a-superseded-index-page--status-open) — open
 - [#remove-the-corrects-earlier-statements-section-wording-from-the-crossplane-entity](#remove-the-corrects-earlier-statements-section-wording-from-the-crossplane-entity--status-open) — open
@@ -479,14 +478,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **Acceptance:** The page states the incident facts and sources without self-reference.
 - **Drafted by:** agent on 2026-11-26
 
-## Remove pass wording from the Flux image automation kinds finding — status: open
-
-- **Id:** t-20261126-53d7
-- **What:** Repair [[findings/flux-image-automation-kinds-are-image-toolkit-fluxcd-io-v1-with-older-versions-still-in-the-api-directory]]. The page uses later pass and settled phrasing.
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/products/flux-ramp-up]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** The page states the API versions and their sources.
-- **Drafted by:** agent on 2026-11-26
-
 ## Remove accumulation wording from the Flux composite tracking finding — status: open
 
 - **Id:** t-20261126-99c5
@@ -764,6 +755,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The page states the label behavior and its source.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. The page had no literal "now verified" phrase. Replaced its one piece of verification wording ("is not verified") in [[findings/a-flux-helmchart-generated-from-a-helmrelease-takes-its-shard-label-from-spec-chart-metadata-labels]] with a statement of what the sharding page leaves undocumented; the label behavior and its source were already stated.
+- **Done by:** agent on 2026-12-10
+
+## Remove pass wording from the Flux image automation kinds finding — status: done (2026-12-10)
+
+- **Id:** t-20261126-53d7
+- **What:** Repair [[findings/flux-image-automation-kinds-are-image-toolkit-fluxcd-io-v1-with-older-versions-still-in-the-api-directory]]. The page uses later pass and settled phrasing.
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/products/flux-ramp-up]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** The page states the API versions and their sources.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. The page had no literal "later pass" or "settled" phrase. Reworded the evidence-limits section of [[findings/flux-image-automation-kinds-are-image-toolkit-fluxcd-io-v1-with-older-versions-still-in-the-api-directory]] to state what the sources do and do not show. The section heading "What remains unverified" is kept.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped

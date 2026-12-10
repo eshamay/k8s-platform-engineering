@@ -678,3 +678,9 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - pages: findings/a-flux-helmchart-generated-from-a-helmrelease-takes-its-shard-label-from-spec-chart-metadata-labels
 - rationale: The page had no literal "now verified" phrase; the one piece of verification wording ("is not verified") now states what the docs leave undocumented.
 - replaces: "so the exact error a user would see is not verified", replaced by a plain statement that the docs do not describe the symptom.
+
+## [2026-12-10] repair | Remove pass wording from the Flux image automation kinds finding
+- todo: t-20261126-53d7
+- pages: findings/flux-image-automation-kinds-are-image-toolkit-fluxcd-io-v1-with-older-versions-still-in-the-api-directory
+- rationale: The page had no "later pass" or "settled" wording; its research-process phrasing in the evidence-limits section now states what the sources show.
+- replaces: "The dossier did not read ... It read the ... spec page but not ... verified only for ImagePolicy", rewritten as statements about the sources; the gaps are unchanged.
