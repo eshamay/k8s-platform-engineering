@@ -16,7 +16,7 @@ tags: [decision, server-side-apply, flux, argo-cd, conflict-policy, evidence-onl
 
 ## Status
 
-Open, and evidence-only. This page lists the options and the evidence for each. It makes no recommendation, because no source compares the policies and no experiment was run. [[sources/research-gap-m4-ssa-conflict-policy]]
+Open, and evidence-only. This page lists the options and the evidence for each. It makes no recommendation, because no source compares the policies side by side. [[sources/research-gap-m4-ssa-conflict-policy]]
 
 ## Context
 
@@ -24,7 +24,7 @@ Two controllers sometimes legitimately write one field, for example a GitOps too
 
 ## Options
 
-**Option 1, force on every sync (Argo CD).** Argo CD runs `kubectl apply --server-side --force-conflicts` and ignores `Force=true` under server-side apply. The Kubernetes documentation says force "removes the field from all other managers' entries in `managedFields`", so the other controller's write is overwritten on the next sync unless the field is omitted from Git or the diff ignores it. A secondary blog adds that `ignoreDifferences` "only affects diff computation" and that `RespectIgnoreDifferences=true` is needed for the sync to honor it. That claim is SECONDARY-ONLY, because the body of the sync-options section was not read.
+**Option 1, force on every sync (Argo CD).** Argo CD runs `kubectl apply --server-side --force-conflicts` and ignores `Force=true` under server-side apply. The Kubernetes documentation says force "removes the field from all other managers' entries in `managedFields`", so the other controller's write is overwritten on the next sync unless the field is omitted from Git or the diff ignores it. A secondary blog adds that `ignoreDifferences` "only affects diff computation" and that `RespectIgnoreDifferences=true` is needed for the sync to honor it. That claim rests on the secondary blog alone. The Argo CD sync-options page is cited here only for its server-side apply section, and the "Respect ignore differences configs" part of that page is not covered.
 
 **Option 2, strip or adopt (Flux).** Strip removes the field from the apply payload when another Apply-type manager owns it, which "relinquishes the controller's ownership" and leaves the field with the other manager. Adopt copies the live value when Flux is the sole Apply-type owner and "preserves the current value without reverting changes made by Update-type operations". The Flux documentation also says "Changes to ignored fields alone do not trigger a reconciliation."
 

@@ -861,3 +861,10 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - replaces: the first "Reading the table" sentence now names Argo CD's stopping condition as "without configured retry", and a paragraph on the two paths is added.
 - replaces: the heading date and "Correction note:" lead-in in the kro source-code section.
 - replaces: the Retry safety sentence, now naming the automated-sync retry fields.
+
+## [2026-12-10] repair | Remove history wording from the force-conflicts, strip or adopt decision
+- todo: t-20261126-402c
+- pages: decisions/force-conflicts-or-strip-or-adopt-when-two-controllers-co-own-a-field
+- rationale: Replace the two research-process phrases with statements of what the evidence is.
+- replaces: Status phrase "and no experiment was run", dropped as research-process wording.
+- replaces: Options sentence "SECONDARY-ONLY, because the body of the sync-options section was not read", now states that the claim rests on the secondary blog alone and what the cited page covers.
