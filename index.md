@@ -792,7 +792,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[findings/argo-cd-legacy-sharding-can-be-uneven-and-the-other-algorithms-were-labelled-experimental]] — cluster sharding limits and maturity label (active)
 - [[findings/splitting-a-provider-into-a-family-trades-fewer-crds-for-more-pods-and-memory]] — cost moves from the API server to provider pods (active)
 - [[findings/tested-scalability-maximums-and-operator-advice-differ-by-an-order-of-magnitude]] — 5,000 tested nodes versus 500 advised (active)
-- [[findings/the-scale-dossier-relies-on-model-digests-for-most-numbers-so-limits-need-rechecking]] — source-quality caveat (active)
+- [[findings/the-scale-dossier-relies-on-model-digests-for-most-numbers-so-limits-need-rechecking]] — recheck of the scale dossier's digest-derived figures against raw text (active)
 - [[findings/a-retry-storm-amplified-by-ndots-and-small-coredns-memory-limits-can-take-down-cluster-dns]] — shared DNS as a blast-radius single point (active)
 - [[findings/monitoring-that-runs-inside-the-cluster-and-depends-on-cluster-dns-goes-blind-in-the-outage-it-should-report]] — alert from outside the cluster (draft)
 - [[findings/a-new-cluster-wide-default-must-wait-until-existing-workloads-carry-explicit-values]] — default PriorityClass cascade (active)

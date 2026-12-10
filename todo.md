@@ -31,7 +31,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#update-the-pitfalls-dossier-finding-that-predates-the-primary-incident-pages](#update-the-pitfalls-dossier-finding-that-predates-the-primary-incident-pages--status-open) — open
 - [#narrow-or-archive-the-single-blog-radius-finding](#narrow-or-archive-the-single-blog-radius-finding--status-open) — open
 - [#promote-or-corroborate-the-kro-radar-rating-finding-and-add-the-eks-and-bex-co-details](#promote-or-corroborate-the-kro-radar-rating-finding-and-add-the-eks-and-bexco-details--status-open) — open
-- [#update-or-supersede-the-scale-dossier-finding-that-tells-readers-to-recheck-digest-figures](#update-or-supersede-the-scale-dossier-finding-that-tells-readers-to-recheck-digest-figures--status-open) — open
 - [#repair-the-gitops-revert-loop-postmortem-absence-finding](#repair-the-gitops-revert-loop-postmortem-absence-finding--status-open) — open
 - [#remove-self-referential-phrasing-from-the-skyscanner-outage-example](#remove-self-referential-phrasing-from-the-skyscanner-outage-example--status-open) — open
 - [#describe-the-reddit-outage-example-without-reference-to-a-superseded-index-page](#describe-the-reddit-outage-example-without-reference-to-a-superseded-index-page--status-open) — open
@@ -190,14 +189,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **Acceptance:** The page cites the EKS and bex.co details it supports, or the output cites the entity pages directly.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: partly done. The EKS managed-kro and bex.co build-versus-compose details were added to [[findings/one-blog-reports-that-the-cncf-and-slashdata-q1-2026-radar-rated-kro-adopt-from-a-survey-of-more-than-400-developers]] with links to [[entities/kro/kro-releases-and-adoption]] and the bex.co example. Left open: the radar finding still has one source, so corroborating the radar rating needs the radar itself or an independent report of it.
-
-## Update or supersede the scale dossier finding that tells readers to recheck digest figures — status: open
-
-- **Id:** t-20261126-4fc9
-- **What:** Repair [[findings/the-scale-dossier-relies-on-model-digests-for-most-numbers-so-limits-need-rechecking]]. The page tells readers to distrust figures that the recheck dossier says were compared with raw text and matched. It is stale and self-contradictory.
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-4-platform-abstractions]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** The page is updated to the recheck result or marked superseded.
-- **Drafted by:** agent on 2026-11-26
 
 ## Repair the GitOps revert-loop postmortem absence finding — status: open
 
@@ -788,6 +779,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The page states the landscape facts without process wording.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. [[sources/research-landscape]] states the landscape facts without wiki self-reference; the process phrases the todo listed were already absent, and the remaining wiki-referring phrases were reworded.
+- **Done by:** agent on 2026-12-10
+
+## Update or supersede the scale dossier finding that tells readers to recheck digest figures — status: done (2026-12-10)
+
+- **Id:** t-20261126-4fc9
+- **What:** Repair [[findings/the-scale-dossier-relies-on-model-digests-for-most-numbers-so-limits-need-rechecking]]. The page tells readers to distrust figures that the recheck dossier says were compared with raw text and matched. It is stale and self-contradictory.
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-4-platform-abstractions]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** The page is updated to the recheck result or marked superseded.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. [[findings/the-scale-dossier-relies-on-model-digests-for-most-numbers-so-limits-need-rechecking]] is updated in place to the recheck result: the digest-derived figures matched raw text, three wordings differ from the digest, and only figures the recheck does not name keep the digest caveat. The slug is kept and the old title is an alias.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped

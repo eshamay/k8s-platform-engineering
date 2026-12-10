@@ -920,3 +920,13 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - replaces: "The wiki's own Flux pages cover it from other dossiers" now "Other sources cover it".
 - replaces: "They are drafted as gaps in" now "They are tracked in".
 - replaces: "Other dossiers in this wiki cover kro and API machinery" now "Other source pages cover kro and API machinery".
+
+## [2026-12-10] repair | Update or supersede the scale dossier finding that tells readers to recheck digest figures
+- todo: t-20261126-4fc9
+- pages: findings/the-scale-dossier-relies-on-model-digests-for-most-numbers-so-limits-need-rechecking
+- rationale: Update in place to the recheck result; slug kept, old title kept as an alias.
+- replaces: Title and H1 "The scale dossier relies on model digests ... so limits need rechecking", now describing the recheck result.
+- replaces: "Which numbers are affected" instruction to recheck figures before quoting, now a list of the digest-derived figures with the recheck result.
+- replaces: "How the wiki treats them" pointer to a follow-up read in the gaps file, dropped because the follow-up is done; section renamed "Status of pages built on the dossier".
+- replaces: "Recheck result (2026-11-26)" statements "The caveat above is therefore historical" and "only ... were read closely", which the KEP-1040 section settles; heading date removed.
+- replaces: "KEP-1040 residual (2026-11-26)" "Update 2026-11-26", "now read" and "in this pass" wording; section renamed "KEP-1040 README read in full".
