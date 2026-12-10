@@ -824,3 +824,12 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - replaces: the "unverified" sentence, the limited-search note and the "Correction note 2026-11-26" wording in "What is not found in code", replaced by the confirmed absence.
 - replaces: the "Update from the o9 dossier" section, folded into "What is not found in code".
 - replaces: frontmatter alias "MonitorInformerStaleness unverified", now "MonitorInformerStaleness absent from released source".
+
+## [2026-12-10] repair | Consolidate the forced-finalizer-removal finding
+- todo: t-20261126-bf15
+- pages: findings/forcing-a-finalizer-off-skips-cleanup-and-can-leak-billing-resources-or-corrupt-data
+- rationale: Fold the four addendum sections into Observation, Evidence quality and Related so the finding reads as one account, and add the Crossplane runtime issue 1150 route.
+- replaces: "Addition from the pitfalls dossier" section, folded into Observation (Red Hat and Crossplane stance) and Evidence quality (no rate).
+- replaces: "Addition from the GitOps incidents dossier" section, folded into Evidence quality; the "re-read on 2026-11-26" wording is dropped.
+- replaces: "Namespace-deletion evidence from Crossplane v2" section, folded into Observation.
+- replaces: "A second failure class from the Kubernetes finalizers blog" section, folded into Observation and Related; its no-frequency sentence is covered once in Evidence quality.
