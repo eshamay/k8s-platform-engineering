@@ -28,7 +28,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#decide-on-the-19-partial-and-5-still-open-other-tool-gaps](#decide-on-the-19-partial-and-5-still-open-other-tool-gaps--status-open) — open
 - [#review-the-radius-single-blog-finding-that-the-other-tool-pass-marked-contradicted](#review-the-radius-single-blog-finding-that-the-other-tool-pass-marked-contradicted--status-open) — open
 - [#find-named-flux-versus-argo-cd-migration-case-studies](#find-named-flux-versus-argo-cd-migration-case-studies--status-open) — open
-- [#fetch-the-crossplane-composition-functions-docs-page](#fetch-the-crossplane-composition-functions-docs-page--status-open) — open
 - [#find-the-function-kro-engine-and-crossplane-package-revision-source-files](#find-the-function-kro-engine-and-crossplane-package-revision-source-files--status-open) — open
 - [#read-the-kro-crossplane-eks-idp-lab-repository](#read-the-kro-crossplane-eks-idp-lab-repository--status-open) — open
 - [#add-the-speaker-s-account-of-kcp-workspaces-to-the-part-1-kcp-passage](#add-the-speakers-account-of-kcp-workspaces-to-the-part-1-kcp-passage--status-open) — open
@@ -222,14 +221,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **Id:** t-20261126-5312
 - **What:** A web search for 'Flux vs Argo CD comparison CNCF case study migrated adopter' returned zero results. Try CNCF case studies, KubeCon talk write-ups and vendor engineering blogs with different queries; save any primary account into `raw/` and ingest it.
 - **Why:** Named adopters who moved between the two tools are the evidence the head-to-head gap lacks. It is listed under "Needs manual fetch" in [[findings/other-tool-coverage-pass-gap-dispositions]] (cluster o1-argocd-flux-gitops).
-- **Acceptance:** The source is saved in `raw/` and ingested, or recorded as unavailable with the reason.
-- **Drafted by:** agent on 2026-11-26
-
-## Fetch the Crossplane composition functions docs page — status: open
-
-- **Id:** t-20261126-9d1b
-- **What:** https://docs.crossplane.io/latest/concepts/composition-functions/ returned an empty body; the pass read the same content from the crossplane/docs repository through gh instead. Save the rendered page into `raw/` only if the rendered text differs from the repository source, otherwise record the substitution as sufficient.
-- **Why:** The rendered page is what readers see and what the tutorials cite. It is listed under "Needs manual fetch" in [[findings/other-tool-coverage-pass-gap-dispositions]] (cluster o7-krm-functions).
 - **Acceptance:** The source is saved in `raw/` and ingested, or recorded as unavailable with the reason.
 - **Drafted by:** agent on 2026-11-26
 
@@ -746,6 +737,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The source is saved in `raw/` and ingested, or recorded as unavailable with the reason.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. `docs/user-guide/resource_hooks.md` is now a stub pointing to `docs/user-guide/sync-waves.md`, which was ingested as [[sources/argo-cd-sync-phases-waves-and-hooks]] (seq 95). The ApplicationSet overview and Generators overview pages were ingested as [[sources/argo-cd-applicationset-generators]] (seq 96). The per-generator pages were not fetched.
+- **Done by:** agent on 2026-12-10
+
+## Fetch the Crossplane composition functions docs page — status: done (2026-12-10)
+
+- **Id:** t-20261126-9d1b
+- **What:** https://docs.crossplane.io/latest/concepts/composition-functions/ returned an empty body; the pass read the same content from the crossplane/docs repository through gh instead. Save the rendered page into `raw/` only if the rendered text differs from the repository source, otherwise record the substitution as sufficient.
+- **Why:** The rendered page is what readers see and what the tutorials cite. It is listed under "Needs manual fetch" in [[findings/other-tool-coverage-pass-gap-dispositions]] (cluster o7-krm-functions).
+- **Acceptance:** The source is saved in `raw/` and ingested, or recorded as unavailable with the reason.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done, with no ingest. The old URL `latest/concepts/composition-functions/` returns 404, and the rendered page is now `latest/composition/compositions/` (repo source `content/v2.5/composition/compositions.md` in crossplane/docs). The rendered text was compared with the repository source. It only expands the hover, hint, expand and ref shortcodes into plain text and adds site navigation. It has no extra content, so the repository source the pass already read is a sufficient substitute.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped
