@@ -31,7 +31,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#update-the-pitfalls-dossier-finding-that-predates-the-primary-incident-pages](#update-the-pitfalls-dossier-finding-that-predates-the-primary-incident-pages--status-open) — open
 - [#reconcile-the-kro-drift-issue-framing-between-the-kro-entity-and-the-immature-abstractions-finding](#reconcile-the-kro-drift-issue-framing-between-the-kro-entity-and-the-immature-abstractions-finding--status-open) — open
 - [#consolidate-the-stale-cache-finding](#consolidate-the-stale-cache-finding--status-open) — open
-- [#fix-the-self-contradiction-in-the-upjet-async-operation-finding](#fix-the-self-contradiction-in-the-upjet-async-operation-finding--status-open) — open
 - [#reconcile-the-kep-5647-flag-layout-finding-with-its-correction-note](#reconcile-the-kep-5647-flag-layout-finding-with-its-correction-note--status-open) — open
 - [#add-the-argo-cd-integration-detail-to-the-eks-kro-capability-example](#add-the-argo-cd-integration-detail-to-the-eks-kro-capability-example--status-open) — open
 - [#remove-research-process-wording-from-the-universal-control-plane-concept-and-the-evidence-dispositions-finding](#remove-research-process-wording-from-the-universal-control-plane-concept-and-the-evidence-dispositions-finding--status-open) — open
@@ -218,14 +217,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **What:** Repair [[findings/stale-cache-and-double-action]]. The page has several correction and update sections that repeat the v1.36 staleness content and say a section previously held a different summary. It also says the StatefulSet counter was unregistered at v1.36.0, which the main section does not reflect.
 - **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-1-core-architectural-principles]] against the wiki, and the outputs draw on these pages.
 - **Acceptance:** The page reads as one consistent statement with no stacked correction sections.
-- **Drafted by:** agent on 2026-11-26
-
-## Fix the self-contradiction in the Upjet async-operation finding — status: open
-
-- **Id:** t-20261126-4ea1
-- **What:** Repair [[findings/upjet-and-crossplane-runtime-source-still-reports-reconcilesuccess-while-an-async-operation-runs]]. The body says only the title of pull request 8080 was read, while the page's own later correction says the body was read and that the pull request addresses composite-level stale condition replay, not async signaling. The observation text and the update disagree inside one page.
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-1-core-architectural-principles]], [[outputs/k8s-platform-rampup/part-2-krm-and-api-machinery]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** The body states what pull request 8080 covers and the correction block is folded in.
 - **Drafted by:** agent on 2026-11-26
 
 ## Reconcile the KEP 5647 flag-layout finding with its correction note — status: open
@@ -767,6 +758,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The page states what the sources show and the reproduction conditions.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. Rewrote [[findings/the-o3-pass-found-no-flux-postmortem-and-no-new-named-gitops-outage-and-the-ack-3152-and-3153-reproductions-ran-on-kind-with-moto]] to state what the sources show and the reproduction conditions (kind cluster, moto as IAM) without describing research passes. The title and filename still say "o3 pass" and are left open for a rename decision.
+- **Done by:** agent on 2026-12-10
+
+## Fix the self-contradiction in the Upjet async-operation finding — status: done (2026-12-10)
+
+- **Id:** t-20261126-4ea1
+- **What:** Repair [[findings/upjet-and-crossplane-runtime-source-still-reports-reconcilesuccess-while-an-async-operation-runs]]. The body says only the title of pull request 8080 was read, while the page's own later correction says the body was read and that the pull request addresses composite-level stale condition replay, not async signaling. The observation text and the update disagree inside one page.
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-1-core-architectural-principles]], [[outputs/k8s-platform-rampup/part-2-krm-and-api-machinery]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** The body states what pull request 8080 covers and the correction block is folded in.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. [[findings/upjet-and-crossplane-runtime-source-still-reports-reconcilesuccess-while-an-async-operation-runs]] now states in "Related v2 changes" that pull request 8080 fixes XR-level stale condition replay and not async managed-resource signaling, and the separate correction section is removed.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped

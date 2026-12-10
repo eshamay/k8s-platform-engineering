@@ -698,3 +698,10 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - rationale: Body now states what the sources show and the reproduction conditions without describing research passes; title and slug left unchanged on the drafter's instruction.
 - replaces: "The 2026-11-26 provider-managed pass searched ... found no new first-party account" and "were not re-verified here", restated as statements about the sources and as not independently checked.
 - replaces: "remains Skyscanner", now "is Skyscanner"; the claim is unchanged.
+
+## [2026-12-10] repair | Fix the self-contradiction in the Upjet async-operation finding
+- todo: t-20261126-4ea1
+- pages: findings/upjet-and-crossplane-runtime-source-still-reports-reconcilesuccess-while-an-async-operation-runs
+- rationale: Fold the pull request 8080 correction into "Related v2 changes" and remove the self-contradicting correction section.
+- replaces: "Related v2 changes" sentence saying only the title of pull request 8080 was read, replaced by what the pull request covers.
+- replaces: The "Pull request 8080 does not change this" correction section, folded into "Related v2 changes"; its b1 recheck citation moved to the end of that paragraph.
