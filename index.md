@@ -203,6 +203,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[sources/giantswarm-argocd-to-flux]] — Giant Swarm blog (2021-11-09): moved from Argo CD to Flux for multi-tenancy; Flux v2 overview (draft)
 - [[sources/cluster-api-v1-15-0-release]] — Cluster API v1.15.0 release notes (final, 2026-12-08): graduations, CEL health checks, KCP remediation changes (draft)
 - [[sources/tofu-controller-v0-17-0-release]] — tofu-controller v0.17.0 release: changelog, OpenTofu 1.12.1 runner default, no stated Flux pairing (draft)
+- [[sources/crossplane-issue-3037]] — Crossplane issue 3037 thread: the external-create-pending block, the maintainer's explanation, and the stale-bot close as not planned (draft)
 
 ## Examples
 
@@ -289,7 +290,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[examples/argo-cd-does-not-retry-a-failed-sync-of-the-same-commit-unless-retry-is-configured]] — no retry for unchanged input (draft)
 - [[examples/cluster-api-machine-controller-waits-for-infrastructure-and-bootstrap-data]] — a waiting reconciler (draft)
 - [[examples/built-in-controllers-use-deterministic-names-to-avoid-duplicate-children]] — ordinals, template hashes, and tracked creates (draft)
-- [[examples/provider-restart-blocks-a-crossplane-resource-on-external-create-pending]] — issue 3037 (active)
+- [[examples/provider-restart-blocks-a-crossplane-resource-on-external-create-pending]] — A provider restart leaves a Crossplane managed resource blocked on external-create-pending; issue 3037 is in crossplane/crossplane and its not-planned close was a stale-bot close (active)
 - [[examples/sap-btp-provider-recovers-lost-ids-by-business-key-and-creation-window]] — bounded semantic recovery (draft)
 - [[examples/ack-adopt-or-create-brings-existing-aws-resources-under-management]] — adoption policies (active)
 - [[examples/config-connector-acquires-an-existing-google-cloud-resource-by-name]] — acquire on name match (active)

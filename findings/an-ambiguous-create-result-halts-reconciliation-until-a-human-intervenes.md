@@ -3,7 +3,7 @@ title: An ambiguous create result halts reconciliation until a human intervenes
 type: finding
 status: active
 created: 2026-11-25
-updated: 2026-11-26
+updated: 2026-12-10
 sources:
   - id: research-idempotency
     hash: 4704ffd77903
@@ -11,6 +11,9 @@ sources:
   - id: research-gap-g1-leaked-resources-adoption
     hash: 472b18eb451a
     ingested: 2026-11-26
+  - id: crossplane-issue-3037
+    hash: a729fea92bc4
+    ingested: 2026-12-10
 aliases: [Ambiguous create]
 tags: [pitfall, crossplane, idempotency, external-resources, create-pending]
 ---
@@ -19,7 +22,7 @@ tags: [pitfall, crossplane, idempotency, external-resources, create-pending]
 
 ## Observation
 
-If a controller crashes after calling a cloud create API but before recording the returned ID, the next reconcile cannot tell whether the resource exists. A naive retry creates a duplicate and leaks the first resource. Crossplane writes `external-create-pending` before the call and refuses to continue when the outcome is unknown, so the managed resource is blocked with an event that tells the operator to remove the annotation if it is safe to proceed. The reporters on Crossplane issue 3037 hit this after provider restarts, and the issue was closed as not planned. [[sources/research-idempotency]]
+If a controller crashes after calling a cloud create API but before recording the returned ID, the next reconcile cannot tell whether the resource exists. A naive retry creates a duplicate and leaks the first resource. Crossplane writes `external-create-pending` before the call and refuses to continue when the outcome is unknown, so the managed resource is blocked with an event that tells the operator to remove the annotation if it is safe to proceed. The reporters on Crossplane issue 3037 hit this after provider restarts. The issue's "closed as not planned" label comes from the stale bot closing it on 2024-05-14, not from a maintainer decision. [[sources/research-idempotency]] [[sources/crossplane-issue-3037]]
 
 ## Why it happens
 

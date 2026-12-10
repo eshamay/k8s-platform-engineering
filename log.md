@@ -555,3 +555,14 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - gaps drafted: none
 - rationale: repair for t-20261126-c701. The runner bundles OpenTofu 1.12.1 by default and no file at the tag states a Flux pairing. A follow-up todo covers three other pages that still name the 0.16 pairing.
 - replaces: the 0.16 pairing statement and the correction note in entities/tofu-controller; the earlier-note sentence in the finding
+
+## [2026-12-10] ingest | Crossplane issue 3037: external-create-pending block
+- source: https://github.com/crossplane/crossplane/issues/3037 (body, comments and timeline via the GitHub API)
+- raw: raw/crossplane-issue-3037 (sha256: a729fea92bc4)
+- pages touched: examples/provider-restart-blocks-a-crossplane-resource-on-external-create-pending, findings/an-ambiguous-create-result-halts-reconciliation-until-a-human-intervenes
+- new pages: sources/crossplane-issue-3037
+- contradictions raised: 0
+- fact conflicts: none
+- gaps drafted: 0
+- rationale: Repairs todo t-20261126-19d1. The issue is crossplane/crossplane 3037, not an Upjet issue. It is closed as not planned by github-actions[bot] after going stale, so the status is confirmed and read as an inactivity close.
+- replaces: the example's note that the not-planned status was unconfirmed
