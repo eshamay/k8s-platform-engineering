@@ -472,3 +472,13 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - gaps drafted: none
 - rationale: addendum to the entry above for the rewrite check
 - replaces: entities/argo-cd.md "## Ordering model" (the old text named only PreSync, Sync and PostSync and said a failure in any wave stops the sync; the new text adds the other phases, the wave default and delay, and limits the failure rule to hooks, as the full guide states) and "## To research" (the old text said the sync-waves page was read only through a summarizing fetch; it has now been read in full)
+
+## [2026-12-10] ingest | Argo CD ApplicationSet overview and Generators overview
+- source: Argo CD operator-manual ApplicationSet index.md and Generators.md at argoproj/argo-cd@7dd93473823a, https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/
+- raw: raw/argo-cd-applicationset-generators (sha256: 57d011ce3892)
+- pages touched: entities/argo-cd/argo-cd-integrations, findings/applicationset-generators-have-documented-limits-matrix-takes-two-children-nesting-is-once-and-pull-request-polling-defaults-to-30-minutes, findings/other-tool-coverage-pass-gap-dispositions
+- new pages: sources/argo-cd-applicationset-generators, findings/an-applicationset-turns-fleet-membership-into-generator-data-and-the-generated-applications-are-ordinary-applications, examples/an-applicationset-list-generator-fans-one-guestbook-template-out-to-three-clusters, comparisons/argo-cd-applicationset-generators-versus-flux-multi-cluster-patterns
+- contradictions raised: none
+- fact conflicts: none
+- gaps drafted: none (note added to g-20261125-a344)
+- rationale: closes the ApplicationSet half of todo t-20261126-d04c and adds the Argo CD half of the hub-and-spoke comparison with Flux

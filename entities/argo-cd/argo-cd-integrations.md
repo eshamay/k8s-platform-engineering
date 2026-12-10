@@ -3,7 +3,7 @@ title: "Argo CD: Integrations"
 type: entity
 status: active
 created: 2026-11-25
-updated: 2026-11-26
+updated: 2026-12-10
 facet_of: "[[entities/argo-cd]]"
 sources:
   - id: resource-composition-with-kro
@@ -27,6 +27,9 @@ sources:
   - id: research-gap-o3-gitops-provider-managed
     hash: 55252dbb507a
     ingested: 2026-11-26
+  - id: argo-cd-applicationset-generators
+    hash: 57d011ce3892
+    ingested: 2026-12-10
 ---
 
 # Argo CD: Integrations
@@ -50,6 +53,8 @@ The kro FAQ gives an Argo CD recipe: add an owner reference and an `argocd.argop
 ## Secrets, OCI, multi-cluster, and ignore controls (o1 dossier)
 
 Argo CD's documentation recommends destination-cluster secret operators and warns that generation plugins leave plaintext manifests in the Redis cache, see [[findings/argo-cd-recommends-destination-cluster-secret-operators-and-warns-that-generation-plugins-cache-plaintext-manifests-in-redis]]. Its OCI source support has no documented signature verification in the pages read, see [[findings/flux-verifies-cosign-and-notation-signatures-on-oci-artifacts-while-the-argo-cd-pages-read-document-no-oci-signature-verification]]. `ignoreDifferences` affects only the diff unless `RespectIgnoreDifferences=true`, see [[findings/argo-cd-ignoredifferences-only-affects-the-diff-unless-respectignoredifferences-is-set-and-then-only-for-resources-that-already-exist]]. ApplicationSet has documented limits ([[findings/applicationset-generators-have-documented-limits-matrix-takes-two-children-nesting-is-once-and-pull-request-polling-defaults-to-30-minutes]]), a Beta RollingSync strategy ([[findings/applicationset-rollingsync-is-beta-forces-autosync-off-and-watches-only-application-health]]), and a create-only policy that does not stop owner-reference deletion ([[findings/the-applicationset-create-only-policy-does-not-stop-owner-reference-deletion-of-applications]]). A central instance reaches into registered clusters, and the Labs project argocd-agent is the pull alternative, see [[findings/argo-cd-reaches-into-registered-clusters-from-a-hub-and-the-argocd-agent-pull-model-is-a-labs-project-of-unverified-maturity]] and [[decisions/reach-spoke-clusters-from-a-central-argo-cd-hub-or-with-argocd-agent-pulling-from-the-spokes]]. Release cadence on 2026-11-26 showed v3.6.3, v3.5.9 and v3.4.15 published together on 2026-11-24. [[sources/research-gap-o1-argocd-flux-gitops]]
+
+The ApplicationSet overview pages describe the generator model behind the multi-cluster fan-out: generators produce parameters, a template renders one Application per parameter set, and the Argo CD controller handles those Applications as ordinary ones, see [[findings/an-applicationset-turns-fleet-membership-into-generator-data-and-the-generated-applications-are-ordinary-applications]] and [[examples/an-applicationset-list-generator-fans-one-guestbook-template-out-to-three-clusters]]. The Flux counterpart is compared in [[comparisons/argo-cd-applicationset-generators-versus-flux-multi-cluster-patterns]]. [[sources/argo-cd-applicationset-generators]]
 
 ## Provider-managed resources (o3 dossier)
 

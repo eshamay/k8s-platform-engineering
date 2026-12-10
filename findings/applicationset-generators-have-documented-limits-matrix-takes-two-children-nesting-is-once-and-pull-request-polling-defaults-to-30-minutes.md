@@ -3,11 +3,14 @@ title: "ApplicationSet generators have documented limits: matrix takes two child
 type: finding
 status: active
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-10
 sources:
   - id: research-gap-o1-argocd-flux-gitops
     hash: 3a5f956bbd5a
     ingested: 2026-11-26
+  - id: argo-cd-applicationset-generators
+    hash: 57d011ce3892
+    ingested: 2026-12-10
 aliases: []
 tags: [argo-cd, applicationset, generators, limits]
 ---
@@ -21,6 +24,8 @@ The ApplicationSet generator pages document several limits. The matrix generator
 ## The generator count
 
 The overview page says "As of this writing there are nine generators:" and then lists ten, because the OCI generator was added to the list. The wording is a stale count and not a missing generator. URL: https://github.com/argoproj/argo-cd/blob/main/docs/operator-manual/applicationset/Generators.md.
+
+The same stale count shows on the master branch at commit 7dd93473823a50d2b5bb4f6c133d355a441e246b: the Generators page still says "As of this writing there are nine generators:" and lists ten, with OCI last. The ApplicationSet introduction lists only five generators (List, Cluster, Git, OCI, Matrix) and sends the reader to the Generators page for the rest. [[sources/argo-cd-applicationset-generators]]
 
 ## The Cluster generator
 

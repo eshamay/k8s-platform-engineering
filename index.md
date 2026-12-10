@@ -196,6 +196,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[sources/flux-release-history]] — Flux release history: tag list for 218 releases, notes for minors v2.4.0 to v2.10.0, v2.2.0 drift-detection lookup (draft)
 - [[sources/flux-adopters]] — Flux adopters list from fluxcd/website: 244 self-reported name, URL and logo entries (127 Flux, 36 Flagger, 81 legacy), no use-case detail (draft)
 - [[sources/argo-cd-sync-phases-waves-and-hooks]] — hook phases, hook-delete-policy, sync waves, wave delay, and failure behavior, read in full (draft)
+- [[sources/argo-cd-applicationset-generators]] — Argo CD ApplicationSet overview and Generators overview: generators, templating, and multi-cluster fan-out (draft)
 
 ## Examples
 
@@ -499,6 +500,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[examples/a-practitioner-prefers-a-yaml-abstracted-opentofu-framework-with-gitlab-merge-requests-over-crossplane-and-a-portal]] — one practitioner's OpenTofu and GitLab self-service setup chosen over Crossplane, secondary (draft)
 - [[examples/argo-cd-presync-hook-job-runs-a-database-migration-in-wave-minus-one]] — the guide's migration hook (draft)
 - [[examples/argo-cd-hook-skip-annotation-works-around-a-stuck-ingress-nginx-admission-job]] — Skip as a workaround (draft)
+- [[examples/an-applicationset-list-generator-fans-one-guestbook-template-out-to-three-clusters]] — List generator guestbook across three clusters (draft)
 
 ## Comparisons
 
@@ -559,6 +561,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[comparisons/admission-webhooks-and-failure-policies-across-crossplane-kro-argo-cd-config-connector-ack-cluster-api-gatekeeper-and-kyverno]] — Admission webhooks and failure policies across Crossplane, kro, Argo CD, Config Connector, ACK, Cluster API, Gatekeeper, and Kyverno (active)
 - [[comparisons/operator-frameworks-by-self-description-kubebuilder-operator-sdk-java-operator-sdk-kopf-shell-operator-and-metacontroller]] — framework options by self-description, no ranking (active)
 - [[comparisons/argo-cd-phases-and-waves-versus-flux-dependson-health-checks-and-wait]] — ordering unit, gate, failure, and deletion order (draft)
+- [[comparisons/argo-cd-applicationset-generators-versus-flux-multi-cluster-patterns]] — where each tool computes the fan-out, holds the list and the credentials (draft)
 
 ## Decisions
 
@@ -1029,6 +1032,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[findings/argo-cd-presync-hooks-run-before-the-same-application-s-secrets-and-on-every-sync-and-only-the-hook-resource-decides-success]] — four documented hook drawbacks (draft)
 - [[findings/an-argo-cd-hook-job-with-ttlsecondsafterfinished-can-vanish-before-argo-cd-reads-its-result]] — two cleanup owners (draft)
 - [[findings/a-failing-argo-cd-predelete-or-postdelete-hook-blocks-application-deletion-with-a-deletionerror]] — deletion hooks and their failure modes (draft)
+- [[findings/an-applicationset-turns-fleet-membership-into-generator-data-and-the-generated-applications-are-ordinary-applications]] — fleet membership as generator data, output is ordinary Applications (draft)
 
 ## Methodologies
 
