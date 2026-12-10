@@ -800,3 +800,8 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - replaces: "The dossier read ... and found" in Observation, as process narration; now "As of 2026-11-26, ... contain no ..."
 - replaces: "were not read in this pass" in Secondary evidence, as process narration and out of date since both pages have source pages
 - replaces: "is now read in full" and "stands" in the bex.co section, as process wording
+
+## [2026-12-10] repair | Cite the source of the FAQ advice for Argo CD users on the kro owner-reference finding
+- todo: t-20261126-417d
+- pages: findings/kro-sets-no-owner-references-on-instance-children-and-tracks-them-with-labels-and-an-applyset-inventory
+- rationale: Cite the kro FAQ advice for Argo CD users through its source page and link the worked example.

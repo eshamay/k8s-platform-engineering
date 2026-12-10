@@ -47,7 +47,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#define-finalizer-before-first-use-on-the-finalizers-concept-page](#define-finalizer-before-first-use-on-the-finalizers-concept-page--status-open) — open
 - [#repair-the-gitops-revert-loop-postmortem-absence-finding](#repair-the-gitops-revert-loop-postmortem-absence-finding--status-open) — open
 - [#finish-the-retry-and-backoff-comparison](#finish-the-retry-and-backoff-comparison--status-open) — open
-- [#cite-the-source-of-the-faq-advice-for-argo-cd-users-on-the-kro-owner-reference-finding](#cite-the-source-of-the-faq-advice-for-argo-cd-users-on-the-kro-owner-reference-finding--status-open) — open
 - [#remove-history-wording-from-the-force-conflicts-strip-or-adopt-decision](#remove-history-wording-from-the-force-conflicts-strip-or-adopt-decision--status-open) — open
 - [#remove-self-referential-phrasing-from-the-skyscanner-outage-example](#remove-self-referential-phrasing-from-the-skyscanner-outage-example--status-open) — open
 - [#describe-the-reddit-outage-example-without-reference-to-a-superseded-index-page](#describe-the-reddit-outage-example-without-reference-to-a-superseded-index-page--status-open) — open
@@ -333,14 +332,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **What:** Repair [[comparisons/retry-and-backoff-controls-across-tools]]. The page is draft and contains correction-note wording. Its Argo CD cell does not distinguish self-heal from the separate automated-sync retry.
 - **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-5-platform-architecture-principles-and-operating-at-scale]] against the wiki, and the outputs draw on these pages.
 - **Acceptance:** The Argo CD cell separates the two retry paths and the page is promoted or its draft status explained.
-- **Drafted by:** agent on 2026-11-26
-
-## Cite the source of the FAQ advice for Argo CD users on the kro owner-reference finding — status: open
-
-- **Id:** t-20261126-417d
-- **What:** Repair [[findings/kro-sets-no-owner-references-on-instance-children-and-tracks-them-with-labels-and-an-applyset-inventory]]. The page does not say where the FAQ advice for Argo CD users comes from. That detail rests on a linked example page only.
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-5-platform-architecture-principles-and-operating-at-scale]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** The page cites the FAQ directly or states the advice with the example page as its source.
 - **Drafted by:** agent on 2026-11-26
 
 ## Remove history wording from the force-conflicts, strip or adopt decision — status: open
@@ -782,6 +773,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The page states the evidence and its dates without process wording.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. [[findings/kro-scale-evidence-is-two-open-issues-and-a-closed-unmerged-pull-request-with-no-benchmark-and-no-named-production-adopter]] now states the evidence and its dates without the dossier, "this pass", and "now read" wording.
+- **Done by:** agent on 2026-12-10
+
+## Cite the source of the FAQ advice for Argo CD users on the kro owner-reference finding — status: done (2026-12-10)
+
+- **Id:** t-20261126-417d
+- **What:** Repair [[findings/kro-sets-no-owner-references-on-instance-children-and-tracks-them-with-labels-and-an-applyset-inventory]]. The page does not say where the FAQ advice for Argo CD users comes from. That detail rests on a linked example page only.
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-5-platform-architecture-principles-and-operating-at-scale]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** The page cites the FAQ directly or states the advice with the example page as its source.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. [[findings/kro-sets-no-owner-references-on-instance-children-and-tracks-them-with-labels-and-an-applyset-inventory]] now cites the kro FAQ for the Argo CD advice, through [[sources/research-gap-m2-ownership-gc]], and links the worked example.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped
