@@ -54,6 +54,9 @@ sources:
   - id: crossplane-runtime-issue-1150
     hash: 7b3ad0642913
     ingested: 2026-12-10
+  - id: oneuptime-finalizers-custom-controllers
+    hash: 63595790863c
+    ingested: 2026-12-10
 aliases: []
 tags: [triage, gaps, mechanics-and-accuracy-pass, batch-1]
 ---
@@ -162,7 +165,7 @@ These sources could not be read by the tools in this pass. Saving the page or a 
 | b1-recheck-kro-crossplane | https://api.github.com/search/code (kro InstanceRequeueInterval) | GitHub code search returned HTTP 403 for API rate limit; used per-file contents API instead |
 | m1-finalizers | https://raw.githubusercontent.com/kubernetes-sigs/cluster-api/main/docs/book/src/tasks/automated-machine-management/machine-deletion-phase-hooks.md | web_scrape returned an empty body; guessed path may not exist on main |
 | m1-finalizers | gh api search/code (GitHub code search) | returned 404 for all repos; file paths found through git tree listings instead |
-| m2-ownership-gc | OneUptime controller-author blog (URL unknown) | web_search returned no results for any query, so the page could not be located |
+| m2-ownership-gc | OneUptime controller-author blog (URL unknown) | web_search returned no results for any query. The post was later located through the oneuptime.com blog sitemap and read in full, see [[sources/oneuptime-finalizers-custom-controllers]]. It is a vendor how-to that repeats the finalizer controller pattern and adds practice points on registration time, failure retry, naming and timeouts. It says nothing about owner references or garbage collection, so the m2 question stays open |
 | m2-ownership-gc | Kubernetes finalizers blog (URL not supplied) | not re-read; web_search empty |
 | m2-ownership-gc | Conference talks on GC or cross-namespace ownership | web_search returned empty results |
 | m2-ownership-gc | kro KREP-004 and KREP-014 documents | KREP-004 now read, see [[sources/kro-krep-004]] (closed unmerged proposal); KREP-014 now read, see [[sources/kro-krep-014]] (closed unmerged proposal) |

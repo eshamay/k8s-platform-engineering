@@ -410,3 +410,13 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - fact conflicts: none
 - gaps drafted: none (note added to g-20261125-c996)
 - rationale: todo t-20261126-e191 asked for the full thread behind a source the mechanics pass read only in part. The example page was rewritten from the full thread and the 1113 interaction was added.
+
+## [2026-12-10] ingest | OneUptime blog: How to Use Finalizers in Custom Controllers for Cleanup Logic
+- source: https://oneuptime.com/blog/post/2026-02-09-finalizers-custom-controllers-cleanup/view (OneUptime vendor blog, Nawaz Dhandala, 2026-02-09)
+- raw: raw/oneuptime-finalizers-custom-controllers (sha256: 63595790863c)
+- pages touched: concepts/finalizers, findings/cleanup-that-always-errors-or-assumes-the-external-resource-exists-strands-the-object, findings/a-finalizer-added-after-the-delete-request-is-too-late-and-new-ones-are-refused, examples/kubebuilder-reconcile-adds-a-finalizer-before-external-work-and-removes-it-after-cleanup, findings/mechanics-and-accuracy-pass-gap-dispositions
+- new pages: sources/oneuptime-finalizers-custom-controllers
+- contradictions raised: none
+- fact conflicts: none
+- gaps drafted: finalizer-based deletion of in-cluster dependents versus owner references
+- rationale: secondary vendor blog that corroborates the primary-source controller pattern; no new concept, finding or comparison page because the primary sources already cover its claims. Todo t-20261126-e191 row for the OneUptime post resolved in the dispositions table.

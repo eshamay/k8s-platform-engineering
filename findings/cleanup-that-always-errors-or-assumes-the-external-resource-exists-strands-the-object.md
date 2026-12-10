@@ -3,11 +3,14 @@ title: "Cleanup that always errors or assumes the external resource exists stran
 type: finding
 status: draft
 created: 2026-11-25
-updated: 2026-11-25
+updated: 2026-12-10
 sources:
   - id: research-finalizers
     hash: ca11dffc241e
     ingested: 2026-11-25
+  - id: oneuptime-finalizers-custom-controllers
+    hash: 63595790863c
+    ingested: 2026-12-10
 aliases: []
 tags: [pitfall, finalizers, operators, idempotency]
 ---
@@ -21,6 +24,9 @@ A finalizer is removed only when cleanup succeeds, so a cleanup that never succe
 ## Mitigations
 
 Write cleanup as an idempotent step that treats an absent resource as success, add timeouts, and watch for objects that stay Terminating. The OneUptime runbook gives the same advice for operators. See [[concepts/idempotency]] and [[findings/failure-retry-loops-and-backoff]].
+
+
+A vendor controller-author blog repeats the same rule from the author side: "Don't remove the finalizer until cleanup succeeds", make cleanup idempotent because it can run again after a restart, and set timeouts because external API calls can hang. Its failure snippet tries each external deletion, logs each error, and returns one combined error so the reconcile is retried. Read against its own snippets, a combined error that carries only a count gives the operator little to diagnose, and a timeout that returns without stopping the cleanup goroutine lets a slow call finish after the retry has started, so the timeout and the idempotency advice have to be used together. [[sources/oneuptime-finalizers-custom-controllers]]
 
 ## Related
 

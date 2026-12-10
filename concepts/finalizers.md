@@ -3,7 +3,7 @@ title: Finalizers
 type: concept
 status: active
 created: 2026-11-25
-updated: 2026-11-26
+updated: 2026-12-10
 sources:
   - id: kubernetes-finalizers-blog
     hash: 31da0061e2fb
@@ -26,6 +26,9 @@ sources:
   - id: research-gap-g1-gitops-drift-incidents
     hash: 0a1a75f3cab5
     ingested: 2026-11-26
+  - id: oneuptime-finalizers-custom-controllers
+    hash: 63595790863c
+    ingested: 2026-12-10
 aliases: [metadata.finalizers, deletion gate, pre-delete hook]
 tags: [controllers, finalizers, deletion]
 ---
@@ -59,6 +62,9 @@ Owner references describe parent-child links for the garbage collector, while fi
 ## The controller pattern
 
 The standard Reconcile pattern adds the finalizer on the first pass, before any external resource is created, and when the object is later marked for deletion it runs cleanup, removes the finalizer, and updates the object. Cleanup has to be idempotent, has to treat an already-deleted external resource as success, and has to run before the finalizer is removed. The controller also needs RBAC permission to update `resources/finalizers`. Authors suggest finalizers for external resources, cross-namespace management, and audit logging, and not for in-cluster cleanup that garbage collection already handles. [[sources/research-finalizers]] See [[examples/kubebuilder-reconcile-adds-a-finalizer-before-external-work-and-removes-it-after-cleanup]], [[concepts/idempotency]], and [[concepts/reconciliation-loop]].
+
+
+A vendor how-to blog for controller authors gives the same sequence and adds practice points: register the finalizer on creation or first reconcile, skip the add once `deletionTimestamp` is set, return the cleanup error without removing the finalizer so the reconcile retries, use a finalizer name under your own domain, and put a timeout on external calls. It also shows several controllers each holding their own finalizer on one object, and it uses a finalizer to delete in-cluster Deployments and Services by label, where this page's guidance leans on owner references for in-cluster dependents. The post is a secondary source and cites no Kubernetes documentation. [[sources/oneuptime-finalizers-custom-controllers]]
 
 ## How platform tools apply finalizers
 

@@ -88,6 +88,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 - [#crossplane-backup-and-disaster-recovery-guidance-including-velero-and-external-name-after-a-restore](#crossplane-backup-and-disaster-recovery-guidance-including-velero-and-external-name-after-a-restore--status-open) — open, unassigned
 - [#crossplane-real-time-compositions-default-and-stage](#crossplane-real-time-compositions-default-and-stage--status-open) — open, unassigned
 - [#release-that-added-the-kro-rgd-owner-reference-on-the-generated-crd-and-released-allowcrddeletion-semantics](#release-that-added-the-kro-rgd-owner-reference-on-the-generated-crd-and-released-allowcrddeletion-semantics--status-open) — open, unassigned
+- [#finalizer-based-deletion-of-in-cluster-dependents-versus-owner-references](#finalizer-based-deletion-of-in-cluster-dependents-versus-owner-references--status-open) — open, unassigned
 
 ---
 
@@ -1204,6 +1205,16 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 - **Owner:** unassigned
 - **Drafted by:** agent on 2026-12-10
 - **Tags:** kro, owner-references, deletion
+
+## Finalizer-based deletion of in-cluster dependents versus owner references — status: open
+
+- **Id:** g-20261210-1d71
+- **Question:** When is a finalizer that deletes in-cluster dependents by label a better choice than owner references and the garbage collector, and what does it cost?
+- **Why it matters:** A vendor controller-author blog deletes owned Deployments and Services inside the finalizer, while the wiki's other sources say finalizers are for external resources and the garbage collector handles in-cluster dependents. Readers writing a controller need to know whether the label-based approach is an accepted pattern or a habit with failure modes such as missed dependents and cross-namespace gaps.
+- **How to close:** Find controller-runtime or Kubebuilder guidance, or operator code, that makes this choice explicitly, and compare it with the garbage collector's cross-namespace limit.
+- **Owner:** unassigned
+- **Drafted by:** agent on 2026-12-10
+- **Tags:** finalizers, owner-references, controllers
 
 ## Closed gaps
 

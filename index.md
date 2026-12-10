@@ -191,6 +191,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[sources/config-connector-installation-types]] — Config Connector docs page on choosing manual, Config Controller, or GKE add-on install, with identity and namespaced versus cluster mode (draft)
 - [[sources/config-connector-managing-deleting-resources]] — Config Connector docs: Managing and deleting resources; acquisition by name or ID, resourceID restrictions, abandon annotation (draft)
 - [[sources/crossplane-runtime-issue-1150]] — crossplane-runtime issue 1150 full thread: Connect() before the deleted check, refused usage create in a terminating namespace, 1113 interaction (draft)
+- [[sources/oneuptime-finalizers-custom-controllers]] — vendor how-to blog on the finalizer controller pattern, secondary source (2026) (draft)
 
 ## Examples
 
