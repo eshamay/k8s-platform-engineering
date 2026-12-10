@@ -28,7 +28,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#decide-on-the-19-partial-and-5-still-open-other-tool-gaps](#decide-on-the-19-partial-and-5-still-open-other-tool-gaps--status-open) — open
 - [#review-the-radius-single-blog-finding-that-the-other-tool-pass-marked-contradicted](#review-the-radius-single-blog-finding-that-the-other-tool-pass-marked-contradicted--status-open) — open
 - [#find-named-flux-versus-argo-cd-migration-case-studies](#find-named-flux-versus-argo-cd-migration-case-studies--status-open) — open
-- [#read-the-kro-crossplane-eks-idp-lab-repository](#read-the-kro-crossplane-eks-idp-lab-repository--status-open) — open
 - [#add-the-speaker-s-account-of-kcp-workspaces-to-the-part-1-kcp-passage](#add-the-speakers-account-of-kcp-workspaces-to-the-part-1-kcp-passage--status-open) — open
 
 - [#update-the-pitfalls-dossier-finding-that-predates-the-primary-incident-pages](#update-the-pitfalls-dossier-finding-that-predates-the-primary-incident-pages--status-open) — open
@@ -220,14 +219,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **Id:** t-20261126-5312
 - **What:** A web search for 'Flux vs Argo CD comparison CNCF case study migrated adopter' returned zero results. Try CNCF case studies, KubeCon talk write-ups and vendor engineering blogs with different queries; save any primary account into `raw/` and ingest it.
 - **Why:** Named adopters who moved between the two tools are the evidence the head-to-head gap lacks. It is listed under "Needs manual fetch" in [[findings/other-tool-coverage-pass-gap-dispositions]] (cluster o1-argocd-flux-gitops).
-- **Acceptance:** The source is saved in `raw/` and ingested, or recorded as unavailable with the reason.
-- **Drafted by:** agent on 2026-11-26
-
-## Read the kro-crossplane-eks-idp-lab repository — status: open
-
-- **Id:** t-20261126-69fe
-- **What:** https://github.com/suzuki0430/kro-crossplane-eks-idp-lab was found by search and not read. Read its README and manifests; if it shows kro and Crossplane used together, record it as a third-party example with the caveat that it is a lab, not a production use.
-- **Why:** It may show how kro status feeds a Crossplane composite, which the residual gap on status propagation asks about. It is listed under "Needs manual fetch" in [[findings/other-tool-coverage-pass-gap-dispositions]] (cluster o8-crossplane-residuals).
 - **Acceptance:** The source is saved in `raw/` and ingested, or recorded as unavailable with the reason.
 - **Drafted by:** agent on 2026-11-26
 
@@ -748,6 +739,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The source is saved in `raw/` and ingested, or recorded as unavailable with the reason.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. function-kro's `engine.go` is at the repository root, and the graph executor is under `kro/graphengine/executor/`. These were ingested with the README, `fn.go` and `crossplane.go` as [[sources/function-kro-engine]] (seq 97). `simple.go` (103 KB) was left out, so includeWhen and forEach evaluation rest on the README. The Crossplane package revision types are in `apis/pkg/v1/revision_types.go`, with activation and history fields in `package_types.go`. Both were ingested as [[sources/crossplane-package-revision-types]] (seq 98).
+- **Done by:** agent on 2026-12-10
+
+## Read the kro-crossplane-eks-idp-lab repository — status: done (2026-12-10)
+
+- **Id:** t-20261126-69fe
+- **What:** https://github.com/suzuki0430/kro-crossplane-eks-idp-lab was found by search and not read. Read its README and manifests; if it shows kro and Crossplane used together, record it as a third-party example with the caveat that it is a lab, not a production use.
+- **Why:** It may show how kro status feeds a Crossplane composite, which the residual gap on status propagation asks about. It is listed under "Needs manual fetch" in [[findings/other-tool-coverage-pass-gap-dispositions]] (cluster o8-crossplane-residuals).
+- **Acceptance:** The source is saved in `raw/` and ingested, or recorded as unavailable with the reason.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. The README and manifests were ingested as [[sources/kro-crossplane-eks-idp-lab]] (seq 99), and the third-party lab example was recorded as [[examples/kro-resource-graph-composes-crossplane-managed-resources-and-reads-their-status-in-a-third-party-lab]], with the caveat that it is a personal lab. A kro ResourceGraphDefinition uses Crossplane managed resources as graph nodes and reads their status. No manifest feeds kro status into a Crossplane composite, so the composite-status question stays open.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped
