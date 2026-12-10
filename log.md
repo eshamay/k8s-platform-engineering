@@ -577,3 +577,6 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - gaps drafted: none
 - rationale: Repair for t-20261126-2af5. The tenure figure is dated to December 2023, the Swiss description is attributed to the author bio, and the primary post is cited with the dossier. Added function design, runner and migration detail.
 - replaces: the example's undated "roughly three years" and unattributed Swiss statements
+
+## [2026-12-10] todo | done | t-20261126-e191
+- marked done; outcome recorded

@@ -22,7 +22,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#review-closed-gap-resolutions-refined-by-the-b1-recheck-of-kro-and-crossplane](#review-closed-gap-resolutions-refined-by-the-b1-recheck-of-kro-and-crossplane--status-open) — open
 - [#review-closed-gap-resolutions-refined-by-the-b1-recheck-of-flux-and-kubernetes](#review-closed-gap-resolutions-refined-by-the-b1-recheck-of-flux-and-kubernetes--status-open) — open
 - [#decide-on-the-26-partial-and-3-still-open-mechanics-gaps](#decide-on-the-26-partial-and-3-still-open-mechanics-gaps--status-open) — open
-- [#fetch-the-sources-the-mechanics-and-accuracy-pass-could-not-read](#fetch-the-sources-the-mechanics-and-accuracy-pass-could-not-read--status-open) — open
 - [#recheck-cluster-api-machinehealthcheck-and-clusterclass-once-v1-15-0-final-ships](#recheck-cluster-api-machinehealthcheck-and-clusterclass-once-v1150-final-ships--status-open) — open
 - [#review-the-unrevised-passages-that-kept-their-caveats-in-the-seven-outputs](#review-the-unrevised-passages-that-kept-their-caveats-in-the-seven-outputs--status-open) — open
 - [#update-flux-ramp-up-waitfortermination-passage-with-the-timeout-behavior](#update-flux-ramp-up-waitfortermination-passage-with-the-timeout-behavior--status-open) — open
@@ -180,15 +179,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **Why:** Each needs a user decision: another targeted pass, close as unanswerable with current sources, or accept the decision page.
 - **Acceptance:** Each gap has a decision recorded.
 - **Drafted by:** agent on 2026-11-26
-
-## Fetch the sources the mechanics and accuracy pass could not read — status: open
-
-- **Id:** t-20261126-e191
-- **What:** Save the pages listed under "Needs manual fetch" in [[findings/mechanics-and-accuracy-pass-gap-dispositions]] into `raw/`, then ingest them. They include the Skyscanner Medium post, the Crossplane Pods guide page, the kro KREP-004 and KREP-014 documents, the Config Connector ways-to-install and resource-acquisition pages, Crossplane runtime issue 1150 in full, and the OneUptime and Kubernetes finalizer blogs whose URLs were not found.
-- **Why:** The scrape tools returned empty bodies or no results, and some remainders in partial gaps depend on these pages.
-- **Acceptance:** Each source is saved and ingested, or recorded as unavailable.
-- **Drafted by:** agent on 2026-11-26
-- **Outcome:** 2026-11-26: partly done. The Kubernetes finalizers blog was fetched and ingested as [[sources/kubernetes-finalizers-blog]] (seq 80). The other listed sources are still unread.
 
 ## Recheck Cluster API MachineHealthCheck and ClusterClass once v1.15.0 final ships — status: open
 
@@ -743,6 +733,17 @@ Repair the paragraph in `outputs/k8s-platform-rampup/part-1-core-architectural-p
 ## Done
 
 Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as of 2026-11-26). Move a todo there once it is marked done or dropped.
+
+## Fetch the sources the mechanics and accuracy pass could not read — status: done (2026-12-10)
+
+- **Id:** t-20261126-e191
+- **What:** Save the pages listed under "Needs manual fetch" in [[findings/mechanics-and-accuracy-pass-gap-dispositions]] into `raw/`, then ingest them. They include the Skyscanner Medium post, the Crossplane Pods guide page, the kro KREP-004 and KREP-014 documents, the Config Connector ways-to-install and resource-acquisition pages, Crossplane runtime issue 1150 in full, and the OneUptime and Kubernetes finalizer blogs whose URLs were not found.
+- **Why:** The scrape tools returned empty bodies or no results, and some remainders in partial gaps depend on these pages.
+- **Acceptance:** Each source is saved and ingested, or recorded as unavailable.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-11-26: partly done. The Kubernetes finalizers blog was fetched and ingested as [[sources/kubernetes-finalizers-blog]] (seq 80). The other listed sources are still unread.
+- **Outcome:** 2026-12-10: done. The remaining sources were fetched and ingested: the Crossplane Pods guide as [[sources/crossplane-pods-guide]] (seq 85), kro KREP-004 as [[sources/kro-krep-004]] (seq 86) and KREP-014 as [[sources/kro-krep-014]] (seq 87), both from closed, unmerged pull requests because neither file is in kro's main tree; the Config Connector installation-types page as [[sources/config-connector-installation-types]] (seq 88), since the guessed `concepts/ways-to-install` URL returns 404; the Config Connector managing-and-deleting page as [[sources/config-connector-managing-deleting-resources]] (seq 89), since the guessed `concepts/resource-acquisition` URL returns 404; crossplane-runtime issue 1150 in full as [[sources/crossplane-runtime-issue-1150]] (seq 90); and the OneUptime controller-author post, found through the oneuptime.com blog sitemap, as [[sources/oneuptime-finalizers-custom-controllers]] (seq 91). The Skyscanner Medium post is recorded as unavailable: WebFetch returned only a model summary and web_scrape returned an empty body, so no verbatim text could be saved.
+- **Done by:** agent on 2026-12-10
 
 ## Dropped
 
