@@ -27,7 +27,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#update-flux-ramp-up-waitfortermination-passage-with-the-timeout-behavior](#update-flux-ramp-up-waitfortermination-passage-with-the-timeout-behavior--status-open) — open
 - [#decide-on-the-19-partial-and-5-still-open-other-tool-gaps](#decide-on-the-19-partial-and-5-still-open-other-tool-gaps--status-open) — open
 - [#review-the-radius-single-blog-finding-that-the-other-tool-pass-marked-contradicted](#review-the-radius-single-blog-finding-that-the-other-tool-pass-marked-contradicted--status-open) — open
-- [#fetch-the-flux-ocirepository-docs-from-the-controller-repository](#fetch-the-flux-ocirepository-docs-from-the-controller-repository--status-open) — open
 - [#fetch-the-flux-changelog-and-adopters-list](#fetch-the-flux-changelog-and-adopters-list--status-open) — open
 - [#fetch-the-argo-cd-resource-hooks-and-applicationset-docs](#fetch-the-argo-cd-resource-hooks-and-applicationset-docs--status-open) — open
 - [#find-named-flux-versus-argo-cd-migration-case-studies](#find-named-flux-versus-argo-cd-migration-case-studies--status-open) — open
@@ -218,14 +217,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **What:** [[findings/radius-maturity-and-governance-claims-rest-on-a-single-third-party-blog]] moved to `contradicted` because primary listings now settle Radius status and governance. Decide whether to narrow it to the Bicep-dependency claim, which still rests on one blog, or archive it, and resolve its Contradictions block.
 - **Why:** The contradiction is documented, but the lifecycle transition is a judgment call.
 - **Acceptance:** The page is `active` (narrowed) or `archived`, with the Contradictions block resolved.
-- **Drafted by:** agent on 2026-11-26
-
-## Fetch the Flux OCIRepository docs from the controller repository — status: open
-
-- **Id:** t-20261126-51e6
-- **What:** The path `content/en/flux/components/source/ocirepositories.md` in fluxcd/website returned 404, so the Flux side of the Git versus OCI comparison rests on other pages. Find where the OCIRepository documentation now lives (the source-controller repository docs or fluxcd.io), save it into `raw/`, and ingest it.
-- **Why:** Flux's own OCIRepository behavior (provenance, signature verification, polling) is the Flux half of the gap 'Git versus OCI as the canonical GitOps source'. It is listed under "Needs manual fetch" in [[findings/other-tool-coverage-pass-gap-dispositions]] (cluster o1-argocd-flux-gitops).
-- **Acceptance:** The source is saved in `raw/` and ingested, or recorded as unavailable with the reason.
 - **Drafted by:** agent on 2026-11-26
 
 ## Fetch the Flux changelog and adopters list — status: open
@@ -743,6 +734,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-11-26: partly done. The Kubernetes finalizers blog was fetched and ingested as [[sources/kubernetes-finalizers-blog]] (seq 80). The other listed sources are still unread.
 - **Outcome:** 2026-12-10: done. The remaining sources were fetched and ingested: the Crossplane Pods guide as [[sources/crossplane-pods-guide]] (seq 85), kro KREP-004 as [[sources/kro-krep-004]] (seq 86) and KREP-014 as [[sources/kro-krep-014]] (seq 87), both from closed, unmerged pull requests because neither file is in kro's main tree; the Config Connector installation-types page as [[sources/config-connector-installation-types]] (seq 88), since the guessed `concepts/ways-to-install` URL returns 404; the Config Connector managing-and-deleting page as [[sources/config-connector-managing-deleting-resources]] (seq 89), since the guessed `concepts/resource-acquisition` URL returns 404; crossplane-runtime issue 1150 in full as [[sources/crossplane-runtime-issue-1150]] (seq 90); and the OneUptime controller-author post, found through the oneuptime.com blog sitemap, as [[sources/oneuptime-finalizers-custom-controllers]] (seq 91). The Skyscanner Medium post is recorded as unavailable: WebFetch returned only a model summary and web_scrape returned an empty body, so no verbatim text could be saved.
+- **Done by:** agent on 2026-12-10
+
+## Fetch the Flux OCIRepository docs from the controller repository — status: done (2026-12-10)
+
+- **Id:** t-20261126-51e6
+- **What:** The path `content/en/flux/components/source/ocirepositories.md` in fluxcd/website returned 404, so the Flux side of the Git versus OCI comparison rests on other pages. Find where the OCIRepository documentation now lives (the source-controller repository docs or fluxcd.io), save it into `raw/`, and ingest it.
+- **Why:** Flux's own OCIRepository behavior (provenance, signature verification, polling) is the Flux half of the gap 'Git versus OCI as the canonical GitOps source'. It is listed under "Needs manual fetch" in [[findings/other-tool-coverage-pass-gap-dispositions]] (cluster o1-argocd-flux-gitops).
+- **Acceptance:** The source is saved in `raw/` and ingested, or recorded as unavailable with the reason.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. The OCIRepository v1 API spec lives in fluxcd/source-controller at `docs/spec/v1/ocirepositories.md`. It was saved as `raw/flux-ocirepository-docs` and ingested as [[sources/flux-ocirepository-docs]] (seq 92). The spec does not describe how a Kustomization or HelmRelease consumes the artifact, so that part still rests on other pages.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped
