@@ -322,7 +322,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[examples/crossplane-synced-stays-true-through-a-sixty-minute-async-msk-update]] — provider-aws issue 2287 (active)
 - [[examples/kro-rgd-authors-define-instance-conditions-with-cel-and-readywhen]] — author-owned readiness (active)
 - [[examples/ack-splits-terminal-and-recoverable-errors-into-separate-conditions]] — wait or edit the spec (draft)
-- [[examples/config-connector-ready-condition-moves-through-updating-uptodate-and-updatefailure]] — one condition, three reasons (contradicted: the shipped failure reason is UpdateFailed, not the design's UpdateFailure)
+- [[examples/config-connector-ready-condition-moves-through-updating-uptodate-and-updatefailure]] — one condition, three reasons, with the shipped failure reason UpdateFailed (active)
 - [[examples/cluster-api-adds-available-and-operation-conditions-beside-ready]] — beyond one mandatory Ready (active)
 - [[examples/deployment-progress-deadline-sets-progressing-false-for-a-stalled-rollout]] — the built-in model (draft)
 - [[examples/crossplane-import-of-an-existing-gcp-database-observes-first-then-takes-control]] — Observe, inspect, then promote (draft)

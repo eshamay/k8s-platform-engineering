@@ -875,3 +875,9 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - rationale: Fold the correction into the Observation table and What was not found, and remove revision wording.
 - replaces: Observation sentence that said v2.0.0 to v2.4.0 were not sampled; the v2.1.0 to v2.4.0 readings now sit in the table.
 - replaces: The Correction section's revision narration; its facts now sit in Observation and What was not found, and the section is a short Further reading pointer.
+
+## [2026-12-10] repair | Settle the UpdateFailure versus UpdateFailed naming in the Config Connector Ready example
+- todo: t-20261126-abe6
+- pages: examples/config-connector-ready-condition-moves-through-updating-uptodate-and-updatefailure
+- rationale: Title and H1 now use the shipped reason UpdateFailed (old title kept as alias, slug kept); the resolved Contradictions block is removed and the status is active.
+- replaces: The Contradictions block (design said UpdateFailure, shipped code says UpdateFailed); the body already states the shipped reason and the finding page records the design-versus-shipped difference.

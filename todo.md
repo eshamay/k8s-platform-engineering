@@ -31,7 +31,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#update-the-pitfalls-dossier-finding-that-predates-the-primary-incident-pages](#update-the-pitfalls-dossier-finding-that-predates-the-primary-incident-pages--status-open) — open
 - [#remove-research-process-wording-from-the-universal-control-plane-concept-and-the-evidence-dispositions-finding](#remove-research-process-wording-from-the-universal-control-plane-concept-and-the-evidence-dispositions-finding--status-open) — open
 - [#narrow-or-archive-the-single-blog-radius-finding](#narrow-or-archive-the-single-blog-radius-finding--status-open) — open
-- [#settle-the-updatefailure-versus-updatefailed-naming-in-the-config-connector-ready-example](#settle-the-updatefailure-versus-updatefailed-naming-in-the-config-connector-ready-example--status-open) — open
 - [#consolidate-and-promote-the-config-connector-dependency-graph-finding](#consolidate-and-promote-the-config-connector-dependency-graph-finding--status-open) — open
 - [#promote-or-corroborate-the-kro-radar-rating-finding-and-add-the-eks-and-bex-co-details](#promote-or-corroborate-the-kro-radar-rating-finding-and-add-the-eks-and-bexco-details--status-open) — open
 - [#remove-evolution-wording-from-the-radius-and-score-sandbox-finding](#remove-evolution-wording-from-the-radius-and-score-sandbox-finding--status-open) — open
@@ -194,14 +193,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **What:** Repair [[findings/radius-maturity-and-governance-claims-rest-on-a-single-third-party-blog]]. The page is marked contradicted but its body still reads as current (everything the wiki knows about Radius comes from one blog) and does not say which primary listings contradict it. Sandbox status and Microsoft origin are settled by primary listings, while the Bicep dependency and early-maturity wording remain single-source.
 - **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-2-krm-and-api-machinery]], [[outputs/k8s-platform-rampup/part-4-platform-abstractions]], [[outputs/k8s-platform-rampup/part-5-platform-architecture-principles-and-operating-at-scale]] against the wiki, and the outputs draw on these pages.
 - **Acceptance:** The page is narrowed to the claims that remain single-source, with the contradicting listings named, or it is archived.
-- **Drafted by:** agent on 2026-11-26
-
-## Settle the UpdateFailure versus UpdateFailed naming in the Config Connector Ready example — status: open
-
-- **Id:** t-20261126-abe6
-- **What:** Repair [[examples/config-connector-ready-condition-moves-through-updating-uptodate-and-updatefailure]]. The page is marked contradicted. Its slug and title use UpdateFailure while shipped code uses UpdateFailed.
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-3-controller-and-operator-mechanics]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** The page uses the shipped reason name, or a successor page replaces it.
 - **Drafted by:** agent on 2026-11-26
 
 ## Consolidate and promote the Config Connector dependency-graph finding — status: open
@@ -792,6 +783,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The pull request number is stated and the revision wording is removed.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. The pull request number (22342) was already stated and was confirmed against the upstream repository; [[findings/argo-cd-changed-its-default-polling-from-a-flat-180-seconds-to-120-seconds-plus-60-seconds-of-jitter-in-v3-0-and-some-docs-still-say-three-minutes]] now states the v2.1.0 to v2.14.0 flat default and the pull request facts directly, with the revision wording and the Correction section removed.
+- **Done by:** agent on 2026-12-10
+
+## Settle the UpdateFailure versus UpdateFailed naming in the Config Connector Ready example — status: done (2026-12-10)
+
+- **Id:** t-20261126-abe6
+- **What:** Repair [[examples/config-connector-ready-condition-moves-through-updating-uptodate-and-updatefailure]]. The page is marked contradicted. Its slug and title use UpdateFailure while shipped code uses UpdateFailed.
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-3-controller-and-operator-mechanics]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** The page uses the shipped reason name, or a successor page replaces it.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. [[examples/config-connector-ready-condition-moves-through-updating-uptodate-and-updatefailure]] now carries the shipped reason name `UpdateFailed` in its title and heading (the slug is kept so links hold, and the old title is an alias), the Contradictions block is resolved, and the status is active.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped

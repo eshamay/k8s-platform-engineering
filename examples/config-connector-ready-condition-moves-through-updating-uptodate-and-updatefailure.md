@@ -1,7 +1,7 @@
 ---
-title: Config Connector Ready condition moves through Updating, UpToDate, and UpdateFailure
+title: Config Connector Ready condition moves through Updating, UpToDate, and UpdateFailed
 type: example
-status: contradicted
+status: active
 created: 2026-11-25
 updated: 2026-11-26
 sources:
@@ -11,11 +11,11 @@ sources:
   - id: research-gap-m3-status-conditions
     hash: 07099fedb0c0
     ingested: 2026-11-26
-aliases: []
+aliases: ["Config Connector Ready condition moves through Updating, UpToDate, and UpdateFailure"]
 tags: [config-connector, conditions, gcp, reconcile-status]
 ---
 
-# Config Connector Ready condition moves through Updating, UpToDate, and UpdateFailure
+# Config Connector Ready condition moves through Updating, UpToDate, and UpdateFailed
 
 ## Scenario
 
@@ -31,11 +31,3 @@ Two proposals in the design did not ship. A message naming the first changed fie
 
 Config Connector keeps one condition and encodes progress in the reason, where Crossplane uses two conditions (`Synced` and `Ready`) and ACK uses several. The single-condition design is simple for consumers, but `Ready=False` means both "working on it" and "failed", so a reader must inspect the reason. See [[comparisons/condition-vocabularies-across-crossplane-ack-config-connector-flux-kro-and-cluster-api]], [[entities/config-connector]], [[concepts/conditions]], and [[examples/cloud-console-changes-reverted-by-provider-controllers]].
 
-## Contradictions
-
-> [!WARNING]
-> This page's title and earlier text gave the failure reason as `UpdateFailure` and the failure message as carrying the first changed field, as the design document proposed. The shipped code contradicts both.
-
-- Earlier claim on this page: "If the call fails, `Ready` is `False` with reason `UpdateFailure` and the message carries the error", and "the message names the first changed field".
-- Verified in [[sources/research-gap-m3-status-conditions]]: the shipped reason is `UpdateFailed` with the message "Update call failed: ...", and code searches found `UpdateFailure` and "first field path" only in the design document. Argo CD's health script also matches `UpdateFailed`.
-- Suggested resolution: treat the title as describing the design. A successor page titled with `UpdateFailed` could replace this one when a later pass renames it.
