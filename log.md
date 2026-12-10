@@ -788,3 +788,7 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - todo: t-20261126-8130 (left open, partly done)
 - pages: findings/one-blog-reports-that-the-cncf-and-slashdata-q1-2026-radar-rated-kro-adopt-from-a-survey-of-more-than-400-developers
 - rationale: Add the EKS managed-kro and bex.co details beside the radar claim; corroborating the radar rating still needs an independent source.
+
+## [2026-12-10] todo | done | t-20261126-de40
+- todo: t-20261126-de40
+- rationale: The finding already describes the FAQ versus tuning-page conflict without revision wording; closed with no page edit.

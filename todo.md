@@ -42,7 +42,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#promote-or-corroborate-the-kro-radar-rating-finding-and-add-the-eks-and-bex-co-details](#promote-or-corroborate-the-kro-radar-rating-finding-and-add-the-eks-and-bexco-details--status-open) — open
 - [#remove-evolution-wording-from-the-radius-and-score-sandbox-finding](#remove-evolution-wording-from-the-radius-and-score-sandbox-finding--status-open) — open
 - [#remove-revision-wording-from-the-cluster-api-v1-15-release-candidate-finding](#remove-revision-wording-from-the-cluster-api-v115-release-candidate-finding--status-open) — open
-- [#remove-earlier-text-wording-from-the-kro-faq-versus-tuning-page-finding](#remove-earlier-text-wording-from-the-kro-faq-versus-tuning-page-finding--status-open) — open
 - [#remove-process-wording-from-the-kro-scale-evidence-finding](#remove-process-wording-from-the-kro-scale-evidence-finding--status-open) — open
 - [#update-or-supersede-the-scale-dossier-finding-that-tells-readers-to-recheck-digest-figures](#update-or-supersede-the-scale-dossier-finding-that-tells-readers-to-recheck-digest-figures--status-open) — open
 - [#remove-process-wording-from-the-research-landscape-page](#remove-process-wording-from-the-research-landscape-page--status-open) — open
@@ -295,14 +294,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **What:** Repair [[findings/cluster-api-v1-15-0-final-was-not-released-on-2026-11-26-so-every-v1-15-statement-is-a-release-candidate-claim]]. The page contains date of this revision and a further check phrasing instead of stating dated facts.
 - **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-4-platform-abstractions]] against the wiki, and the outputs draw on these pages.
 - **Acceptance:** The page states dated facts without revision wording.
-- **Drafted by:** agent on 2026-11-26
-
-## Remove earlier-text wording from the kro FAQ versus tuning page finding — status: open
-
-- **Id:** t-20261126-de40
-- **What:** Repair [[findings/the-kro-docs-faq-says-a-dedicated-controller-per-rgd-while-the-tuning-page-and-source-describe-one-shared-queue]]. The page uses earlier text wording for what is a documentation conflict inside kro's own pages.
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-4-platform-abstractions]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** The page describes the conflict between the two documentation pages without revision wording.
 - **Drafted by:** agent on 2026-11-26
 
 ## Remove process wording from the kro scale evidence finding — status: open
@@ -780,6 +771,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The page records what the AWS documentation says about the Argo CD integration, or states that it says nothing further.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. [[examples/the-eks-kro-capability-composes-ack-s3-buckets-with-deployments-and-config-maps]] now records what the AWS overview says about the Argo CD integration (deployment of kro custom resources across multiple clusters) and states that the page gives nothing further. The claim itself is recorded with its source on the finding named in t-20261126-0cf7.
+- **Done by:** agent on 2026-12-10
+
+## Remove earlier-text wording from the kro FAQ versus tuning page finding — status: done (2026-12-10)
+
+- **Id:** t-20261126-de40
+- **What:** Repair [[findings/the-kro-docs-faq-says-a-dedicated-controller-per-rgd-while-the-tuning-page-and-source-describe-one-shared-queue]]. The page uses earlier text wording for what is a documentation conflict inside kro's own pages.
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-4-platform-abstractions]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** The page describes the conflict between the two documentation pages without revision wording.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. [[findings/the-kro-docs-faq-says-a-dedicated-controller-per-rgd-while-the-tuning-page-and-source-describe-one-shared-queue]] already describes the conflict between the FAQ and the tuning page without revision wording, so no edit was needed.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped
