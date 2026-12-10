@@ -977,3 +977,11 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - todos: t-20261126-efed (Edit 22)
 - changes: attributed the Flux restart-window caveat to Flux's documentation
 - replaces: "the sources do not describe" became "Flux's documentation does not describe", a statement about a named source in place of research narration
+
+## [2026-12-10] summarize | outputs: part-3-controller-and-operator-mechanics: remove wiki narration from caveats
+- file: outputs/k8s-platform-rampup/part-3-controller-and-operator-mechanics.md
+- todos: t-20261126-efed (Edits 23-25)
+- changes: removed "the wiki's finding" and "the wiki's inference" narration and attributed the restart caveat to Flux's documentation
+- replaces: "as the wiki's finding puts it" was dropped; the claim and its citation stay
+- replaces: "The sources do not state" became "Flux's documentation does not state", a statement about a named source
+- replaces: "is the wiki's inference" became "is an inference that no Flux document states", with the same citation
