@@ -60,7 +60,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#remove-history-wording-from-the-force-conflicts-strip-or-adopt-decision](#remove-history-wording-from-the-force-conflicts-strip-or-adopt-decision--status-open) — open
 - [#remove-self-referential-phrasing-from-the-skyscanner-outage-example](#remove-self-referential-phrasing-from-the-skyscanner-outage-example--status-open) — open
 - [#describe-the-reddit-outage-example-without-reference-to-a-superseded-index-page](#describe-the-reddit-outage-example-without-reference-to-a-superseded-index-page--status-open) — open
-- [#remove-the-corrects-earlier-statements-section-wording-from-the-crossplane-entity](#remove-the-corrects-earlier-statements-section-wording-from-the-crossplane-entity--status-open) — open
 - [#decide-whether-to-restore-the-flux-five-minute-origin-speculation-in-part-2](#decide-whether-to-restore-the-flux-five-minute-origin-speculation-in-part-2--status-open) — open
 - [#replace-the-unreproducible-flux-adopter-count-in-the-part-1-output](#replace-the-unreproducible-flux-adopter-count-in-the-part-1-output--status-open) — open
 - [#confirm-cluster-api-outputs-paragraphs-carry-no-release-candidate-or-feature-gate-wording-after-v1150-shipped](#confirm-cluster-api-outputs-paragraphs-carry-no-release-candidate-or-feature-gate-wording-after-v1150-shipped--status-open) — open
@@ -449,14 +448,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **Acceptance:** The page names its primary and secondary sources and drops the sourcing history.
 - **Drafted by:** agent on 2026-11-26
 
-## Remove the corrects-earlier-statements section wording from the Crossplane entity — status: open
-
-- **Id:** t-20261126-3456
-- **What:** Repair [[entities/crossplane]]. The v2.5.0 section says it corrects earlier statements on this page, which is evolution language inside the wiki and may hide stale statements elsewhere on the page.
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/products/crossplane-ramp-up]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** The section states the v2.5.0 facts and the rest of the page is checked for stale statements.
-- **Drafted by:** agent on 2026-11-26
-
 ## Decide whether to restore the Flux five-minute origin speculation in Part 2 — status: open
 
 - **Id:** t-20261126-1b50
@@ -770,6 +761,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The page states the figures with their source and a title that matches what is counted.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. [[examples/crossplane-v2-4-and-v2-5-cut-memory-on-clusters-with-hundreds-to-two-thousand-crds]] already had a title matching the CRD count and no recheck or digests wording; the figures now each carry their source in one list, the dated confirmation section is folded in, and the process wording is removed.
+- **Done by:** agent on 2026-12-10
+
+## Remove the corrects-earlier-statements section wording from the Crossplane entity — status: done (2026-12-10)
+
+- **Id:** t-20261126-3456
+- **What:** Repair [[entities/crossplane]]. The v2.5.0 section says it corrects earlier statements on this page, which is evolution language inside the wiki and may hide stale statements elsewhere on the page.
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/products/crossplane-ramp-up]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** The section states the v2.5.0 facts and the rest of the page is checked for stale statements.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. The v2.5.0 section of [[entities/crossplane/crossplane-compositions]] (the facet behind [[entities/crossplane]]) states its facts without the corrects-earlier-statements wording, and stale statements on management policies, Operations and scaling guidance in that facet and in [[entities/crossplane/crossplane-deletion]] are fixed. The section heading is kept because other pages link to its anchor.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped

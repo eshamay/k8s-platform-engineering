@@ -721,3 +721,15 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - replaces: The "Release-note and docs confirmation (2026-11-26)" section, folded into the Reported measurements bullets (safe-start zero-replica note and the 3 MiB per CRD figure with the 300 MiB large-provider estimate).
 - replaces: Two Reported measurements bullets reworded to carry their release-note or docs source and the b1 recheck citation.
 - replaces: "The dossier found no" in What is still missing, restated as a fact about the sources.
+
+## [2026-12-10] repair | Remove the corrects-earlier-statements section wording from the Crossplane entity
+- todo: t-20261126-3456
+- pages: entities/crossplane/crossplane-compositions, entities/crossplane/crossplane-deletion
+- rationale: Remove corrects-earlier-statements and dossier wording from the v2.5 section of the Crossplane compositions facet and fix stale statements on management policies, Operations and scaling guidance.
+- replaces: "verified dossier ... and corrects earlier statements on this page" lead sentence, replaced by a plain statement of what the section records.
+- replaces: "Correction on management policies and deletion" label and the history of the earlier statement, restated as a direct fact.
+- replaces: "Earlier text here relied on a CNCF community blog" sentence on Operations, removed.
+- replaces: "scale dossier's statement ... is superseded" history, restated as the current fact.
+- replaces: "only a CNCF community blog describes" Operations in the four-layers section, stale since the v2.5 docs mark Operations alpha.
+- replaces: crossplane-deletion statement that managementPolicies override deletionPolicy, scoped to the v1.20 page and pointed at the v2.5 resolver behavior.
+- replaces: "correction recorded 2026-11-26, see below" parenthetical in crossplane-deletion, replaced by a link to the v2.5 section.
