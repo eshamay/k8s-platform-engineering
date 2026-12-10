@@ -15,7 +15,7 @@ tags: [conditions, kstatus, observedgeneration, polarity, config-connector, argo
 # Research dossier: status and condition gaps (m3-status-conditions)
 
 > [!NOTE]
-> **Raw file:** `raw/research-gap-m3-status-conditions.md` (sha256 prefix 07099fedb0c8)<br>
+> **Raw file:** `raw/research-gap-m3-status-conditions.md` (sha256 prefix 07099fedb0c0)<br>
 > **Kind:** Verified research dossier for gap cluster m3-status-conditions, dated 2026-11-26<br>
 > **Ingested:** 2026-11-26 as a targeted pass over the condition, kstatus, and status-semantics pages<br>
 > **Caveat:** kstatus claims are read from the default branch of cli-utils (latest release v0.37.2, 2024-07-08), and Config Connector claims from the default branch near release v1.162.0 (2026-11-23). Argo CD claims are read near release v3.6.3 (2026-11-24) and Cluster API claims near release v1.14.4. Flux, Cluster API, the maelvls blog, the gist, the kubernetes/community commit diffs, and cli-utils issue 167 were not re-checked in the second verification pass.

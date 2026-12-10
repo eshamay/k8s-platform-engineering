@@ -65,12 +65,13 @@ To keep the active anchor files small, finished material is moved verbatim into 
 
 ## Read order on every operation
 
-1. This file (`CLAUDE.md`).
-2. `irrefutable-facts.md`.
-3. `purpose.md`.
-4. `index.md`.
-5. `open-knowledge-gaps.md`.
-6. Specific pages relevant to the operation.
+1. This file (`CLAUDE.md`): schema and contracts.
+2. `irrefutable-facts.md`: operational axioms.
+3. `purpose.md`: directional intent.
+4. `sticki status` (the sticki-wiki plugin's search CLI, version 1.7.0 or later): counts, search engine, freshness.
+5. Whatever the operation needs, through bounded lookups (`search`, `resolve`, `outline`, `neighbors`, `gaps`), as described in the plugin's `rules/retrieval.md`.
+
+Never read `index.md`, `open-knowledge-gaps.md`, `todo.md`, `log.md` or `.sticki/events.jsonl` whole. To edit one, find the line with `grep -n` and read only that range.
 
 ## Frontmatter contract
 

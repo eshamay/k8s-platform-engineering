@@ -342,3 +342,10 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - replaces: "2. Run python3 -I ' + WIKI + '/bin/gh_links.py --check and python3 ' + WIKI + '/bin/build_site.py --strict from ' + WIKI + ' and report both (" with "2. Run python3 ' + WIKI + '/bin/build_site.py --strict from ' + WIKI + ' and report the result ("  [workflows/write-ramp-up-output.js]
 - replaces: "`bin/lint_outputs.py` checks the mechanical rules; `bin/gh_links.py` keeps wiki links clickable." with "`bin/lint_outputs.py` checks the mechanical rules; outputs store relative Markdown links to other pages, which are clickable on github.com and on the Pages site."  [methodologies/writing-ramp-up-outputs.md]
 - replaces: "`python3 -I bin/lint_outputs.py <document>`, `python3 -I bin/gh_links.py --check`, `python3 bin/build_site.py --strict`" with "`python3 -I bin/lint_outputs.py <document>` (it reports a relative link that does not resolve), `python3 bin/build_site.py --strict`"  [methodologies/drawing-diagrams-with-excalidraw.md]
+
+## [2026-12-03] schema-change | bounded read order
+- CLAUDE.md read order: replaced whole-file reads of index.md and open-knowledge-gaps.md with sticki-wiki 1.7.0 bounded lookups.
+
+## [2026-12-03] schema-change | correct three source hashes
+- The recorded sha256 prefixes of three research dossiers did not match their raw files: research-gap-m3-status-conditions 07099fedb0c8 -> 07099fedb0c0, research-declarative-vs-imperative 570767ba4094 -> 570767ba4095, research-gap-g3-reconcile-defaults b7be72012393 -> b7be7201239c.
+- Replaced in the source pages and in every page that copied them. Earlier log entries and events keep the old values.
