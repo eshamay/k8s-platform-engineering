@@ -204,6 +204,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[sources/cluster-api-v1-15-0-release]] — Cluster API v1.15.0 release notes (final, 2026-12-08): graduations, CEL health checks, KCP remediation changes (draft)
 - [[sources/tofu-controller-v0-17-0-release]] — tofu-controller v0.17.0 release: changelog, OpenTofu 1.12.1 runner default, no stated Flux pairing (draft)
 - [[sources/crossplane-issue-3037]] — Crossplane issue 3037 thread: the external-create-pending block, the maintainer's explanation, and the stale-bot close as not planned (draft)
+- [[sources/vshn-composition-functions-in-production]] — Crossplane blog post by VSHN's CTO, 13 Dec 2023: composition functions in the AppCat product, alpha lessons, custom gRPC runner, 1.14 beta migration (draft)
 
 ## Examples
 
@@ -341,7 +342,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[examples/a-microservice-xr-creates-a-database-and-its-workload-from-one-namespaced-object]] — Crossplane 2.0 illustration of one object creating database and workload (draft)
 - [[examples/a-scalable-composition-lets-hpa-and-keda-drive-an-xr-through-the-scale-subresource]] — XR exposes the scale subresource for HPA and KEDA (active)
 - [[examples/imagine-learning-replaces-thousand-line-patch-and-transform-files-with-a-looping-composition-function]] — 1,000-line RDS files replaced by a looping function (active)
-- [[examples/vshn-appcat-sells-self-service-databases-queues-and-object-storage-through-composition-functions]] — VSHN's AppCat service catalogue on composition functions (active)
+- [[examples/vshn-appcat-sells-self-service-databases-queues-and-object-storage-through-composition-functions]] — VSHN AppCat: self-service middleware catalogue built on composition functions, with the almost-three-years figure dated to December 2023 and function design details (active)
 - [[examples/crossplane-provider-families-let-operators-install-only-the-cloud-services-they-use]] — splitting provider-aws to fix 900-plus CRDs (draft)
 - [[examples/upjet-generates-crossplane-providers-from-terraform-providers]] — generating a provider from a Terraform provider (draft)
 - [[examples/config-connector-namespaced-mode-maps-namespaces-to-projects-and-service-accounts]] — per-namespace identity and quota (draft)

@@ -566,3 +566,14 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - gaps drafted: 0
 - rationale: Repairs todo t-20261126-19d1. The issue is crossplane/crossplane 3037, not an Upjet issue. It is closed as not planned by github-actions[bot] after going stale, so the status is confirmed and read as an inactivity close.
 - replaces: the example's note that the not-planned status was unconfirmed
+
+## [2026-12-10] ingest | Crossplane blog: Composition Functions in Production (VSHN, December 2023)
+- source: Crossplane blog, "Composition Functions in Production", Tobias Brunner (VSHN), 13 Dec 2023, https://blog.crossplane.io/composition-functions-in-production/ (VSHN republished it on vshn.ch on 2024-01-09; not ingested separately)
+- raw: raw/vshn-composition-functions-in-production (sha256: fbd451e1c084)
+- pages touched: examples/vshn-appcat-sells-self-service-databases-queues-and-object-storage-through-composition-functions, findings/a-composition-function-that-omits-a-resource-from-its-desired-state-deletes-it, findings/crossplane-moved-composition-functions-from-an-xfn-sidecar-in-v1-11-to-package-manager-deployments-in-v1-14
+- new pages: sources/vshn-composition-functions-in-production
+- contradictions raised: none
+- fact conflicts: none
+- gaps drafted: none
+- rationale: Repair for t-20261126-2af5. The tenure figure is dated to December 2023, the Swiss description is attributed to the author bio, and the primary post is cited with the dossier. Added function design, runner and migration detail.
+- replaces: the example's undated "roughly three years" and unattributed Swiss statements

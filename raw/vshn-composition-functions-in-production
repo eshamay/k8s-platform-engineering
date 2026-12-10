@@ -1,0 +1,213 @@
+Composition Functions in Production
+Source: https://blog.crossplane.io/composition-functions-in-production/
+Fetched: 2026-12-10 via web_scrape
+Author/date: Tobias Brunner (VSHN) | 13 Dec 2023
+
+[Crossplane](https://www.crossplane.io/) has recently[ celebrated its fifth
+birthday](https://blog.crossplane.io/crossplane-at-5-years-past-present-and-
+future-of-building-control-planes/), but at[ VSHN](https://www.vshn.ch/),
+we've been using it in production for almost three years now. In particular,
+it has become a crucial component of one of our most popular products. We've
+invested a lot of time and effort on Crossplane, to the point that we've
+developed (and open-sourced) our own custom modules for various technologies
+and cloud providers, such as [Exoscale](https://github.com/vshn/provider-
+exoscale),[ cloudscale.ch](https://github.com/vshn/provider-cloudscale), or[
+MinIO](https://github.com/vshn/provider-minio/).
+
+In this blog post, we will provide an introduction to a relatively new feature
+of Crossplane called [Composition
+Functions](https://docs.crossplane.io/latest/concepts/composition-functions/),
+and show how the VSHN team uses it in a very specific product: the VSHN
+Application Catalog, also known as VSHN AppCat.
+
+## **Crossplane Compositions**
+
+To understand Composition Functions, we need to understand what [standard
+Crossplane
+Compositions](https://docs.crossplane.io/latest/concepts/compositions/) are in
+the first place. Compositions, available in Crossplane since version 0.10.0,
+can be understood as templates that can be applied to Kubernetes clusters to
+modify their configuration. What sets them apart from other template
+technologies (such as Kustomize, OpenShift Template objects, or Helm charts)
+is their capacity to perform complex transformations, patch fields on
+Kubernetes manifests, following more advanced rules and with better
+reusability and maintainability. Crossplane compositions are usually referred
+to as "Patch and Transform" compositions, or "PnT" for short.
+
+As powerful as standard Crossplane Compositions are, they have some
+limitations, which can be summarized in a very geeky yet technically
+appropriate phrase: they are not "Turing-complete".
+
+  * Compositions don't support conditions, meaning that the transformations they provide are applied on an "all or nothing" basis.
+  * They also don't support loops, which means that you cannot apply transformations iteratively.
+  * Finally, advanced operations are not supported either, like checking for statuses in other systems, or performing dynamic data lookups at runtime.
+
+To address these limitations, Crossplane 1.11 introduced a new Alpha feature
+called "Composition Functions". Note that as of writing, Composition Functions
+are in Beta in 1.14.
+
+## **Composition Functions**
+
+Composition functions complement and in some cases replace Crossplane "PnT"
+Compositions entirely. Most importantly, DevOps engineers can create
+Composition Functions using any programming language; this is because they run
+as standard OCI containers, following a specific set of interface
+requirements. The result of applying a Composition Function is a new composite
+resource applied to a Kubernetes cluster.
+
+Let's look at an elementary "Hello World" example of a Composition Function.
+
+
+
+    apiVersion: apiextensions.crossplane.io/v1
+    kind: Composition
+    metadata:
+      name: example-bucket-function
+    spec:
+      compositeTypeRef:
+        apiVersion: example.crossplane.io/v1
+        kind: XBucket
+      mode: Pipeline
+      pipeline:
+      - step: handle-xbucket-xr
+        functionRef:
+          name: function-xr-xbucket
+
+The example above shows a standard Crossplane composition with a new field:
+"pipeline" specifying an array of functions, referred to via their name.
+
+As stated previously, the function itself can be written in any programming
+language, like Go.
+
+
+
+    func (f *Function) RunFunction(_ context.Context, req *fnv1beta1.RunFunctionRequest) (*fnv1beta1.RunFunctionResponse, error) {
+        rsp := response.To(req, response.DefaultTTL)
+        response.Normal(rsp, "Hello world!")
+        return rsp, nil
+    }
+
+The example above, borrowed from the [official
+documentation](https://docs.crossplane.io/latest/concepts/composition-
+functions/#write-a-composition-function), does just one thing: it reads a
+request object, modifies a value, and returns it to the caller. Needless to
+say, this example is for illustration purposes only, lacking error checking,
+logging, security, and more, and should not be used in production. Developers
+use the [Crossplane CLI](https://docs.crossplane.io/latest/cli/) to create,
+test, build, and push functions.
+
+Here are a few things to keep in mind when working with Composition Functions:
+
+  * They run in order, as specified in the "pipeline" array of the Composition object, from top to bottom.
+  * The output of the previous Composition Function is used as input for the following one.
+  * They can be combined with standard "PnT" compositions by using the [function-patch-and-transform](https://github.com/crossplane-contrib/function-patch-and-transform) function, allowing you to reuse your previous investment in standard Crossplane compositions.
+  * In the Alpha release, if you combined "PnT" compositions with Composition Functions, "PnT" compositions ran first, and the output of the last one is fed to the first function; since the latest release, this is no longer the case, and "PnT" compositions can now run at any step of the pipeline.
+  * Composition Functions must be [called](https://github.com/crossplane/crossplane/blob/master/design/design-doc-composition-functions.md#calling-a-function) using `RunFunctionRequest` objects, and return `RunFunctionResponse` objects.
+  * In the Alpha release, these two objects were represented by a now deprecated "FunctionIO" structure in YAML format.
+  * `RunFunctionRequest` and `RunFunctionResponse` objects contain a full and coherent "desired state" for your resources. This means that if an object is not explicitly specified in a request payload, it will be deleted. Developers must pass the full desired state of their resources at every invocation.
+
+## Practical Example: VSHN AppCat
+
+Let's look at a real-world use case for Crossplane Composition Functions: the[
+VSHN Application Catalog, also known as AppCat](https://appcat.ch/). The
+AppCat is an application marketplace allowing DevOps engineers to self-
+provision different kinds of middleware products, such as databases, message
+queues, or object storage buckets, in various cloud providers. These products
+are managed by VSHN, which frees application developers from a non-negligible
+burden of maintenance and oversight.
+
+Standard Crossplane "PnT" Compositions proved limited very early in the
+development of VSHN AppCat, so we started using Composition Functions as soon
+as they became available. They have allowed us to do the following:
+
+  * Composition Functions enable complex tasks, involving the verification of current deployment values and taking decisions before deploying services.
+  * They can drive the deployment of services involving Helm charts, modifying values on-the-go as required by our customers, their selected cloud provider, and other parameters.
+  * Conditionals allow us to script complex scenarios, involving various environmental decisions, and to reuse that knowledge.
+  * Thanks to Composition Functions, the VSHN team can generalize many activities, like backup handling, automated maintenance, etc.
+
+All things considered, it is difficult to overstate the many benefits that
+Composition Functions have brought to our workflow and to our VSHN AppCat
+product.
+
+## **Learnings of the Alpha Version**
+
+We've learned a lot while experimenting with the Alpha version of Composition
+Functions, and we've [documented our
+findings](https://vshn.github.io/appcat/appcat/explanations/dev-notes.html)
+for everyone to learn from our mistakes.
+
+  * Running Composition Functions in Red Hat OpenShift used to be impossible in Alpha because OpenShift uses crun, but this issue has now been solved in the Beta release.
+  * In particular, when using the Alpha version of Composition Functions, we experienced slow execution speeds with crun but this is no longer the case.
+  * We learned the hard way that missing resources on function requests were actually deleted!
+
+Our experience with Composition Functions led us to build our own function
+runner. This feature uses another capability of Crossplane, which allows
+functions to specify their runner in the Composition definition:
+
+
+
+    apiVersion: apiextensions.crossplane.io/v1
+    kind: Composition
+    [...]
+      functions:
+      - name: my-function
+        type: Container
+        container:
+          image: my-function
+          runner:
+            endpoint: grpc-server:9547
+
+Functions run directly on the gRPC server, which, for security reasons, must
+run as a sidecar to the Crossplane pod. Just like everything we do at VSHN,
+the Composition Function gRPC Server runner (as well as its associated webhook
+and all of its code) is open-source, and you can find it [on our
+GitHub](https://github.com/vshn/appcat/). As of the composition function beta,
+we replaced the custom GRPC logic with the go-sdk. To improve the developer
+experience, we have created a
+[proxy](https://github.com/vshn/appcat/blob/master/pkg/comp-
+functions/runtime/function_mgr.go#L149) and enabled the gRPC server [to run
+locally](https://github.com/vshn/appcat/#usage-of-grpc-server---local-
+development--kind-cluster). The proxy runs in
+[kind](https://kind.sigs.k8s.io/) and redirects to the local gRPC server. This
+enables us to debug the code and to test changes more efficiently.
+
+## **Moving to Beta**
+
+We recently finished migrating our infrastructure to the most recent Beta
+version of Composition Functions, released in Crossplane 1.14, and we have
+been able to do that without incidents. This release included various bits and
+pieces such as Function Pipelines, an ad-hoc gRPC server to execute functions
+in memory, and a `Function` CRD to deploy them directly to clusters.
+
+We are also migrating all of our standard "PnT" Crossplane Compositions to
+pure Composition Functions as we speak, thanks to the [functions-go-
+sdk](https://github.com/crossplane/function-sdk-go) project, which has proven
+very helpful, even if we are [missing typed
+objects](https://github.com/crossplane/function-sdk-go/issues/93). Managing
+the same objects with the "PnT" and Composition Functions increases complexity
+dramatically. As it can be difficult to determine where an actual change
+happens.
+
+## **Conclusion**
+
+In this blog post, we have seen how Crossplane Composition Functions compare
+to standard "PnT" Crossplane compositions. We have provided a short example,
+highlighting their major characteristics and caveats, and we have outlined a
+real-world use case for them, specifically VSHN's Application Catalog (or
+AppCat) product.
+
+Crossplane Composition Functions provide an unprecedented level of flexibility
+and power to DevOps engineers. They enable the creation of complex
+transformations, with all the advantages of an Infrastructure as Code
+approach, and the flexibility of using the preferred programming language of
+each team.
+
+Check out [my talk at Control Plane Day with
+Crossplane](https://youtu.be/2VyHzzfyAWg?list=PL510POnNVaaaU57KVfdmA5utD6WpZJAMn
+), where I walk you through Composition Functions in Production in 15 minutes.
+
+#### Tobias Brunner
+
+Tobias Brunner is CTO, Product Manager and Partner at VSHN (pronounced ˈvɪʒn
+like "vision"), Switzerland's leading DevOps, Kubernetes, OpenShift and 24/7
+cloud operations partner.

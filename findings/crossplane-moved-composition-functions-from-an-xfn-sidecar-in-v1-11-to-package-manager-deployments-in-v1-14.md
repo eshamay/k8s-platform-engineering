@@ -3,11 +3,14 @@ title: "Crossplane moved composition functions from an xfn sidecar in v1.11 to p
 type: finding
 status: active
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-10
 sources:
   - id: research-gap-o7-krm-functions
     hash: 35b3cd859ba9
     ingested: 2026-11-26
+  - id: vshn-composition-functions-in-production
+    hash: fbd451e1c084
+    ingested: 2026-12-10
 aliases: []
 tags: [crossplane, composition-functions, xfn, history, architecture]
 ---
@@ -25,6 +28,7 @@ v1.14.0 (2023-11-01) shipped that design as v1beta1, listing "Introduce Function
 Settled: the sidecar runner is the alpha model, the Deployment model is current, and the 2023 VSHN description of a sidecar and the design document describe different eras and not a live disagreement, see [[sources/research-composition]]. Not settled: the beta design proposed offering xfn as an optional wrapper that runs an OCI container per Deployment, and whether any such wrapper is maintained today is UNVERIFIED. The package manager's exact pod construction was not read from source. [[sources/research-gap-o7-krm-functions]]
 
 URLs: https://github.com/crossplane/crossplane/blob/main/design/design-doc-composition-functions.md, https://github.com/crossplane/crossplane/releases/tag/v1.14.0, https://github.com/crossplane/crossplane/releases/tag/v1.11.0
+The 2023 VSHN sidecar is a runner VSHN built for itself during the alpha: its post says its own gRPC function runner "must run as a sidecar to the Crossplane pod" for security reasons, and that at the beta it replaced its custom gRPC logic with the Go function SDK. So the sidecar the post describes is VSHN's own runner and not necessarily the runner that shipped in Crossplane itself. [[sources/vshn-composition-functions-in-production]]
 
 ## Related
 
