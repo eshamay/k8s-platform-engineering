@@ -45,7 +45,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#promote-or-corroborate-the-kro-radar-rating-finding-and-add-the-eks-and-bex-co-details](#promote-or-corroborate-the-kro-radar-rating-finding-and-add-the-eks-and-bexco-details--status-open) — open
 - [#remove-evolution-wording-from-the-radius-and-score-sandbox-finding](#remove-evolution-wording-from-the-radius-and-score-sandbox-finding--status-open) — open
 - [#remove-revision-wording-from-the-cluster-api-v1-15-release-candidate-finding](#remove-revision-wording-from-the-cluster-api-v115-release-candidate-finding--status-open) — open
-- [#remove-history-wording-from-the-crossplane-v2-5-stage-label-disagreement-finding](#remove-history-wording-from-the-crossplane-v25-stage-label-disagreement-finding--status-open) — open
 - [#reconcile-the-legacycluster-xrd-scope-finding-with-the-404-finding](#reconcile-the-legacycluster-xrd-scope-finding-with-the-404-finding--status-open) — open
 - [#remove-earlier-text-wording-from-the-kro-faq-versus-tuning-page-finding](#remove-earlier-text-wording-from-the-kro-faq-versus-tuning-page-finding--status-open) — open
 - [#remove-process-wording-from-the-kro-scale-evidence-finding](#remove-process-wording-from-the-kro-scale-evidence-finding--status-open) — open
@@ -326,14 +325,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **What:** Repair [[findings/cluster-api-v1-15-0-final-was-not-released-on-2026-11-26-so-every-v1-15-statement-is-a-release-candidate-claim]]. The page contains date of this revision and a further check phrasing instead of stating dated facts.
 - **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-4-platform-abstractions]] against the wiki, and the outputs draw on these pages.
 - **Acceptance:** The page states dated facts without revision wording.
-- **Drafted by:** agent on 2026-11-26
-
-## Remove history wording from the Crossplane v2.5 stage-label disagreement finding — status: open
-
-- **Id:** t-20261126-aae4
-- **What:** Repair [[findings/crossplane-v2-5-docs-and-source-disagree-on-stage-labels-condition-status-and-group-suffixes]]. The page refers to an earlier statement about management policies and deletionPolicy, which is history and not a fact about Crossplane.
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-4-platform-abstractions]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** The page states the current management policy and deletionPolicy facts.
 - **Drafted by:** agent on 2026-11-26
 
 ## Reconcile the LegacyCluster XRD scope finding with the 404 finding — status: open
@@ -771,6 +762,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The section states the v2.5.0 facts and the rest of the page is checked for stale statements.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. The v2.5.0 section of [[entities/crossplane/crossplane-compositions]] (the facet behind [[entities/crossplane]]) states its facts without the corrects-earlier-statements wording, and stale statements on management policies, Operations and scaling guidance in that facet and in [[entities/crossplane/crossplane-deletion]] are fixed. The section heading is kept because other pages link to its anchor.
+- **Done by:** agent on 2026-12-10
+
+## Remove history wording from the Crossplane v2.5 stage-label disagreement finding — status: done (2026-12-10)
+
+- **Id:** t-20261126-aae4
+- **What:** Repair [[findings/crossplane-v2-5-docs-and-source-disagree-on-stage-labels-condition-status-and-group-suffixes]]. The page refers to an earlier statement about management policies and deletionPolicy, which is history and not a fact about Crossplane.
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-4-platform-abstractions]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** The page states the current management policy and deletionPolicy facts.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. [[findings/crossplane-v2-5-docs-and-source-disagree-on-stage-labels-condition-status-and-group-suffixes]] carries no history wording about management policies or deletionPolicy. The history wording was in [[entities/crossplane/crossplane-compositions]], repaired under t-20261126-3456, which now states the current facts.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped

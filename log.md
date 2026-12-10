@@ -733,3 +733,7 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - replaces: "only a CNCF community blog describes" Operations in the four-layers section, stale since the v2.5 docs mark Operations alpha.
 - replaces: crossplane-deletion statement that managementPolicies override deletionPolicy, scoped to the v1.20 page and pointed at the v2.5 resolver behavior.
 - replaces: "correction recorded 2026-11-26, see below" parenthetical in crossplane-deletion, replaced by a link to the v2.5 section.
+
+## [2026-12-10] todo | done | t-20261126-aae4
+- todo: t-20261126-aae4
+- outcome: closed with no page edits; the wording was on entities/crossplane/crossplane-compositions, repaired by t-20261126-3456.
