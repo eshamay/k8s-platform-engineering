@@ -833,3 +833,10 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - replaces: "Addition from the GitOps incidents dossier" section, folded into Evidence quality; the "re-read on 2026-11-26" wording is dropped.
 - replaces: "Namespace-deletion evidence from Crossplane v2" section, folded into Observation.
 - replaces: "A second failure class from the Kubernetes finalizers blog" section, folded into Observation and Related; its no-frequency sentence is covered once in Evidence quality.
+
+## [2026-12-10] repair | Consolidate the propagation-modes comparison and settle the kubectl cascade version
+- todo: t-20261126-81c8
+- pages: comparisons/background-foreground-and-orphan-propagation-modes
+- rationale: State that the finalizers blog labels agree with the documentation, remove the correction-note wording, and leave the kubectl --cascade string-value version marked as not established.
+- replaces: the "Reading the table" sentence saying two summaries (the finalizers blog and the design proposal) label the modes differently; the blog half is disproved and nothing on the wiki shows a design-proposal mismatch.
+- replaces: the "Correction note" lead-in and the "now read in full", "earlier summary" and "in this pass" wording in "Check against the finalizers blog".

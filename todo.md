@@ -31,7 +31,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#update-the-pitfalls-dossier-finding-that-predates-the-primary-incident-pages](#update-the-pitfalls-dossier-finding-that-predates-the-primary-incident-pages--status-open) — open
 - [#remove-research-process-wording-from-the-universal-control-plane-concept-and-the-evidence-dispositions-finding](#remove-research-process-wording-from-the-universal-control-plane-concept-and-the-evidence-dispositions-finding--status-open) — open
 - [#narrow-or-archive-the-single-blog-radius-finding](#narrow-or-archive-the-single-blog-radius-finding--status-open) — open
-- [#consolidate-the-propagation-modes-comparison-and-settle-the-kubectl-cascade-version](#consolidate-the-propagation-modes-comparison-and-settle-the-kubectl-cascade-version--status-open) — open
 - [#settle-the-updatefailure-versus-updatefailed-naming-in-the-config-connector-ready-example](#settle-the-updatefailure-versus-updatefailed-naming-in-the-config-connector-ready-example--status-open) — open
 - [#fix-the-missing-pull-request-number-and-process-wording-on-the-argo-cd-polling-finding](#fix-the-missing-pull-request-number-and-process-wording-on-the-argo-cd-polling-finding--status-open) — open
 - [#consolidate-and-promote-the-config-connector-dependency-graph-finding](#consolidate-and-promote-the-config-connector-dependency-graph-finding--status-open) — open
@@ -200,14 +199,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **What:** Repair [[findings/radius-maturity-and-governance-claims-rest-on-a-single-third-party-blog]]. The page is marked contradicted but its body still reads as current (everything the wiki knows about Radius comes from one blog) and does not say which primary listings contradict it. Sandbox status and Microsoft origin are settled by primary listings, while the Bicep dependency and early-maturity wording remain single-source.
 - **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-2-krm-and-api-machinery]], [[outputs/k8s-platform-rampup/part-4-platform-abstractions]], [[outputs/k8s-platform-rampup/part-5-platform-architecture-principles-and-operating-at-scale]] against the wiki, and the outputs draw on these pages.
 - **Acceptance:** The page is narrowed to the claims that remain single-source, with the contradicting listings named, or it is archived.
-- **Drafted by:** agent on 2026-11-26
-
-## Consolidate the propagation-modes comparison and settle the kubectl cascade version — status: open
-
-- **Id:** t-20261126-81c8
-- **What:** Repair [[comparisons/background-foreground-and-orphan-propagation-modes]]. The page ends with a Correction note saying a blog is now read in full, which narrates wiki history, and the earlier paragraph it corrects is still present. The version in which kubectl --cascade began accepting string values is not established.
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-2-krm-and-api-machinery]], [[outputs/k8s-platform-rampup/part-3-controller-and-operator-mechanics]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** The correction is folded into the body and the kubectl version is stated or marked unknown.
 - **Drafted by:** agent on 2026-11-26
 
 ## Settle the UpdateFailure versus UpdateFailed naming in the Config Connector Ready example — status: open
@@ -786,6 +777,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The page is one consistent finding without addenda or process wording.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. [[findings/forcing-a-finalizer-off-skips-cleanup-and-can-leak-billing-resources-or-corrupt-data]] is one finding: the Red Hat, Crossplane, Crossplane runtime issue 1150 and namespace-finalize evidence sits in the Observation, the no-rate point is stated once under Evidence quality, and the addendum sections and re-read wording are gone.
+- **Done by:** agent on 2026-12-10
+
+## Consolidate the propagation-modes comparison and settle the kubectl cascade version — status: done (2026-12-10)
+
+- **Id:** t-20261126-81c8
+- **What:** Repair [[comparisons/background-foreground-and-orphan-propagation-modes]]. The page ends with a Correction note saying a blog is now read in full, which narrates wiki history, and the earlier paragraph it corrects is still present. The version in which kubectl --cascade began accepting string values is not established.
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-2-krm-and-api-machinery]], [[outputs/k8s-platform-rampup/part-3-controller-and-operator-mechanics]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** The correction is folded into the body and the kubectl version is stated or marked unknown.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. [[comparisons/background-foreground-and-orphan-propagation-modes]] now states that the blog's mode labels agree with the documentation and has no correction note; the kubectl release that first accepted string values for `--cascade` is marked as not established.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped
