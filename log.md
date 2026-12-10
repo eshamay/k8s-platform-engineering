@@ -713,3 +713,11 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - replaces: Summary sentence saying claims are removed for new-style XRDs, replaced by one statement that also covers legacy composites.
 - replaces: "closes the earlier doubt about claim support in v2" in Reading the table, removed as process wording.
 - replaces: Correction narrative and "Further verified points" in the dated update section, restated in timeless voice under the heading "Claims and the v1 XRD API"; no claim or citation dropped.
+
+## [2026-12-10] repair | Tighten the Crossplane v2.4 and v2.5 memory example
+- todo: t-20261126-7be6
+- pages: examples/crossplane-v2-4-and-v2-5-cut-memory-on-clusters-with-hundreds-to-two-thousand-crds
+- rationale: Fold the dated confirmation section into the measurement bullets and remove "dossier" process wording.
+- replaces: The "Release-note and docs confirmation (2026-11-26)" section, folded into the Reported measurements bullets (safe-start zero-replica note and the 3 MiB per CRD figure with the 300 MiB large-provider estimate).
+- replaces: Two Reported measurements bullets reworded to carry their release-note or docs source and the b1 recheck citation.
+- replaces: "The dossier found no" in What is still missing, restated as a fact about the sources.

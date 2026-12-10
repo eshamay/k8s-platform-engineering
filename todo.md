@@ -43,7 +43,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#consolidate-and-promote-the-config-connector-dependency-graph-finding](#consolidate-and-promote-the-config-connector-dependency-graph-finding--status-open) — open
 - [#strengthen-or-narrow-the-forced-namespace-finalization-finding](#strengthen-or-narrow-the-forced-namespace-finalization-finding--status-open) — open
 - [#promote-or-corroborate-the-kro-radar-rating-finding-and-add-the-eks-and-bex-co-details](#promote-or-corroborate-the-kro-radar-rating-finding-and-add-the-eks-and-bexco-details--status-open) — open
-- [#tighten-the-crossplane-v2-4-and-v2-5-memory-example](#tighten-the-crossplane-v24-and-v25-memory-example--status-open) — open
 - [#remove-evolution-wording-from-the-radius-and-score-sandbox-finding](#remove-evolution-wording-from-the-radius-and-score-sandbox-finding--status-open) — open
 - [#remove-revision-wording-from-the-cluster-api-v1-15-release-candidate-finding](#remove-revision-wording-from-the-cluster-api-v115-release-candidate-finding--status-open) — open
 - [#remove-history-wording-from-the-crossplane-v2-5-stage-label-disagreement-finding](#remove-history-wording-from-the-crossplane-v25-stage-label-disagreement-finding--status-open) — open
@@ -312,14 +311,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **What:** Repair [[findings/one-blog-reports-that-the-cncf-and-slashdata-q1-2026-radar-rated-kro-adopt-from-a-survey-of-more-than-400-developers]]. The page is draft and single-source. The AWS EKS managed-kro and bex.co build-versus-compose details used in Part 3 come from the kro and ACK entity pages and not from this page.
 - **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-3-controller-and-operator-mechanics]] against the wiki, and the outputs draw on these pages.
 - **Acceptance:** The page cites the EKS and bex.co details it supports, or the output cites the entity pages directly.
-- **Drafted by:** agent on 2026-11-26
-
-## Tighten the Crossplane v2.4 and v2.5 memory example — status: open
-
-- **Id:** t-20261126-7be6
-- **What:** Repair [[examples/crossplane-v2-4-and-v2-5-cut-memory-on-clusters-with-hundreds-to-two-thousand-crds]]. The page carries recheck and tightened-figure revision language and a digests caveat that contradicts its own raw-text comparison. The title says managed resources while the finding counts CRDs.
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-4-platform-abstractions]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** The page states the figures with their source and a title that matches what is counted.
 - **Drafted by:** agent on 2026-11-26
 
 ## Remove evolution wording from the Radius and Score sandbox finding — status: open
@@ -769,6 +760,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The page gives one consistent claims statement and drops the process wording.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. [[comparisons/crossplane-v1-claims-versus-v2-namespaced-composite-resources]] now gives one claims statement (not offered by v2 XRDs, supported for legacy composites on the v1 XRD API), cites the 404 finding for the claims page path, and drops the correction and verification-pass wording.
+- **Done by:** agent on 2026-12-10
+
+## Tighten the Crossplane v2.4 and v2.5 memory example — status: done (2026-12-10)
+
+- **Id:** t-20261126-7be6
+- **What:** Repair [[examples/crossplane-v2-4-and-v2-5-cut-memory-on-clusters-with-hundreds-to-two-thousand-crds]]. The page carries recheck and tightened-figure revision language and a digests caveat that contradicts its own raw-text comparison. The title says managed resources while the finding counts CRDs.
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-4-platform-abstractions]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** The page states the figures with their source and a title that matches what is counted.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. [[examples/crossplane-v2-4-and-v2-5-cut-memory-on-clusters-with-hundreds-to-two-thousand-crds]] already had a title matching the CRD count and no recheck or digests wording; the figures now each carry their source in one list, the dated confirmation section is folded in, and the process wording is removed.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped
