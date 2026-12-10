@@ -59,7 +59,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#finish-the-retry-and-backoff-comparison](#finish-the-retry-and-backoff-comparison--status-open) — open
 - [#cite-the-source-of-the-faq-advice-for-argo-cd-users-on-the-kro-owner-reference-finding](#cite-the-source-of-the-faq-advice-for-argo-cd-users-on-the-kro-owner-reference-finding--status-open) — open
 - [#move-the-argo-cd-integration-claim-into-the-eks-kro-overview-finding](#move-the-argo-cd-integration-claim-into-the-eks-kro-overview-finding--status-open) — open
-- [#update-the-persistent-volume-statements-around-the-flux-source-controller-artifacts](#update-the-persistent-volume-statements-around-the-flux-source-controller-artifacts--status-open) — open
 - [#separate-the-ack-and-kro-ten-hour-figures-on-the-cost-of-constant-reconciliation-page](#separate-the-ack-and-kro-ten-hour-figures-on-the-cost-of-constant-reconciliation-page--status-open) — open
 - [#remove-history-wording-from-the-flux-kustomization-finalizer-finding](#remove-history-wording-from-the-flux-kustomization-finalizer-finding--status-open) — open
 - [#remove-history-wording-from-the-force-conflicts-strip-or-adopt-decision](#remove-history-wording-from-the-force-conflicts-strip-or-adopt-decision--status-open) — open
@@ -451,14 +450,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **Acceptance:** The claim appears on this page with its source, and the page is promoted or its draft status explained.
 - **Drafted by:** agent on 2026-11-26
 
-## Update the persistent-volume statements around the Flux source-controller artifacts — status: open
-
-- **Id:** t-20261126-e355
-- **What:** Repair [[examples/flux-controllers-expose-worker-concurrency-and-helm-cache-size-as-tuning-knobs]], [[findings/the-stock-flux-source-controller-keeps-artifacts-in-an-emptydir-with-one-minute-retention-so-a-restart-rebuilds-them]]. Flux's vertical-scaling page recommends persistent volumes in place of emptyDir. Related findings still treat the persistent-volume alternative as unread.
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/products/flux-ramp-up]], [[outputs/k8s-platform-rampup/part-1-core-architectural-principles]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** The related findings state the persistent-volume recommendation and its source.
-- **Drafted by:** agent on 2026-11-26
-
 ## Separate the ACK and kro ten-hour figures on the cost-of-constant-reconciliation page — status: open
 
 - **Id:** t-20261126-83e6
@@ -760,6 +751,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The page states the current answers without narration.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. Replaced the Update section of [[findings/the-flux-concepts-page-says-five-minutes-by-default-but-the-kustomization-and-helmrelease-references-require-the-interval-and-set-no-default]] with direct statements of the wording's origin (2022-08-10 docs commit) and the 5 percent jitter, placed where the open points had been, and deleted the section.
+- **Done by:** agent on 2026-12-10
+
+## Update the persistent-volume statements around the Flux source-controller artifacts — status: done (2026-12-10)
+
+- **Id:** t-20261126-e355
+- **What:** Repair [[examples/flux-controllers-expose-worker-concurrency-and-helm-cache-size-as-tuning-knobs]], [[findings/the-stock-flux-source-controller-keeps-artifacts-in-an-emptydir-with-one-minute-retention-so-a-restart-rebuilds-them]]. Flux's vertical-scaling page recommends persistent volumes in place of emptyDir. Related findings still treat the persistent-volume alternative as unread.
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/products/flux-ramp-up]], [[outputs/k8s-platform-rampup/part-1-core-architectural-principles]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** The related findings state the persistent-volume recommendation and its source.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. [[findings/the-stock-flux-source-controller-keeps-artifacts-in-an-emptydir-with-one-minute-retention-so-a-restart-rebuilds-them]] now states the vertical scaling page's persistent-volume recommendation with its sources, and [[examples/flux-controllers-expose-worker-concurrency-and-helm-cache-size-as-tuning-knobs]] links to it.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped

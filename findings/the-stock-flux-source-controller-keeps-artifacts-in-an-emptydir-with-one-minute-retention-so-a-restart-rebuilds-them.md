@@ -3,11 +3,17 @@ title: The stock Flux source-controller keeps artifacts in an emptyDir with one-
 type: finding
 status: active
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-10
 sources:
   - id: research-gap-o2-flux-internals
     hash: 866650ffd3aa
     ingested: 2026-11-26
+  - id: research-informers-reflectors-and-workqueues
+    hash: f9de5ca73ab6
+    ingested: 2026-12-10
+  - id: research-scale-and-sharding
+    hash: d082d1d36d7e
+    ingested: 2026-12-10
 aliases: []
 tags: [flux, source-controller, artifacts, storage, defaults]
 ---
@@ -22,7 +28,9 @@ URLs: https://github.com/fluxcd/pkg/blob/main/artifact/config/flags.go and https
 
 ## Inference, not verified
 
-The dossier infers that `/data` maps to one of the emptyDir volumes, so artifacts do not survive a pod restart by default and are fetched and rebuilt on the next reconcile. The emptyDir lines are verified. The mapping of `/data` to one of them and the consequences are inference, and no document was read on persistent alternatives such as a PVC. Treat the restart behavior as likely and not confirmed.
+The emptyDir lines in the manifest are read directly. That `/data` maps to one of the two emptyDir volumes, and that artifacts therefore do not survive a pod restart by default and are fetched and rebuilt on the next reconcile, is an inference from those lines, and no source states it.
+
+The Flux vertical scaling page points the same way. It recommends persistent volumes in place of emptyDir for artifact storage, and the digest of that page says persistent volumes keep artifacts across restarts. It also warns that a memory-backed volume counts against the pod's memory. https://fluxcd.io/flux/installation/configuration/vertical-scaling/ [[sources/research-informers-reflectors-and-workqueues]] [[sources/research-scale-and-sharding]] See [[examples/flux-controllers-expose-worker-concurrency-and-helm-cache-size-as-tuning-knobs]]. The sources do not describe which Flux configuration or manifest field mounts the persistent volume, and no source states whether artifacts persist across restarts in a supported configuration other than the one the vertical scaling page recommends.
 
 ## Why it matters
 

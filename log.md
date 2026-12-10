@@ -649,3 +649,9 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - replaces: "origin of the five-minute wording ... was not traced", replaced by the 2022-08-10 docs-commit origin with a link to the finding.
 - replaces: "(the jitter value was not read)", replaced by the 5 percent default jitter with a link.
 - replaces: "Update from the Flux and Kubernetes recheck" section; its facts now live in the two sections above, and the remaining re-read note is research process, not a fact about Flux.
+
+## [2026-12-10] repair | Update the persistent-volume statements around the Flux source-controller artifacts
+- todo: t-20261126-e355
+- pages: findings/the-stock-flux-source-controller-keeps-artifacts-in-an-emptydir-with-one-minute-retention-so-a-restart-rebuilds-them, examples/flux-controllers-expose-worker-concurrency-and-helm-cache-size-as-tuning-knobs
+- rationale: The finding now states the vertical scaling page's persistent-volume recommendation with its two digest sources; the example links to the finding.
+- replaces: "no document was read on persistent alternatives such as a PVC" and "Treat the restart behavior as likely and not confirmed", replaced by the persistent-volume recommendation; the /data-to-emptyDir mapping stays labeled as inference.
