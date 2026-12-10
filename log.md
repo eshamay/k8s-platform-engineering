@@ -684,3 +684,10 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - pages: findings/flux-image-automation-kinds-are-image-toolkit-fluxcd-io-v1-with-older-versions-still-in-the-api-directory
 - rationale: The page had no "later pass" or "settled" wording; its research-process phrasing in the evidence-limits section now states what the sources show.
 - replaces: "The dossier did not read ... It read the ... spec page but not ... verified only for ImagePolicy", rewritten as statements about the sources; the gaps are unchanged.
+
+## [2026-12-10] repair | Remove accumulation wording from the Flux composite tracking finding
+- todo: t-20261126-99c5
+- pages: findings/flux-tracks-composite-resources-through-its-inventory-and-kstatus-or-cel-health-checks-and-documents-no-owner-reference-recipe-or-kro-guidance
+- rationale: The page had no "now holds enough reports" phrase; research-process wording now states the evidence, the inference and the absence of guidance directly.
+- replaces: "The dossier infers ... so the inference is UNVERIFIED", restated as an inference from the inventory design that no Flux page states.
+- replaces: "was found ... absent from what was read", restated as a statement about the documentation and sources.

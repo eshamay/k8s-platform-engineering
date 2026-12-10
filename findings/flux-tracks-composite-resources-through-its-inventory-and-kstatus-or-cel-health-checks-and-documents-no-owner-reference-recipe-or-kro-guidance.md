@@ -22,11 +22,11 @@ URLs: https://github.com/fluxcd/kustomize-controller/blob/main/docs/spec/v1/kust
 
 ## Tracking and pruning
 
-Prune garbage-collects "Kubernetes objects that were previously applied on the cluster but are missing from the current source revision", which Flux records in an inventory of what it applied. Resources that Crossplane or kro create from a composite are not applied by Flux, so they sit outside that inventory. The dossier infers that Flux therefore needs no ownerReference or tracking annotation on composites of the kind Argo CD needs, but no Flux page states this, so the inference is UNVERIFIED. Compare [[examples/kro-resources-need-owner-references-and-tracking-ids-to-be-tracked-by-argo-cd]].
+Prune garbage-collects "Kubernetes objects that were previously applied on the cluster but are missing from the current source revision", which Flux records in an inventory of what it applied. Resources that Crossplane or kro create from a composite are not applied by Flux, so they sit outside that inventory. It follows from this design that Flux needs no ownerReference or tracking annotation on composites of the kind Argo CD needs, but no Flux page states this, so it is an inference and is UNVERIFIED. Compare [[examples/kro-resources-need-owner-references-and-tracking-ids-to-be-tracked-by-argo-cd]].
 
 ## kro
 
-For kro, instances carry built-in conditions such as `InstanceManaged`, `ResourcesReady`, and `Ready`, and custom conditions can be declared. kro "stamps `lastTransitionTime` and `observedGeneration`" on them (https://github.com/kubernetes-sigs/kro/blob/main/website/docs/docs/concepts/rgd/04-status-conditions.md). No Flux document or kro document about using the two together was found, so official guidance for Flux with kro instances is absent from what was read.
+For kro, instances carry built-in conditions such as `InstanceManaged`, `ResourcesReady`, and `Ready`, and custom conditions can be declared. kro "stamps `lastTransitionTime` and `observedGeneration`" on them (https://github.com/kubernetes-sigs/kro/blob/main/website/docs/docs/concepts/rgd/04-status-conditions.md). No Flux document or kro document describes using the two together, so no official guidance for Flux with kro instances exists in the sources.
 
 ## Why it matters
 
