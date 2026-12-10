@@ -971,3 +971,9 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - replaces: "lists more than 200 organizations" became "a long run of self-reported organizations", since the count is not reproducible
 - replaces: sentences that said "the wiki" flags, records, holds, cites, found or notes were reworded to state the evidence caveat directly
 - replaces: the kro sentence that said only that kro deletes by default now also names the explicit per-resource opt-out
+
+## [2026-12-10] summarize | outputs: part-2-krm-and-api-machinery: attribute Flux restart caveat
+- file: outputs/k8s-platform-rampup/part-2-krm-and-api-machinery.md
+- todos: t-20261126-efed (Edit 22)
+- changes: attributed the Flux restart-window caveat to Flux's documentation
+- replaces: "the sources do not describe" became "Flux's documentation does not describe", a statement about a named source in place of research narration
