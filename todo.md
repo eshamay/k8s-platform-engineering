@@ -39,7 +39,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#remove-revision-wording-from-the-cluster-api-v1-15-release-candidate-finding](#remove-revision-wording-from-the-cluster-api-v115-release-candidate-finding--status-open) — open
 - [#update-or-supersede-the-scale-dossier-finding-that-tells-readers-to-recheck-digest-figures](#update-or-supersede-the-scale-dossier-finding-that-tells-readers-to-recheck-digest-figures--status-open) — open
 - [#remove-process-wording-from-the-research-landscape-page](#remove-process-wording-from-the-research-landscape-page--status-open) — open
-- [#define-finalizer-before-first-use-on-the-finalizers-concept-page](#define-finalizer-before-first-use-on-the-finalizers-concept-page--status-open) — open
 - [#repair-the-gitops-revert-loop-postmortem-absence-finding](#repair-the-gitops-revert-loop-postmortem-absence-finding--status-open) — open
 - [#finish-the-retry-and-backoff-comparison](#finish-the-retry-and-backoff-comparison--status-open) — open
 - [#remove-history-wording-from-the-force-conflicts-strip-or-adopt-decision](#remove-history-wording-from-the-force-conflicts-strip-or-adopt-decision--status-open) — open
@@ -263,14 +262,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **What:** Repair [[sources/research-landscape]]. The page has many process-language phrases (the wiki found, the wiki's evidence, source URLs recorded in those summaries, and a 180-day staleness window described as the wiki's own).
 - **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-4-platform-abstractions]] against the wiki, and the outputs draw on these pages.
 - **Acceptance:** The page states the landscape facts without process wording.
-- **Drafted by:** agent on 2026-11-26
-
-## Define finalizer before first use on the finalizers concept page — status: open
-
-- **Id:** t-20261126-7e9e
-- **What:** Repair [[concepts/finalizers]]. The term finalizer is used before it is defined in the page's own flow.
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-4-platform-abstractions]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** The definition appears at or before the first use.
 - **Drafted by:** agent on 2026-11-26
 
 ## Repair the GitOps revert-loop postmortem absence finding — status: open
@@ -788,6 +779,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** A second source or an explicit single-source caveat and reproduction condition is added.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done by narrowing. [[findings/forcing-namespace-finalization-can-leave-orphan-objects-in-a-namespace-that-no-longer-exists-and-recreating-the-namespace-may-bring-them-back]] now carries an Evidence limits section that states the single-source caveat and that the source gives no reproduction condition. The page stays draft; a second source would need new research.
+- **Done by:** agent on 2026-12-10
+
+## Define finalizer before first use on the finalizers concept page — status: done (2026-12-10)
+
+- **Id:** t-20261126-7e9e
+- **What:** Repair [[concepts/finalizers]]. The term finalizer is used before it is defined in the page's own flow.
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-4-platform-abstractions]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** The definition appears at or before the first use.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. [[concepts/finalizers]] now opens its Definition section with a full sentence that defines a finalizer before the page uses the term.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped

@@ -845,3 +845,9 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - todo: t-20261126-02e8
 - pages: findings/forcing-namespace-finalization-can-leave-orphan-objects-in-a-namespace-that-no-longer-exists-and-recreating-the-namespace-may-bring-them-back
 - rationale: No second source exists on the wiki, so the finding is narrowed with an explicit single-source Evidence limits section; the page stays draft.
+
+## [2026-12-10] repair | Define finalizer before first use on the finalizers concept page
+- todo: t-20261126-7e9e
+- pages: concepts/finalizers
+- rationale: Make the first sentence of Definition a full sentence that defines a finalizer before the page uses the term.
+- replaces: the opening fragment "String tokens in `metadata.finalizers` that stop Kubernetes...", now a full definitional sentence with the same meaning.

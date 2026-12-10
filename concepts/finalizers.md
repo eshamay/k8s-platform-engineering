@@ -37,7 +37,7 @@ tags: [controllers, finalizers, deletion]
 
 ## Definition
 
-String tokens in `metadata.finalizers` that stop Kubernetes from deleting an object from etcd until the controller has deleted the matching external resource, for example tearing down an AWS RDS instance before removing its KRM representation. [[sources/krm-platform-vocabulary]] The Kubernetes documentation says a finalizer "prevents the object from being removed until all items are removed from its `metadata.finalizers` field." [[sources/research-finalizers]]
+A finalizer is a string token in an object's `metadata.finalizers` list that stops Kubernetes from deleting the object from etcd until the controller that owns the token has finished its cleanup and removed it, for example tearing down an AWS RDS instance before removing its KRM representation. [[sources/krm-platform-vocabulary]] The Kubernetes documentation says a finalizer "prevents the object from being removed until all items are removed from its `metadata.finalizers` field." [[sources/research-finalizers]]
 
 ## Why it matters
 
