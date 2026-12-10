@@ -22,7 +22,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#review-closed-gap-resolutions-refined-by-the-b1-recheck-of-kro-and-crossplane](#review-closed-gap-resolutions-refined-by-the-b1-recheck-of-kro-and-crossplane--status-open) — open
 - [#review-closed-gap-resolutions-refined-by-the-b1-recheck-of-flux-and-kubernetes](#review-closed-gap-resolutions-refined-by-the-b1-recheck-of-flux-and-kubernetes--status-open) — open
 - [#decide-on-the-26-partial-and-3-still-open-mechanics-gaps](#decide-on-the-26-partial-and-3-still-open-mechanics-gaps--status-open) — open
-- [#recheck-cluster-api-machinehealthcheck-and-clusterclass-once-v1-15-0-final-ships](#recheck-cluster-api-machinehealthcheck-and-clusterclass-once-v1150-final-ships--status-open) — open
 - [#review-the-unrevised-passages-that-kept-their-caveats-in-the-seven-outputs](#review-the-unrevised-passages-that-kept-their-caveats-in-the-seven-outputs--status-open) — open
 - [#update-flux-ramp-up-waitfortermination-passage-with-the-timeout-behavior](#update-flux-ramp-up-waitfortermination-passage-with-the-timeout-behavior--status-open) — open
 - [#decide-on-the-19-partial-and-5-still-open-other-tool-gaps](#decide-on-the-19-partial-and-5-still-open-other-tool-gaps--status-open) — open
@@ -171,14 +170,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **What:** Review the 26 partial and 3 still-open rows in [[findings/mechanics-and-accuracy-pass-gap-dispositions]]. Two still-open gaps ("best default conflict policy" and "criteria for choosing an operator framework") are decisions the user can make without more research, using [[decisions/force-conflicts-or-strip-or-adopt-when-two-controllers-co-own-a-field]] and the operator-framework decision page.
 - **Why:** Each needs a user decision: another targeted pass, close as unanswerable with current sources, or accept the decision page.
 - **Acceptance:** Each gap has a decision recorded.
-- **Drafted by:** agent on 2026-11-26
-
-## Recheck Cluster API MachineHealthCheck and ClusterClass once v1.15.0 final ships — status: open
-
-- **Id:** t-20261126-e45d
-- **What:** Cluster API v1.15.0 final did not exist on 2026-11-26; every v1.15 statement in Part 1, Part 4 and the Cluster API pages is a release-candidate claim (see [[findings/cluster-api-v1-15-0-final-was-not-released-on-2026-11-26-so-every-v1-15-statement-is-a-release-candidate-claim]]). When it ships, recheck the MachineHealthCheck threshold and the `ClusterTopology` gate.
-- **Why:** The outputs now state these as release-candidate claims and need the final-release check.
-- **Acceptance:** Pages and outputs corrected or confirmed against the final release.
 - **Drafted by:** agent on 2026-11-26
 
 ## Review the unrevised passages that kept their caveats in the seven outputs — status: open
@@ -750,6 +741,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The source is saved in `raw/` and ingested, or recorded as unavailable with the reason.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. One primary, named account was found: Giant Swarm's 2021 post on choosing Flux over Argo CD for multi-tenancy, ingested as [[sources/giantswarm-argocd-to-flux]] (seq 100). No primary, named-organization account of moving from Flux to Argo CD was found. The near-misses were https://control-plane.io/blog/shift-from-argo-to-flux (vendor advocacy, no named organization), https://dev.to/maricode/argocd-vs-flux-industry-usage-insights-to-guide-migration-decision-amidst-transition-challenges-37k4 (opinion piece, unnamed engineer) and https://developer.harness.io/continuous-delivery/use-gitops/get-started/migrate-flux-to-argo (vendor how-to).
+- **Done by:** agent on 2026-12-10
+
+## Recheck Cluster API MachineHealthCheck and ClusterClass once v1.15.0 final ships — status: done (2026-12-10)
+
+- **Id:** t-20261126-e45d
+- **What:** Cluster API v1.15.0 final did not exist on 2026-11-26; every v1.15 statement in Part 1, Part 4 and the Cluster API pages is a release-candidate claim (see [[findings/cluster-api-v1-15-0-final-was-not-released-on-2026-11-26-so-every-v1-15-statement-is-a-release-candidate-claim]]). When it ships, recheck the MachineHealthCheck threshold and the `ClusterTopology` gate.
+- **Why:** The outputs now state these as release-candidate claims and need the final-release check.
+- **Acceptance:** Pages and outputs corrected or confirmed against the final release.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. Cluster API v1.15.0 shipped on 2026-12-08 and its notes were ingested as [[sources/cluster-api-v1-15-0-release]] (seq 101). At the tag, ClusterTopology is beta and on by default, and the MachineHealthCheck short-circuit threshold still defaults to 100 percent, so it is off by default. Wiki pages were corrected, and the release-candidate finding is superseded. A follow-up todo lists the output paragraphs to check.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped
