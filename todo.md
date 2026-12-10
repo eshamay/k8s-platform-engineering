@@ -61,7 +61,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#move-the-argo-cd-integration-claim-into-the-eks-kro-overview-finding](#move-the-argo-cd-integration-claim-into-the-eks-kro-overview-finding--status-open) — open
 - [#separate-the-ack-and-kro-ten-hour-figures-on-the-cost-of-constant-reconciliation-page](#separate-the-ack-and-kro-ten-hour-figures-on-the-cost-of-constant-reconciliation-page--status-open) — open
 - [#remove-history-wording-from-the-force-conflicts-strip-or-adopt-decision](#remove-history-wording-from-the-force-conflicts-strip-or-adopt-decision--status-open) — open
-- [#describe-evidence-and-not-research-passes-in-the-o3-pass-flux-postmortem-finding](#describe-evidence-and-not-research-passes-in-the-o3-pass-flux-postmortem-finding--status-open) — open
 - [#remove-self-referential-phrasing-from-the-skyscanner-outage-example](#remove-self-referential-phrasing-from-the-skyscanner-outage-example--status-open) — open
 - [#describe-the-reddit-outage-example-without-reference-to-a-superseded-index-page](#describe-the-reddit-outage-example-without-reference-to-a-superseded-index-page--status-open) — open
 - [#remove-the-corrects-earlier-statements-section-wording-from-the-crossplane-entity](#remove-the-corrects-earlier-statements-section-wording-from-the-crossplane-entity--status-open) — open
@@ -461,14 +460,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **Acceptance:** The decision states its context and consequences without history wording.
 - **Drafted by:** agent on 2026-11-26
 
-## Describe evidence and not research passes in the o3 pass Flux postmortem finding — status: open
-
-- **Id:** t-20261126-20fb
-- **What:** Repair [[findings/the-o3-pass-found-no-flux-postmortem-and-no-new-named-gitops-outage-and-the-ack-3152-and-3153-reproductions-ran-on-kind-with-moto]]. The page describes research passes (later targeted pass, confirmed) and not the evidence itself.
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/products/flux-ramp-up]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** The page states what the sources show and the reproduction conditions.
-- **Drafted by:** agent on 2026-11-26
-
 ## Remove self-referential phrasing from the Skyscanner outage example — status: open
 
 - **Id:** t-20261126-e4c6
@@ -766,6 +757,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The page states the evidence without accumulation wording.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. The page had no literal "now holds enough reports" phrase. Reworded the research-process phrasing in [[findings/flux-tracks-composite-resources-through-its-inventory-and-kstatus-or-cel-health-checks-and-documents-no-owner-reference-recipe-or-kro-guidance]] so the page states the evidence, the inference, and the absence of guidance directly.
+- **Done by:** agent on 2026-12-10
+
+## Describe evidence and not research passes in the o3 pass Flux postmortem finding — status: done (2026-12-10)
+
+- **Id:** t-20261126-20fb
+- **What:** Repair [[findings/the-o3-pass-found-no-flux-postmortem-and-no-new-named-gitops-outage-and-the-ack-3152-and-3153-reproductions-ran-on-kind-with-moto]]. The page describes research passes (later targeted pass, confirmed) and not the evidence itself.
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/products/flux-ramp-up]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** The page states what the sources show and the reproduction conditions.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. Rewrote [[findings/the-o3-pass-found-no-flux-postmortem-and-no-new-named-gitops-outage-and-the-ack-3152-and-3153-reproductions-ran-on-kind-with-moto]] to state what the sources show and the reproduction conditions (kind cluster, moto as IAM) without describing research passes. The title and filename still say "o3 pass" and are left open for a rename decision.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped

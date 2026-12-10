@@ -691,3 +691,10 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - rationale: The page had no "now holds enough reports" phrase; research-process wording now states the evidence, the inference and the absence of guidance directly.
 - replaces: "The dossier infers ... so the inference is UNVERIFIED", restated as an inference from the inventory design that no Flux page states.
 - replaces: "was found ... absent from what was read", restated as a statement about the documentation and sources.
+
+## [2026-12-10] repair | Describe evidence and not research passes in the o3 pass Flux postmortem finding
+- todo: t-20261126-20fb
+- pages: findings/the-o3-pass-found-no-flux-postmortem-and-no-new-named-gitops-outage-and-the-ack-3152-and-3153-reproductions-ran-on-kind-with-moto
+- rationale: Body now states what the sources show and the reproduction conditions without describing research passes; title and slug left unchanged on the drafter's instruction.
+- replaces: "The 2026-11-26 provider-managed pass searched ... found no new first-party account" and "were not re-verified here", restated as statements about the sources and as not independently checked.
+- replaces: "remains Skyscanner", now "is Skyscanner"; the claim is unchanged.
