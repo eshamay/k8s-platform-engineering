@@ -655,3 +655,10 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - pages: findings/the-stock-flux-source-controller-keeps-artifacts-in-an-emptydir-with-one-minute-retention-so-a-restart-rebuilds-them, examples/flux-controllers-expose-worker-concurrency-and-helm-cache-size-as-tuning-knobs
 - rationale: The finding now states the vertical scaling page's persistent-volume recommendation with its two digest sources; the example links to the finding.
 - replaces: "no document was read on persistent alternatives such as a PVC" and "Treat the restart behavior as likely and not confirmed", replaced by the persistent-volume recommendation; the /data-to-emptyDir mapping stays labeled as inference.
+
+## [2026-12-10] repair | Remove history wording from the Flux Kustomization finalizer finding
+- todo: t-20261126-d614
+- pages: findings/flux-kustomization-uses-finalizers-fluxcd-io-and-removes-it-even-when-waitfortermination-times-out
+- rationale: Removed history wording about earlier pages and research-process phrasing; behavior and evidence scope kept.
+- replaces: "This corrects a reading in earlier pages that ..." rewritten as a direct statement of the bounded wait.
+- replaces: "were read, on 2026-11-26" and "was not read" research-process phrasing in Evidence limits, rewritten as scope statements.

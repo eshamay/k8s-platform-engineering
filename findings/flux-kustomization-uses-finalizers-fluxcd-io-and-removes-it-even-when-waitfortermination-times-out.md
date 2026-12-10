@@ -24,11 +24,11 @@ On deletion, the controller prunes the inventory only if its decision function s
 
 With `WaitForTermination`, the controller waits for the deleted objects to terminate, polling every 2 seconds up to the Kustomization's own timeout, which is `.spec.timeout`. If the wait fails, the controller logs an error and emits an event, and the finalizer is still removed. If the impersonated service account no longer exists, the controller logs the stale objects and also continues to remove the finalizer. The wait covers the children's own finalizers through the garbage collector, but a timeout does not block the Kustomization from being deleted. [[sources/research-gap-m1-finalizers]]
 
-This corrects a reading in earlier pages that Flux's own finalizer waits on every finalizer its children carry without limit. The wait is bounded by the timeout, and children that are still terminating afterward are left to their own finalizers.
+Flux's own finalizer does not wait without limit on every finalizer its children carry. The wait is bounded by the timeout, and children that are still terminating afterward are left to their own finalizers.
 
 ## Evidence limits
 
-Only the v1 API type and the controller on the main branch were read, on 2026-11-26. How the older beta API versions behaved was not read. Flux deletes by inventory entries recorded in status and does not use owner references in the code that was read. [[sources/research-gap-m1-finalizers]]
+The evidence covers the v1 API type and the controller on the main branch. Behavior of the older beta API versions is not documented in the sources. Flux deletes by inventory entries recorded in status and does not use owner references in the code covered. [[sources/research-gap-m1-finalizers]]
 
 ## Related
 

@@ -60,7 +60,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#cite-the-source-of-the-faq-advice-for-argo-cd-users-on-the-kro-owner-reference-finding](#cite-the-source-of-the-faq-advice-for-argo-cd-users-on-the-kro-owner-reference-finding--status-open) — open
 - [#move-the-argo-cd-integration-claim-into-the-eks-kro-overview-finding](#move-the-argo-cd-integration-claim-into-the-eks-kro-overview-finding--status-open) — open
 - [#separate-the-ack-and-kro-ten-hour-figures-on-the-cost-of-constant-reconciliation-page](#separate-the-ack-and-kro-ten-hour-figures-on-the-cost-of-constant-reconciliation-page--status-open) — open
-- [#remove-history-wording-from-the-flux-kustomization-finalizer-finding](#remove-history-wording-from-the-flux-kustomization-finalizer-finding--status-open) — open
 - [#remove-history-wording-from-the-force-conflicts-strip-or-adopt-decision](#remove-history-wording-from-the-force-conflicts-strip-or-adopt-decision--status-open) — open
 - [#describe-evidence-and-not-research-passes-in-the-o3-pass-flux-postmortem-finding](#describe-evidence-and-not-research-passes-in-the-o3-pass-flux-postmortem-finding--status-open) — open
 - [#remove-self-referential-phrasing-from-the-skyscanner-outage-example](#remove-self-referential-phrasing-from-the-skyscanner-outage-example--status-open) — open
@@ -458,14 +457,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **Acceptance:** The page distinguishes the two mechanisms and links the resync finding.
 - **Drafted by:** agent on 2026-11-26
 
-## Remove history wording from the Flux Kustomization finalizer finding — status: open
-
-- **Id:** t-20261126-d614
-- **What:** Repair [[findings/flux-kustomization-uses-finalizers-fluxcd-io-and-removes-it-even-when-waitfortermination-times-out]]. The page contains history-of-the-research language such as now read and an earlier version of this document.
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/products/flux-ramp-up]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** The page states the finalizer behavior without history wording.
-- **Drafted by:** agent on 2026-11-26
-
 ## Remove history wording from the force-conflicts, strip or adopt decision — status: open
 
 - **Id:** t-20261126-402c
@@ -761,6 +752,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The related findings state the persistent-volume recommendation and its source.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. [[findings/the-stock-flux-source-controller-keeps-artifacts-in-an-emptydir-with-one-minute-retention-so-a-restart-rebuilds-them]] now states the vertical scaling page's persistent-volume recommendation with its sources, and [[examples/flux-controllers-expose-worker-concurrency-and-helm-cache-size-as-tuning-knobs]] links to it.
+- **Done by:** agent on 2026-12-10
+
+## Remove history wording from the Flux Kustomization finalizer finding — status: done (2026-12-10)
+
+- **Id:** t-20261126-d614
+- **What:** Repair [[findings/flux-kustomization-uses-finalizers-fluxcd-io-and-removes-it-even-when-waitfortermination-times-out]]. The page contains history-of-the-research language such as now read and an earlier version of this document.
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/products/flux-ramp-up]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** The page states the finalizer behavior without history wording.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. Reworded the history phrasing in [[findings/flux-kustomization-uses-finalizers-fluxcd-io-and-removes-it-even-when-waitfortermination-times-out]] into direct statements of the finalizer behavior and the evidence scope. Left over for the orchestrator: [[entities/flux/flux-deletion]] carries "(correction recorded 2026-11-26)" for the same fact.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped
