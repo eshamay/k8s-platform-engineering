@@ -815,3 +815,12 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - replaces: "Correction 2026-11-26:" lead-in in the cache-backed client section, with a note that the v0.25.0 and PR 3473 dates are unreconciled.
 - replaces: the "Update from the Flux and Kubernetes recheck" section, its StatefulSet counter and MonitorInformerStaleness facts now sit in the v1.36 section.
 - replaces: the "Update from the o9 dossier" section, its HPA gate and absent monitor facts now sit in the v1.36 section.
+
+## [2026-12-10] repair | Reconcile the KEP 5647 flag-layout finding with its correction note
+- todo: t-20261126-58d1
+- pages: findings/kep-5647-lists-a-different-gate-shape-from-the-shipped-code-and-monitorinformerstaleness-is-not-found-in-kubernetes-source
+- rationale: Open with the confirmed absence of MonitorInformerStaleness and BookmarkFunc and fold the trailing update into the body; alias corrected to match.
+- replaces: the Observation lead, which dropped the "(read 2026-11-26)" process wording and now opens with the confirmed result.
+- replaces: the "unverified" sentence, the limited-search note and the "Correction note 2026-11-26" wording in "What is not found in code", replaced by the confirmed absence.
+- replaces: the "Update from the o9 dossier" section, folded into "What is not found in code".
+- replaces: frontmatter alias "MonitorInformerStaleness unverified", now "MonitorInformerStaleness absent from released source".

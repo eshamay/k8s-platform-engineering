@@ -29,7 +29,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#add-the-speaker-s-account-of-kcp-workspaces-to-the-part-1-kcp-passage](#add-the-speakers-account-of-kcp-workspaces-to-the-part-1-kcp-passage--status-open) — open
 
 - [#update-the-pitfalls-dossier-finding-that-predates-the-primary-incident-pages](#update-the-pitfalls-dossier-finding-that-predates-the-primary-incident-pages--status-open) — open
-- [#reconcile-the-kep-5647-flag-layout-finding-with-its-correction-note](#reconcile-the-kep-5647-flag-layout-finding-with-its-correction-note--status-open) — open
 - [#remove-research-process-wording-from-the-universal-control-plane-concept-and-the-evidence-dispositions-finding](#remove-research-process-wording-from-the-universal-control-plane-concept-and-the-evidence-dispositions-finding--status-open) — open
 - [#narrow-or-archive-the-single-blog-radius-finding](#narrow-or-archive-the-single-blog-radius-finding--status-open) — open
 - [#consolidate-the-forced-finalizer-removal-finding](#consolidate-the-forced-finalizer-removal-finding--status-open) — open
@@ -186,14 +185,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **What:** Repair [[findings/the-pitfalls-dossier-rests-on-index-summaries-an-older-crossplane-version-and-few-primary-incident-reports]]. The page says Skyscanner, Reddit, Spotify and Jetstack appear only as k8s.af index summaries and that the Flux blog is the only 2026 primary source. The wiki now holds primary-source pages for Skyscanner, Reddit, Spotify, Jetstack, Neon and OpenAI, so the page is stale.
 - **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-1-core-architectural-principles]] against the wiki, and the outputs draw on these pages.
 - **Acceptance:** The page is updated to match the primary-source pages, or marked superseded with a successor.
-- **Drafted by:** agent on 2026-11-26
-
-## Reconcile the KEP 5647 flag-layout finding with its correction note — status: open
-
-- **Id:** t-20261126-58d1
-- **What:** Repair [[findings/kep-5647-lists-a-different-gate-shape-from-the-shipped-code-and-monitorinformerstaleness-is-not-found-in-kubernetes-source]]. The body says whether MonitorInformerStaleness and BookmarkFunc exist at v1.36.0 is unverified, and a later correction note says they are confirmed absent. The opening text does not match the correction.
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-1-core-architectural-principles]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** The opening text states the confirmed result.
 - **Drafted by:** agent on 2026-11-26
 
 ## Remove research-process wording from the universal-control-plane concept and the evidence dispositions finding — status: open
@@ -784,6 +775,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The page reads as one consistent statement with no stacked correction sections.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. [[findings/stale-cache-and-double-action]] now states the v1.36 staleness work, the StatefulSet counter caveat, the absent monitor gate and the v0.25.0 opt-in client in one place, with the stacked correction and update sections removed. The wiki still has an unreconciled date gap between the v0.25.0 release (2026-09-03) and design PR 3473 (2026-10-05); the page says so, and the example page's title still says no release is confirmed.
+- **Done by:** agent on 2026-12-10
+
+## Reconcile the KEP 5647 flag-layout finding with its correction note — status: done (2026-12-10)
+
+- **Id:** t-20261126-58d1
+- **What:** Repair [[findings/kep-5647-lists-a-different-gate-shape-from-the-shipped-code-and-monitorinformerstaleness-is-not-found-in-kubernetes-source]]. The body says whether MonitorInformerStaleness and BookmarkFunc exist at v1.36.0 is unverified, and a later correction note says they are confirmed absent. The opening text does not match the correction.
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-1-core-architectural-principles]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** The opening text states the confirmed result.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. [[findings/kep-5647-lists-a-different-gate-shape-from-the-shipped-code-and-monitorinformerstaleness-is-not-found-in-kubernetes-source]] now opens with the confirmed result that `MonitorInformerStaleness` and `BookmarkFunc` are absent from released source, the trailing update section is folded into the body, and the stale "unverified" alias is replaced.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped
