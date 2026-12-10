@@ -3,11 +3,14 @@ title: Cluster API KubeadmControlPlane remediation must preserve etcd quorum and
 type: example
 status: active
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-10
 sources:
   - id: research-gap-g3-argocd-capi
     hash: c3d485fa58ae
     ingested: 2026-11-26
+  - id: cluster-api-v1-15-0-release
+    hash: 864fd109904e
+    ingested: 2026-12-10
 aliases: []
 tags: [cluster-api, kubeadm-control-plane, remediation, etcd, quorum]
 ---
@@ -16,7 +19,7 @@ tags: [cluster-api, kubeadm-control-plane, remediation, etcd, quorum]
 
 ## Scenario
 
-A control plane machine in a Cluster API cluster fails its health check. Replacing a worker is routine, but replacing a control plane machine risks losing etcd quorum, so KubeadmControlPlane (KCP) remediation follows stricter rules than worker remediation. The rules come from the user guide at tag v1.15.0-rc.0. [[sources/research-gap-g3-argocd-capi]]
+A control plane machine in a Cluster API cluster fails its health check. Replacing a worker is routine, but replacing a control plane machine risks losing etcd quorum, so KubeadmControlPlane (KCP) remediation follows stricter rules than worker remediation. The rules come from the user guide at tag v1.15.0-rc.0, and the guide at the v1.15.0 final tag carries the same rules. [[sources/research-gap-g3-argocd-capi]]
 
 ## How it works
 

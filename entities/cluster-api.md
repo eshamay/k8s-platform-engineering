@@ -3,7 +3,7 @@ title: Cluster API
 type: entity
 status: active
 created: 2026-11-25
-updated: 2026-11-26
+updated: 2026-12-10
 sources:
   - id: bex-co-kro-radar-post
     hash: 748c0bc7495e
@@ -19,9 +19,6 @@ sources:
     ingested: 2026-11-25
   - id: research-declarative-vs-imperative
     hash: 570767ba4095
-    ingested: 2026-11-25
-  - id: research-level-triggered-vs-edge-triggered
-    hash: 27a34aa0de59
     ingested: 2026-11-25
   - id: research-gap-g3-reconcile-defaults
     hash: b7be7201239c
@@ -65,6 +62,9 @@ sources:
   - id: research-gap-o4-config-connector-ack
     hash: c0d708f1d445
     ingested: 2026-11-26
+  - id: cluster-api-v1-15-0-release
+    hash: 864fd109904e
+    ingested: 2026-12-10
 aliases: [CAPI]
 tags: [tool, provider, cluster-lifecycle]
 ---
@@ -131,7 +131,7 @@ Cluster API replaced its custom condition model (a mandatory all-summarizing `Re
 
 ## ClusterClass as the composite pattern for clusters
 
-ClusterClass is a reusable class plus a small `topology` on a Cluster that a controller expands into machine and infrastructure objects. It is described as "a powerful abstraction implemented on top of existing interfaces" and gated by `ClusterTopology`. The page read labels the feature experimental or alpha. Correction 2026-11-26: the label is out of date for the v1.15 release candidate, where `ClusterTopology` is Beta and on by default (see below). [[sources/research-composite-resource]] See [[examples/cluster-api-clusterclass-expands-a-small-topology-into-many-machine-and-infrastructure-objects]] and [[concepts/composite-resource]].
+ClusterClass is a reusable class plus a small `topology` on a Cluster that a controller expands into machine and infrastructure objects. It is described as "a powerful abstraction implemented on top of existing interfaces" and gated by `ClusterTopology`. The page read labels the feature experimental or alpha. Correction: the label is out of date from v1.15, where `ClusterTopology` is Beta and on by default (see below). [[sources/research-composite-resource]] See [[examples/cluster-api-clusterclass-expands-a-small-topology-into-many-machine-and-infrastructure-objects]] and [[concepts/composite-resource]].
 
 ## ClusterClass status in the Compositions dossier
 
@@ -151,15 +151,15 @@ The core controller flag `--sync-period` defaults to 10 minutes and is described
 
 ## MachineHealthCheck in the v1beta2 API
 
-The v1beta2 API (introduced in v1.11.0, 2025-08-19) moves the checks under `spec.checks` and replaces `maxUnhealthy` and `unhealthyRange` with `remediation.triggerIf.unhealthyLessThanOrEqualTo` and `unhealthyInRange`, which takes precedence when both are set. Percentages round down. The default threshold is 100 percent, so the short-circuit is off until set. External remediation uses `remediation.templateRef`, and v1.15 adds CEL `checks.unhealthyExpressions` (OR-combined, at most 10). Only Machines owned by a MachineSet, MachineDeployment, or KubeadmControlPlane are covered. KubeadmControlPlane remediation must preserve etcd quorum and has `maxRetry` (unset means retry forever), `retryPeriodSeconds`, and `minHealthyPeriodSeconds` (default 3600). With ClusterClass the checks come from the class and direct edits are overridden. v1.15.0 final was not released on 2026-11-26, so the v1.15 items are pre-release. See [[examples/cluster-api-v1beta2-machine-health-check-short-circuits-remediation-and-hands-off-to-external-controllers]], [[examples/cluster-api-kubeadm-control-plane-remediation-must-preserve-etcd-quorum-and-has-its-own-retry-controls]], [[findings/the-cluster-api-machine-health-check-short-circuit-is-off-by-default-so-remediation-is-unbounded-until-a-threshold-is-set]], [[findings/a-non-working-kubelet-on-the-etcd-leader-blocks-cluster-api-control-plane-remediation]], [[findings/cluster-api-v1beta1-maxunhealthy-and-unhealthyrange-are-deprecated-and-older-material-uses-the-old-names]], and [[sources/research-gap-g3-argocd-capi]].
+The v1beta2 API (introduced in v1.11.0, 2025-08-19) moves the checks under `spec.checks` and replaces `maxUnhealthy` and `unhealthyRange` with `remediation.triggerIf.unhealthyLessThanOrEqualTo` and `unhealthyInRange`, which takes precedence when both are set. Percentages round down. The default threshold is 100 percent, so the short-circuit is off until set. External remediation uses `remediation.templateRef`, and v1.15.0 adds CEL `checks.unhealthyExpressions` (OR-combined, at most 10). Only Machines owned by a MachineSet, MachineDeployment, or KubeadmControlPlane are covered. KubeadmControlPlane remediation must preserve etcd quorum and has `maxRetry` (unset means retry forever), `retryPeriodSeconds`, and `minHealthyPeriodSeconds` (default 3600). With ClusterClass the checks come from the class and direct edits are overridden. The default and the field names were rechecked at the v1.15.0 final tag (published 2026-12-08). See [[examples/cluster-api-v1beta2-machine-health-check-short-circuits-remediation-and-hands-off-to-external-controllers]], [[examples/cluster-api-kubeadm-control-plane-remediation-must-preserve-etcd-quorum-and-has-its-own-retry-controls]], [[findings/the-cluster-api-machine-health-check-short-circuit-is-off-by-default-so-remediation-is-unbounded-until-a-threshold-is-set]], [[findings/a-non-working-kubelet-on-the-etcd-leader-blocks-cluster-api-control-plane-remediation]], [[findings/cluster-api-v1beta1-maxunhealthy-and-unhealthyrange-are-deprecated-and-older-material-uses-the-old-names]], and [[sources/research-gap-g3-argocd-capi]].
 
 ## Ready and Available in v1beta2
 
 The proposal "Improving status in CAPI resources" drops `Ready` from higher-level objects such as Cluster, MachineDeployment, and control planes and adds `Available`, modelled on Deployments. Machine keeps both `Available` and `Ready`, and Machine `Ready` now means the machine can host workloads. Cluster `Available` requires RemoteConnectionProbe, InfrastructureReady, ControlPlaneAvailable, WorkersAvailable, and TopologyReconciled, plus anything in `spec.availabilityGates`. v1beta1 removal is tentatively April 2027. No Cluster API or Flux page gives a general rule for generic tools. See [[findings/the-flux-cel-cheatsheet-keys-cluster-api-health-on-ready-and-shows-no-v1beta2-available-variant]] and [[sources/research-gap-g3-argocd-capi]].
 
-## ClusterClass maturity at v1.15.0-rc.0
+## ClusterClass maturity at v1.15.0
 
-The `ClusterTopology` gate is Beta and enabled by default as of v1.15.0-rc.0 (2026-11-24), while the v1.14.4 docs still say alpha. The original proposal (2021-05-26) frames ClusterClass as a collection of template references and the Cluster as "a single control point" for version, worker pools, labels, and replicas, with continuous reconciliation, and its frontmatter still says `provisional`. Beta is not GA, and v1.15.0 final had not shipped. See [[examples/cluster-api-v1-15-0-rc-0-promotes-clustertopology-to-beta-and-adds-cel-health-check-rules]], [[findings/cluster-api-clusterclass-maturity-labels-disagree-across-doc-versions-and-the-original-proposal-still-says-provisional]], and [[sources/research-gap-g3-argocd-capi]].
+The `ClusterTopology` gate is Beta and enabled by default as of v1.15.0-rc.0 (2026-11-24) and in the final v1.15.0 release (2026-12-08), while the v1.14.4 docs still say alpha. The original proposal (2021-05-26) frames ClusterClass as a collection of template references and the Cluster as "a single control point" for version, worker pools, labels, and replicas, with continuous reconciliation, and its frontmatter still says `provisional`. Beta is not GA. See [[findings/cluster-api-v1-15-0-shipped-on-2026-12-08-with-clustertopology-at-beta-and-the-mhc-short-circuit-still-off-by-default]], [[examples/cluster-api-v1-15-0-rc-0-promotes-clustertopology-to-beta-and-adds-cel-health-check-rules]], [[findings/cluster-api-clusterclass-maturity-labels-disagree-across-doc-versions-and-the-original-proposal-still-says-provisional]], and [[sources/research-gap-g3-argocd-capi]].
 
 ## Incident from the GitOps incidents dossier
 
@@ -180,7 +180,7 @@ The 2026-11-26 dossier found release-note breaking changes and a webhook-availab
 
 ## Release status and recheck on 2026-11-26
 
-A later pass found that v1.15.0 final does not exist: the newest tag is v1.15.0-rc.0 (2026-11-24, prerelease) and the newest stable release is v1.14.4 (2026-11-03). On v1.15.0-rc.0 and on `main` the v1beta2 MachineHealthCheck fields (`unhealthyExpressions`, `remediation.templateRef`, `remediation.triggerIf.unhealthyLessThanOrEqualTo`, `unhealthyInRange`) and the Beta `ClusterTopology` gate agree, and a new Alpha gate `ClusterTopologyWorkerVersionPinning` requires `ClusterTopology`. Nothing read says ClusterClass is GA. The v1beta2 Cluster type defines an `Available` condition constant and no `Ready` constant. See [[findings/cluster-api-v1-15-0-final-was-not-released-on-2026-11-26-so-every-v1-15-statement-is-a-release-candidate-claim]], [[findings/kstatus-treats-an-unknown-kind-without-a-ready-condition-as-always-reconciled]], and [[sources/research-gap-b1-recheck-capi-argocd]].
+Cluster API v1.15.0 was published on 2026-12-08 and is not a prerelease. On 2026-11-26 the newest tag was v1.15.0-rc.0 (2026-11-24) and the newest stable release was v1.14.4 (2026-11-03). On v1.15.0-rc.0, on `main` and at the v1.15.0 tag the v1beta2 MachineHealthCheck fields (`unhealthyExpressions`, `remediation.templateRef`, `remediation.triggerIf.unhealthyLessThanOrEqualTo`, `unhealthyInRange`) and the Beta `ClusterTopology` gate agree, and an Alpha gate `ClusterTopologyWorkerVersionPinning` requires `ClusterTopology`. Nothing read says ClusterClass is GA. The v1beta2 Cluster type defines an `Available` condition constant and no `Ready` constant. See [[findings/cluster-api-v1-15-0-shipped-on-2026-12-08-with-clustertopology-at-beta-and-the-mhc-short-circuit-still-off-by-default]], [[sources/cluster-api-v1-15-0-release]], [[findings/kstatus-treats-an-unknown-kind-without-a-ready-condition-as-always-reconciled]], and [[sources/research-gap-b1-recheck-capi-argocd]].
 
 ## Adoption and orphaning
 
@@ -204,7 +204,7 @@ The provider best-practices page says not to use a derived infrastructure name a
 
 ## Release and troubleshooting evidence (o4 dossier)
 
-Cluster API v1.15.0-rc.0 (2026-11-24, a pre-release) lists two breaking changes and says v1beta1 is on track to be unserved in v1.16, and the troubleshooting page documents infinite reconcile with co-authored slices and server-side apply failing to remove list items after atomic-to-map transitions, see [[findings/cluster-api-co-authored-list-slices-can-reconcile-forever-and-server-side-apply-can-fail-to-remove-list-items]] and [[findings/cluster-api-v1-15-0-final-was-not-released-on-2026-11-26-so-every-v1-15-statement-is-a-release-candidate-claim]]. No named-organization postmortem was found. [[sources/research-gap-o4-config-connector-ack]]
+Cluster API v1.15.0-rc.0 (2026-11-24) and the final v1.15.0 (2026-12-08) list two breaking changes and says v1beta1 is on track to be unserved in v1.16, and the troubleshooting page documents infinite reconcile with co-authored slices and server-side apply failing to remove list items after atomic-to-map transitions, see [[findings/cluster-api-co-authored-list-slices-can-reconcile-forever-and-server-side-apply-can-fail-to-remove-list-items]] and [[findings/cluster-api-v1-15-0-shipped-on-2026-12-08-with-clustertopology-at-beta-and-the-mhc-short-circuit-still-off-by-default]]. No named-organization postmortem was found. [[sources/research-gap-o4-config-connector-ack]]
 
 ## Cluster API with kro one layer above (bex.co, secondary)
 
@@ -219,6 +219,7 @@ A bex.co post describes a platform as a service built on Cluster API with provid
 - research-finalizers hash:ca11dffc241e ingested:2026-11-25
 - research-gitops-pull-based-delivery hash:335ba8f50b2b ingested:2026-11-25
 - research-landscape hash:d28204a90545 ingested:2026-11-25
+- research-level-triggered-vs-edge-triggered hash:27a34aa0de59 ingested:2026-11-25
 - research-operator-pattern hash:eab72eca2e1b ingested:2026-11-25
 - research-owner-references-and-garbage-collection hash:bd4cc1219f2d ingested:2026-11-25
 - research-provider hash:7e43edcd71be ingested:2026-11-25

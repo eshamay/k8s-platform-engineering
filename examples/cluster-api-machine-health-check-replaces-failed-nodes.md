@@ -3,7 +3,7 @@ title: Cluster API MachineHealthCheck replaces failed nodes
 type: example
 status: active
 created: 2026-11-25
-updated: 2026-11-26
+updated: 2026-12-10
 sources:
   - id: research-self-healing-and-drift-detection
     hash: 98edc2019c6b
@@ -11,6 +11,9 @@ sources:
   - id: research-gap-g3-argocd-capi
     hash: c3d485fa58ae
     ingested: 2026-11-26
+  - id: cluster-api-v1-15-0-release
+    hash: 864fd109904e
+    ingested: 2026-12-10
 aliases: []
 tags: [cluster-api, self-healing, machines, remediation]
 ---
@@ -31,4 +34,4 @@ This is self-healing at the machine layer, where "drift" is a node that is no lo
 
 ## Current behavior in v1beta2
 
-The v1beta2 MachineHealthCheck (v1.11.0 onward) names the brake `remediation.triggerIf.unhealthyLessThanOrEqualTo`, with `unhealthyInRange` taking precedence, and the brake is off by default. It adds `remediation.templateRef` for external remediation and, in v1.15.0-rc.0, CEL `unhealthyExpressions`. See [[examples/cluster-api-v1beta2-machine-health-check-short-circuits-remediation-and-hands-off-to-external-controllers]], [[findings/the-cluster-api-machine-health-check-short-circuit-is-off-by-default-so-remediation-is-unbounded-until-a-threshold-is-set]], and [[sources/research-gap-g3-argocd-capi]].
+The v1beta2 MachineHealthCheck (v1.11.0 onward) names the brake `remediation.triggerIf.unhealthyLessThanOrEqualTo`, with `unhealthyInRange` taking precedence, and the brake is off by default. It adds `remediation.templateRef` for external remediation and, from v1.15.0, CEL `unhealthyExpressions`. See [[examples/cluster-api-v1beta2-machine-health-check-short-circuits-remediation-and-hands-off-to-external-controllers]], [[findings/the-cluster-api-machine-health-check-short-circuit-is-off-by-default-so-remediation-is-unbounded-until-a-threshold-is-set]], and [[sources/research-gap-g3-argocd-capi]].

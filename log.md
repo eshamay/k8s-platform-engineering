@@ -523,3 +523,24 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - fact conflicts: none
 - gaps drafted: none; evidence noted on g-20261125-acc1
 - rationale: first named Argo CD-to-Flux account, from todo t-20261126-5312; claims dated 2021 because both tools have changed
+
+## [2026-12-10] ingest | Cluster API v1.15.0 release notes (final, 2026-12-08)
+- source: Cluster API v1.15.0 release notes, https://github.com/kubernetes-sigs/cluster-api/releases/tag/v1.15.0 (published 2026-12-08, not a prerelease)
+- raw: raw/cluster-api-v1-15-0-release (sha256: 864fd109904e)
+- pages touched: findings/cluster-api-v1-15-0-final-was-not-released-on-2026-11-26-so-every-v1-15-statement-is-a-release-candidate-claim (superseded), findings/the-cluster-api-machine-health-check-short-circuit-is-off-by-default-so-remediation-is-unbounded-until-a-threshold-is-set, findings/cluster-api-clusterclass-maturity-labels-disagree-across-doc-versions-and-the-original-proposal-still-says-provisional, findings/cluster-api-v1-14-0-lists-four-breaking-changes-and-schedules-v1beta1-and-docker-removals, findings/a-non-working-kubelet-on-the-etcd-leader-blocks-cluster-api-control-plane-remediation, examples/cluster-api-v1-15-0-rc-0-promotes-clustertopology-to-beta-and-adds-cel-health-check-rules, examples/cluster-api-v1beta2-machine-health-check-short-circuits-remediation-and-hands-off-to-external-controllers, examples/cluster-api-clusterclass-expands-a-small-topology-into-many-machine-and-infrastructure-objects, examples/cluster-api-machine-health-check-replaces-failed-nodes, examples/cluster-api-kubeadm-control-plane-remediation-must-preserve-etcd-quorum-and-has-its-own-retry-controls, entities/cluster-api
+- new pages: sources/cluster-api-v1-15-0-release, findings/cluster-api-v1-15-0-shipped-on-2026-12-08-with-clustertopology-at-beta-and-the-mhc-short-circuit-still-off-by-default
+- contradictions raised: 0
+- fact conflicts: none
+- gaps drafted: none
+- rationale: v1.15.0 final shipped, so the release-candidate finding is marked superseded by a new finding instead of rewritten. The MachineHealthCheck short-circuit default (100 percent, off by default) and the Beta ClusterTopology gate were rechecked at the v1.15.0 tag with read-only gh api on the types file, the user guide and pkg/features/features.go, and both hold. A search of outputs/ found no release-candidate or feature-gate wording, so one confirmation todo was added.
+
+## [2026-12-10] ingest | Cluster API v1.15.0 release notes (final, 2026-12-08), replaced text
+- source: Cluster API v1.15.0 release notes, https://github.com/kubernetes-sigs/cluster-api/releases/tag/v1.15.0
+- raw: raw/cluster-api-v1-15-0-release (sha256: 864fd109904e)
+- pages touched: entities/cluster-api
+- new pages: none
+- contradictions raised: 0
+- fact conflicts: none
+- gaps drafted: none
+- rationale: continuation of the entry above, recording the reworded unit.
+- replaces: entities/cluster-api.md section "Release status and recheck on 2026-11-26" said v1.15.0 final does not exist and named v1.14.4 as the newest stable release. The new text says v1.15.0 was published on 2026-12-08 and keeps the rc.0, `main` and tag agreement on the MachineHealthCheck fields and the Beta `ClusterTopology` gate. Reason: v1.15.0 shipped.

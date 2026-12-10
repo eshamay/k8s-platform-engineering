@@ -3,11 +3,14 @@ title: A non-working kubelet on the etcd leader blocks Cluster API control plane
 type: finding
 status: active
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-10
 sources:
   - id: research-gap-g3-argocd-capi
     hash: c3d485fa58ae
     ingested: 2026-11-26
+  - id: cluster-api-v1-15-0-release
+    hash: 864fd109904e
+    ingested: 2026-12-10
 aliases: []
 tags: [pitfall, cluster-api, kubeadm-control-plane, etcd, remediation]
 ---
@@ -28,4 +31,4 @@ Know the manual procedure before an incident. Alerting on a stalled control plan
 
 ## Caveat
 
-The finding is stated in the guide at a release candidate tag. The dossier did not read issue 8465 itself.
+The finding is stated in the guide at tag v1.15.0-rc.0, and the guide at the v1.15.0 final tag carries the same text ([[sources/cluster-api-v1-15-0-release]]). The dossier did not read issue 8465 itself.

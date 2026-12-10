@@ -201,6 +201,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[sources/crossplane-package-revision-types]] — package and revision spec and status fields, defaults and doc comments at commit 179431d8eb1c (draft)
 - [[sources/kro-crossplane-eks-idp-lab]] — third-party kro and Crossplane learning lab on EKS: README and manifests (draft)
 - [[sources/giantswarm-argocd-to-flux]] — Giant Swarm blog (2021-11-09): moved from Argo CD to Flux for multi-tenancy; Flux v2 overview (draft)
+- [[sources/cluster-api-v1-15-0-release]] — Cluster API v1.15.0 release notes (final, 2026-12-08): graduations, CEL health checks, KCP remediation changes (draft)
 
 ## Examples
 
@@ -1041,6 +1042,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[findings/an-applicationset-turns-fleet-membership-into-generator-data-and-the-generated-applications-are-ordinary-applications]] — fleet membership as generator data, output is ordinary Applications (draft)
 - [[findings/function-kro-replaces-kro-s-apply-step-with-an-executor-that-emits-crossplane-desired-state]] — which kro features run inside function-kro and which change, with code locators (draft)
 - [[findings/crossplane-package-types-put-activation-and-history-policy-on-the-package-and-desired-state-and-revision-number-on-the-revision]] — activation and history policy on the package, desired state and revision number on the revision; Functions share the specs (draft)
+- [[findings/cluster-api-v1-15-0-shipped-on-2026-12-08-with-clustertopology-at-beta-and-the-mhc-short-circuit-still-off-by-default]] — Cluster API v1.15.0 shipped with ClusterTopology at Beta and the MachineHealthCheck short-circuit still off by default (draft)
 
 ## Methodologies
 

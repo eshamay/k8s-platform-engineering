@@ -91,6 +91,7 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#remove-the-corrects-earlier-statements-section-wording-from-the-crossplane-entity](#remove-the-corrects-earlier-statements-section-wording-from-the-crossplane-entity--status-open) — open
 - [#decide-whether-to-restore-the-flux-five-minute-origin-speculation-in-part-2](#decide-whether-to-restore-the-flux-five-minute-origin-speculation-in-part-2--status-open) — open
 - [#replace-the-unreproducible-flux-adopter-count-in-the-part-1-output](#replace-the-unreproducible-flux-adopter-count-in-the-part-1-output--status-open) — open
+- [#confirm-cluster-api-outputs-paragraphs-carry-no-release-candidate-or-feature-gate-wording-after-v1150-shipped](#confirm-cluster-api-outputs-paragraphs-carry-no-release-candidate-or-feature-gate-wording-after-v1150-shipped--status-open) — open
 
 ## Open
 
@@ -720,6 +721,14 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 
 - **Id:** t-20261210-9d8d
 Repair the paragraph in `outputs/k8s-platform-rampup/part-1-core-architectural-principles.md` that says "Flux's adopters data file lists more than 200 organizations, including Xenit, Sortlist, Tietoevry, Nexxiot, SoulCycle, and Luma Health". The Flux data file `1-flux-v2.yaml` has 127 entries (244 across the Flux, Flagger and legacy files), see [[sources/flux-adopters]] and [[entities/flux/flux-adoption]]. Outputs teach principles and carry no dated counts, so a wording such as "a list of over a hundred self-reported organizations" would fit. The same figure also sits in [[sources/research-flux-deep-dive]] and in gap g-20261125-feca as quoted history, which needs no change.
+- **Drafted by:** agent on 2026-12-10
+
+## Confirm Cluster API outputs paragraphs carry no release-candidate or feature-gate wording after v1.15.0 shipped — status: open
+
+- **Id:** t-20261210-909f
+- **What:** Cluster API v1.15.0 was published on 2026-12-08 ([[sources/cluster-api-v1-15-0-release]]), so the earlier release-candidate framing is repaired in the wiki pages ([[findings/cluster-api-v1-15-0-shipped-on-2026-12-08-with-clustertopology-at-beta-and-the-mhc-short-circuit-still-off-by-default]]). Review the outputs paragraphs that rest on those pages and confirm none carries "release candidate", "pre-release" or feature-gate wording. A search of `outputs/` for "release candidate", "pre-release", "ClusterTopology", "feature gate" and "v1.15" found no such wording on 2026-12-10, so this is a confirmation pass and probably needs no edit. Paragraphs to read: `outputs/k8s-platform-rampup/part-1-core-architectural-principles.md` lines 170, 258 and 390 (MachineHealthCheck and the short-circuit brake, confirmed at v1.15.0 and unchanged); `outputs/k8s-platform-rampup/part-3-controller-and-operator-mechanics.md` line 405 (the same brake); `outputs/k8s-platform-rampup/part-4-platform-abstractions.md` line 330 and `outputs/k8s-platform-rampup/part-5-platform-architecture-principles-and-operating-at-scale.md` line 411 (ClusterClass as the Cluster API abstraction, no maturity label stated).
+- **Why:** The two Cluster API recheck todos asked that outputs be corrected or confirmed against the final release. Outputs never carry versions, so the only possible edit is wording that implies a pre-release or an alpha gate. The sources lists in the output frontmatter still name the earlier dossiers, which is correct for what they cite.
+- **Acceptance:** Each listed paragraph is read and either left unchanged or reworded, and the result is noted here. Do not edit `outputs/` outside the sticki-summarize flow.
 - **Drafted by:** agent on 2026-12-10
 
 ## Done

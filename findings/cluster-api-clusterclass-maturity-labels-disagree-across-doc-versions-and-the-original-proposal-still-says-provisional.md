@@ -3,7 +3,7 @@ title: Cluster API ClusterClass maturity labels disagree across doc versions and
 type: finding
 status: active
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-10
 sources:
   - id: research-gap-g3-argocd-capi
     hash: c3d485fa58ae
@@ -11,6 +11,9 @@ sources:
   - id: research-gap-b1-recheck-capi-argocd
     hash: 8ddfe827b22b
     ingested: 2026-11-26
+  - id: cluster-api-v1-15-0-release
+    hash: 864fd109904e
+    ingested: 2026-12-10
 aliases: []
 tags: [pitfall, cluster-api, clusterclass, maturity, documentation]
 ---
@@ -23,12 +26,16 @@ Three places give three labels. The v1.14.4 docs head the page "Experimental Fea
 
 ## Why it matters
 
-Any statement of ClusterClass maturity needs a release number. The Beta label is a release candidate claim, since v1.15.0 final had not shipped on 2026-11-26, and Beta is not GA. The proposal's frontmatter is a poor guide to maturity because it was not updated as the feature grew.
+Any statement of ClusterClass maturity needs a release number. The Beta label holds in the final v1.15.0 release (published 2026-12-08), and Beta is not GA. The proposal's frontmatter is a poor guide to maturity because it was not updated as the feature grew.
 
 ## Mitigations
 
-Cite the feature-gates table for the release in use, and recheck when v1.15.0 final is out. See [[examples/cluster-api-v1-15-0-rc-0-promotes-clustertopology-to-beta-and-adds-cel-health-check-rules]], [[examples/cluster-api-clusterclass-expands-a-small-topology-into-many-machine-and-infrastructure-objects]], [[findings/crossplane-v2-5-docs-and-source-disagree-on-stage-labels-condition-status-and-group-suffixes]] for a parallel docs-versus-code mismatch, and [[entities/cluster-api]].
+Cite the feature-gates table for the release in use. See [[examples/cluster-api-v1-15-0-rc-0-promotes-clustertopology-to-beta-and-adds-cel-health-check-rules]], [[examples/cluster-api-clusterclass-expands-a-small-topology-into-many-machine-and-infrastructure-objects]], [[findings/crossplane-v2-5-docs-and-source-disagree-on-stage-labels-condition-status-and-group-suffixes]] for a parallel docs-versus-code mismatch, and [[entities/cluster-api]].
 
 ## Recheck on 2026-11-26
 
-The Beta label now holds at both v1.15.0-rc.0 and `main` (`ClusterTopology: {Default: true, PreRelease: featuregate.Beta}`, with code comments "alpha: v0.4" and "beta: v1.15"). It is still the label of a release candidate and a branch, not of a final release, and no source read calls ClusterClass GA. The proposal's `provisional` status line was not re-read in this pass. See [[findings/cluster-api-v1-15-0-final-was-not-released-on-2026-11-26-so-every-v1-15-statement-is-a-release-candidate-claim]] and [[sources/research-gap-b1-recheck-capi-argocd]].
+The Beta label now holds at both v1.15.0-rc.0 and `main` (`ClusterTopology: {Default: true, PreRelease: featuregate.Beta}`, with code comments "alpha: v0.4" and "beta: v1.15"). The proposal's `provisional` status line was not re-read in this pass. See [[sources/research-gap-b1-recheck-capi-argocd]].
+
+## Final release v1.15.0
+
+`pkg/features/features.go` at the v1.15.0 tag registers `ClusterTopology` as `{Default: true, PreRelease: featuregate.Beta}` with the comment "beta: v1.15", and the release notes (published 2026-12-08) list "ClusterTopology to beta and enabled per default (#14398)". The label is now a final-release label, and it is Beta, not GA. No gate at the tag is GA for ClusterClass. See [[findings/cluster-api-v1-15-0-shipped-on-2026-12-08-with-clustertopology-at-beta-and-the-mhc-short-circuit-still-off-by-default]] and [[sources/cluster-api-v1-15-0-release]].

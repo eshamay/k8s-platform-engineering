@@ -3,7 +3,7 @@ title: Cluster API v1beta2 MachineHealthCheck short-circuits remediation and han
 type: example
 status: active
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-10
 sources:
   - id: research-gap-g3-argocd-capi
     hash: c3d485fa58ae
@@ -11,6 +11,9 @@ sources:
   - id: research-gap-b1-recheck-capi-argocd
     hash: 8ddfe827b22b
     ingested: 2026-11-26
+  - id: cluster-api-v1-15-0-release
+    hash: 864fd109904e
+    ingested: 2026-12-10
 aliases: []
 tags: [cluster-api, machinehealthcheck, remediation, v1beta2, self-healing]
 ---
@@ -19,7 +22,7 @@ tags: [cluster-api, machinehealthcheck, remediation, v1beta2, self-healing]
 
 ## Scenario
 
-A platform team runs workload clusters through [[entities/cluster-api]] and wants unhealthy machines replaced automatically, without replacing a large share of a fleet during a wider problem. The current API for this is the v1beta2 MachineHealthCheck, which shipped in Cluster API v1.11.0 on 2025-08-19. The details below come from the user guide and Go types at tag v1.15.0-rc.0, so anything marked v1.15 is a pre-release claim. [[sources/research-gap-g3-argocd-capi]]
+A platform team runs workload clusters through [[entities/cluster-api]] and wants unhealthy machines replaced automatically, without replacing a large share of a fleet during a wider problem. The current API for this is the v1beta2 MachineHealthCheck, which shipped in Cluster API v1.11.0 on 2025-08-19. The details below come from the user guide and Go types at tag v1.15.0-rc.0, rechecked at the v1.15.0 final tag (published 2026-12-08). [[sources/research-gap-g3-argocd-capi]]
 
 ## How it works
 
@@ -35,4 +38,4 @@ The self-healing loop at the machine layer has a brake, an escape hatch to exter
 
 ## Recheck on 2026-11-26
 
-The field names `unhealthyExpressions` (at most 10 items), `remediation.templateRef`, and `remediation.triggerIf.unhealthyLessThanOrEqualTo`, and the precedence of `unhealthyInRange`, were re-read at v1.15.0-rc.0 and on `main` and are unchanged. `DefaultNodeStartupTimeoutSeconds = 600` was also seen. The 100 percent default, the rounding rule, and the KubeadmControlPlane retry fields were not re-read. v1.15.0 final is still unreleased, see [[findings/cluster-api-v1-15-0-final-was-not-released-on-2026-11-26-so-every-v1-15-statement-is-a-release-candidate-claim]] and [[sources/research-gap-b1-recheck-capi-argocd]].
+The field names `unhealthyExpressions` (at most 10 items), `remediation.templateRef`, and `remediation.triggerIf.unhealthyLessThanOrEqualTo`, and the precedence of `unhealthyInRange`, were re-read at v1.15.0-rc.0 and on `main` and are unchanged. `DefaultNodeStartupTimeoutSeconds = 600` was also seen. The 100 percent default, the rounding rule, and the KubeadmControlPlane retry fields were not re-read in that pass. They were read at the v1.15.0 final tag in the user guide and the v1beta2 types file, which still say the default is 100 percent and the short-circuit is off by default. See [[findings/cluster-api-v1-15-0-shipped-on-2026-12-08-with-clustertopology-at-beta-and-the-mhc-short-circuit-still-off-by-default]], [[sources/cluster-api-v1-15-0-release]] and [[sources/research-gap-b1-recheck-capi-argocd]].
