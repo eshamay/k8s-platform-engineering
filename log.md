@@ -288,3 +288,13 @@ One-time hub pass (sticki-wiki 1.13.0, owner decision OD-17a), reviewed by the o
 - Froze the three review findings: `findings/outputs-review-2026-11-26`, `findings/other-tool-coverage-pass-gap-dispositions`, `findings/mechanics-and-accuracy-pass-gap-dispositions`.
 - Moved sources over the cap of 20 into the generated Sources tail: `entities/ack` (8), `entities/cluster-api` (13).
 - This op: seven passages pointed "above" or "below" at a section the split moved to another page; each now links the facet section. Replaces, word for word: "see the o9 section below" (entities/config-connector); "are covered in the sections below from the composite resources dossier" and "are covered in the released-version section below" (entities/kro); "see the v2.5 verification section below" (entities/crossplane/crossplane-reconciliation); "section above says" (entities/config-connector/config-connector-reconciliation); "see the released-version section below" (entities/kro/kro-controller); "what the correction section above already recorded" (entities/kro/kro-releases-and-adoption).
+
+## [2026-12-09] migrate | events-2: event journal converted to schema 2
+- migration: events-2 (schema-2 journal)
+- lines converted: 83 (dialect 0 0, 1 without the 1.11.0 fields 83, 1 with them 0)
+- seq_dup lines: 48 (seq 47)
+- seq gaps kept: none
+- old sha256: 1e133f4e24f559773bd3ed893287b2da499cb13f3578a79a0678aa02cb9458d3
+- new sha256: eab03fa07d076157689c0a16476f3a4941bb04289dc48e585b81588896d63b10
+- (seq, ts, source_id, op) multiset sha256: 1887b53b49108a86b64c970d50c301300745e55c1477945ee3f5544fd5137d52
+- tag: pre-2.0.0-2026-12-09
