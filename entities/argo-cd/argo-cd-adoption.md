@@ -3,7 +3,7 @@ title: "Argo CD: Architecture, pitfalls and adoption"
 type: entity
 status: active
 created: 2026-11-25
-updated: 2026-11-26
+updated: 2026-12-10
 facet_of: "[[entities/argo-cd]]"
 sources:
   - id: research-gitops-pull-based-delivery
@@ -18,6 +18,9 @@ sources:
   - id: research-gap-g1-gitops-drift-incidents
     hash: 0a1a75f3cab5
     ingested: 2026-11-26
+  - id: giantswarm-argocd-to-flux
+    hash: ef2855105a31
+    ingested: 2026-12-10
 ---
 
 # Argo CD: Architecture, pitfalls and adoption
@@ -41,6 +44,9 @@ Argo CD sits in the delivery layer of [[concepts/tooling-landscape]]. The archit
 ## Incidents and adopters from the GitOps incidents dossier
 
 Argo CD's USERS.md lists 452 self-reported organizations ([[examples/the-argo-cd-users-file-lists-452-self-reported-adopters]]), and CNCF documents Subaru's move to Argo CD with Helmfile ([[examples/subaru-adopted-argo-cd-with-helmfile-to-replace-manual-deployment-procedures]]). Reported incidents include a self-heal run that skipped a migration hook ([[examples/argo-cd-self-heal-after-a-deny-sync-window-closed-skipped-the-migration-hook-on-two-of-five-regional-applications]]) and cascading deletes ([[findings/deleting-or-recreating-an-argo-cd-parent-can-cascade-to-everything-it-managed]]). Source: [[sources/research-gap-g1-gitops-drift-incidents]].
+
+
+Giant Swarm, a managed Kubernetes provider, wrote in 2021 that it first used Argo CD for its config management plugin support and later chose Flux because of its multi-tenancy requirements. This is a single, dated, vendor-authored account of leaving Argo CD, and Argo CD has since added multi-tenancy features, so it should not be read as a current limitation. [[examples/giant-swarm-chose-flux-over-argo-cd-in-2021-because-of-its-multi-tenancy-requirements]] [[sources/giantswarm-argocd-to-flux]]
 
 
 ## Skyscanner 2021 outage

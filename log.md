@@ -513,3 +513,13 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - fact conflicts: none
 - gaps drafted: 0 (note added to g-20261125-a9a9)
 - rationale: the manifests wire kro and Crossplane managed resources together (not a composite), so an example page was created; status flows from managed resources into the kro instance.
+
+## [2026-12-10] ingest | Giant Swarm blog: GitOps with Flux (2021 account of choosing Flux over Argo CD)
+- source: https://www.giantswarm.io/blog/gitops-with-flux-giant-swarm (Ross Fairbanks, Giant Swarm, 2021-11-09)
+- raw: raw/giantswarm-argocd-to-flux (sha256: ef2855105a31)
+- pages touched: entities/flux/flux-adoption, entities/argo-cd/argo-cd-adoption, comparisons/flux-versus-argo-cd-isolation-ordering-and-interface-according-to-a-vendor-blog, findings/other-tool-coverage-pass-gap-dispositions
+- new pages: sources/giantswarm-argocd-to-flux, examples/giant-swarm-chose-flux-over-argo-cd-in-2021-because-of-its-multi-tenancy-requirements
+- contradictions raised: none (the post's conclusion and its adoption choice differ on multi-tenancy, noted in prose and dated)
+- fact conflicts: none
+- gaps drafted: none; evidence noted on g-20261125-acc1
+- rationale: first named Argo CD-to-Flux account, from todo t-20261126-5312; claims dated 2021 because both tools have changed

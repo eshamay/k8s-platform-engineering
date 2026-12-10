@@ -27,6 +27,9 @@ sources:
   - id: flux-adopters
     hash: b8607eb07423
     ingested: 2026-12-10
+  - id: giantswarm-argocd-to-flux
+    hash: ef2855105a31
+    ingested: 2026-12-10
 ---
 
 # Flux: Landscape, security and adoption
@@ -42,6 +45,9 @@ Flux issue 2514 (2022) reports replicas dropping to 1 on the first reconciliatio
 ## Adopters page re-read
 
 The Flux website keeps its adopters list as three YAML data files, and on 2026-12-10 `1-flux-v2.yaml` held 127 entries, `2-flagger.yaml` held 36 and `3-flux-v1.yaml` (legacy Flux and Helm Operator, both archived) held 81. The count of 127 is the number of `name:` lines for Flux and the GitOps Toolkit controllers, and it can be reproduced from fluxcd/website at commit 8692e419ef59246141b8b83e7018c104d40eb43b. Each entry has only a name, a URL and a logo, and the page describes the list as "a selection of organisations who self-identified as using any of the Flux projects in production". It shows that an organization listed itself, and says nothing about how, at what scale or for how long it uses Flux. Some entries are vendors and consultancies rather than end users. The list gives no evidence about sharded Flux, and Morgan Stanley lists sharding as future work, see [[examples/morgan-stanley-runs-flux-across-more-than-500-clusters-with-self-service-onboarding]]. [[sources/flux-adopters]] [[sources/research-gap-g1-named-adopters]]
+
+
+Giant Swarm is a named organization that says it moved from Argo CD to Flux. Its 2021-11-09 blog post says it first used Argo CD for its config management plugin support, then adopted Flux for internal use and as a managed service, and that "our multi tenancy requirements make Flux the better choice." The post gives no dates, scale or detail, it is vendor-authored, and it predates later changes to both tools, so it records one organization's 2021 choice and not a current comparison. Giant Swarm also appears in the adopters data file as a vendor entry. [[examples/giant-swarm-chose-flux-over-argo-cd-in-2021-because-of-its-multi-tenancy-requirements]] [[sources/giantswarm-argocd-to-flux]]
 
 ## Secrets, OCI verification, ignore rules, and remote clusters (o1 dossier)
 

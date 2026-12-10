@@ -200,6 +200,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[sources/function-kro-engine]] — function-kro README, fn.go, engine.go and executor source at commit e31601535601 (draft)
 - [[sources/crossplane-package-revision-types]] — package and revision spec and status fields, defaults and doc comments at commit 179431d8eb1c (draft)
 - [[sources/kro-crossplane-eks-idp-lab]] — third-party kro and Crossplane learning lab on EKS: README and manifests (draft)
+- [[sources/giantswarm-argocd-to-flux]] — Giant Swarm blog (2021-11-09): moved from Argo CD to Flux for multi-tenancy; Flux v2 overview (draft)
 
 ## Examples
 
@@ -505,6 +506,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[examples/argo-cd-hook-skip-annotation-works-around-a-stuck-ingress-nginx-admission-job]] — Skip as a workaround (draft)
 - [[examples/an-applicationset-list-generator-fans-one-guestbook-template-out-to-three-clusters]] — List generator guestbook across three clusters (draft)
 - [[examples/kro-resource-graph-composes-crossplane-managed-resources-and-reads-their-status-in-a-third-party-lab]] — kro graph over Crossplane MRs, status flows MR to kro instance (draft)
+- [[examples/giant-swarm-chose-flux-over-argo-cd-in-2021-because-of-its-multi-tenancy-requirements]] — Giant Swarm's dated, vendor-authored Argo CD-to-Flux account (draft)
 
 ## Comparisons
 

@@ -45,6 +45,9 @@ sources:
   - id: crossplane-package-revision-types
     hash: 7badf81a84d8
     ingested: 2026-12-10
+  - id: giantswarm-argocd-to-flux
+    hash: ef2855105a31
+    ingested: 2026-12-10
 aliases: []
 tags: [triage, gap-dispositions, other-tool-coverage-pass, research-dossier]
 ---
@@ -139,7 +142,7 @@ Save the page or a transcript into `raw/` and re-run ingest for the cluster list
 | o1-argocd-flux-gitops | https://github.com/fluxcd/website/blob/main/content/en/flux/components/source/ocirepositories.md | 404; docs live in controller repos. Fetched and ingested from fluxcd/source-controller `docs/spec/v1/ocirepositories.md`, see [[sources/flux-ocirepository-docs]] |
 | o1-argocd-flux-gitops | https://github.com/fluxcd/flux2 (CHANGELOG.md, docs/adopters.md, ADOPTERS.md) | 404 at those paths |
 | o1-argocd-flux-gitops | https://github.com/argoproj/argo-cd/blob/main/docs/user-guide/resource_hooks.md and docs/operator-manual/applicationset.md | 404. The hooks half is resolved: `resource_hooks.md` is now a stub that says the page moved to `docs/user-guide/sync-waves.md`, which holds the hooks text. Fetched and ingested from there, see [[sources/argo-cd-sync-phases-waves-and-hooks]]. The ApplicationSet half is resolved too: `applicationset.md` became the directory `docs/operator-manual/applicationset/`, whose `index.md` and `Generators.md` were fetched and ingested, see [[sources/argo-cd-applicationset-generators]]. The per-generator pages (Cluster, Git, Matrix and the rest) are still not in `raw/` |
-| o1-argocd-flux-gitops | web_search query: Flux vs Argo CD comparison CNCF case study migrated adopter | web_search returned zero results |
+| o1-argocd-flux-gitops | web_search query: Flux vs Argo CD comparison CNCF case study migrated adopter | web_search returned zero results. A follow-up search for Flux-to-Argo CD accounts found no primary, named-organization account; the near-misses were a control-plane.io vendor piece with no named organization, a dev.to opinion piece and a Harness vendor how-to. The one primary account found runs the other way: Giant Swarm's 2021-11-09 blog post on moving from Argo CD to Flux, fetched and ingested, see [[sources/giantswarm-argocd-to-flux]] and [[examples/giant-swarm-chose-flux-over-argo-cd-in-2021-because-of-its-multi-tenancy-requirements]] |
 | o5-kro-ecosystem | https://www.youtube.com/watch?v=-GJgzn3pyvM | KubeCon/kcp talk videos not read; no transcript retrieved (kcp.io links the EU 2024 talk) |
 | o5-kro-ecosystem | https://docs.aws.amazon.com/eks/latest/userguide/kro.html | appeared in search with null content; not scraped this run |
 | o5-kro-ecosystem | https://bex.co/blog/2026/07/29/kro-kube-resource-orchestrator-cncf-radar-adopt | appeared in search with null content; not scraped this run |
