@@ -767,3 +767,8 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - replaces: Observation sentence stating the 0.16 pairing alone, now attributed to the project documentation page and followed by the v0.17.0 pairing.
 - replaces: "The documented pairing for 0.16" sentence in Option 1, scoped to the documentation page with the v0.17.0 pairing added.
 - replaces: Version coupling table cell stating only the 0.16 pairing, extended with the v0.17.0 pairing.
+
+## [2026-12-10] repair | Reconcile the kro drift-issue framing between the kro entity and the immature-abstractions finding
+- todo: t-20261126-aef5
+- pages: findings/immature-abstractions-in-the-control-plane-ecosystem
+- rationale: State the same closure reason (duplicate of issue 323, with fixing commits) as the kro entity subpage and source page.

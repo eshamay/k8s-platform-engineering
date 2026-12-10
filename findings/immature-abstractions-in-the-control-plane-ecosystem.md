@@ -37,7 +37,7 @@ Maturity labels such as 0.10.0 may have changed since the dossier was written. S
 
 ## Drift handling has matured recently
 
-A reported kro bug that drift in managed resources was not reconciled after creation was closed as completed on 2025-11-04, so drift handling in younger projects has matured recently. The issue history is unverified. [[sources/research-self-healing-and-drift-detection]] See [[entities/kro]].
+A reported kro bug that drift in managed resources was not reconciled after creation was closed as completed on 2025-11-04 as a duplicate of issue 323, with fixing commits, so drift handling in younger projects has matured recently. The closure reason comes from a secondary digest of the issue (https://github.com/kubernetes-sigs/kro/issues/753), and the digest's quoted sentence reads like a statement written after the fix, so the issue's own history is not confirmed. [[sources/research-self-healing-and-drift-detection]] See [[entities/kro]] and [[entities/kro/kro-controller]].
 
 ## Version and API churn in composition tools
 

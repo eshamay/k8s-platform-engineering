@@ -29,7 +29,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#add-the-speaker-s-account-of-kcp-workspaces-to-the-part-1-kcp-passage](#add-the-speakers-account-of-kcp-workspaces-to-the-part-1-kcp-passage--status-open) — open
 
 - [#update-the-pitfalls-dossier-finding-that-predates-the-primary-incident-pages](#update-the-pitfalls-dossier-finding-that-predates-the-primary-incident-pages--status-open) — open
-- [#reconcile-the-kro-drift-issue-framing-between-the-kro-entity-and-the-immature-abstractions-finding](#reconcile-the-kro-drift-issue-framing-between-the-kro-entity-and-the-immature-abstractions-finding--status-open) — open
 - [#consolidate-the-stale-cache-finding](#consolidate-the-stale-cache-finding--status-open) — open
 - [#reconcile-the-kep-5647-flag-layout-finding-with-its-correction-note](#reconcile-the-kep-5647-flag-layout-finding-with-its-correction-note--status-open) — open
 - [#add-the-argo-cd-integration-detail-to-the-eks-kro-capability-example](#add-the-argo-cd-integration-detail-to-the-eks-kro-capability-example--status-open) — open
@@ -193,14 +192,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **What:** Repair [[findings/the-pitfalls-dossier-rests-on-index-summaries-an-older-crossplane-version-and-few-primary-incident-reports]]. The page says Skyscanner, Reddit, Spotify and Jetstack appear only as k8s.af index summaries and that the Flux blog is the only 2026 primary source. The wiki now holds primary-source pages for Skyscanner, Reddit, Spotify, Jetstack, Neon and OpenAI, so the page is stale.
 - **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-1-core-architectural-principles]] against the wiki, and the outputs draw on these pages.
 - **Acceptance:** The page is updated to match the primary-source pages, or marked superseded with a successor.
-- **Drafted by:** agent on 2026-11-26
-
-## Reconcile the kro drift-issue framing between the kro entity and the immature-abstractions finding — status: open
-
-- **Id:** t-20261126-aef5
-- **What:** Repair [[entities/kro]], [[findings/immature-abstractions-in-the-control-plane-ecosystem]]. The kro entity says the 2025-11-04 drift issue was closed as a duplicate of issue 323. The immature-abstractions finding says only that it was closed as completed and that drift handling has matured recently. Both pages mark this history unverified.
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-1-core-architectural-principles]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** Both pages state the same closure reason, or the difference is explained on one of them.
 - **Drafted by:** agent on 2026-11-26
 
 ## Consolidate the stale-cache finding — status: open
@@ -776,6 +767,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The three pages state the v0.17.0 pairing or point to the entity page for it.
 - **Drafted by:** agent on 2026-12-10
 - **Outcome:** 2026-12-10: done. [[findings/terraform-in-cluster-controllers-keep-state-in-secrets-gate-apply-on-git-approval-and-couple-to-specific-versions]], [[decisions/run-existing-terraform-in-the-cluster-with-tofu-controller-or-terraform-operator-or-model-resources-natively-in-crossplane]] and [[comparisons/tofu-controller-versus-terraform-operator-as-terraform-in-cluster-controllers]] now attribute the 0.16 pairing to the documentation page and state the v0.17.0 pairing (OpenTofu 1.12.1, no stated Flux release) with links to [[entities/tofu-controller]].
+- **Done by:** agent on 2026-12-10
+
+## Reconcile the kro drift-issue framing between the kro entity and the immature-abstractions finding — status: done (2026-12-10)
+
+- **Id:** t-20261126-aef5
+- **What:** Repair [[entities/kro]], [[findings/immature-abstractions-in-the-control-plane-ecosystem]]. The kro entity says the 2025-11-04 drift issue was closed as a duplicate of issue 323. The immature-abstractions finding says only that it was closed as completed and that drift handling has matured recently. Both pages mark this history unverified.
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-1-core-architectural-principles]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** Both pages state the same closure reason, or the difference is explained on one of them.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. [[findings/immature-abstractions-in-the-control-plane-ecosystem]] now states the same closure reason as [[entities/kro/kro-controller]] (closed as completed as a duplicate of issue 323) and explains why the history stays unconfirmed. The kro entity needed no change because its subpage already carried the reason.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped
