@@ -21,6 +21,9 @@ sources:
   - id: flux-ocirepository-docs
     hash: c82ad7bd43e8
     ingested: 2026-12-10
+  - id: flux-release-history
+    hash: 1dc65cb45743
+    ingested: 2026-12-10
 ---
 
 # Flux: Landscape, security and adoption
@@ -41,3 +44,4 @@ Correction note: the adopters sentence above says the page lists more than 200 o
 
 kustomize-controller decrypts only SOPS and needs plaintext `metadata`, `kind` and `apiVersion`, see [[findings/flux-kustomize-controller-decrypts-only-sops-and-requires-metadata-kind-and-apiversion-to-stay-in-plaintext]]. OCIRepository verifies Cosign and Notation signatures, see [[findings/flux-verifies-cosign-and-notation-signatures-on-oci-artifacts-while-the-argo-cd-pages-read-document-no-oci-signature-verification]]. A Kustomization `.spec.ignore` rule without a target selector matches every object it manages, see [[findings/a-flux-ignore-rule-without-a-target-selector-matches-every-object-the-kustomization-manages]]. A Kustomization can target a remote cluster with `.spec.kubeConfig`, where the ConfigMap mode is recommended and secret-less, see [[findings/argo-cd-reaches-into-registered-clusters-from-a-hub-and-the-argocd-agent-pull-model-is-a-labs-project-of-unverified-maturity]]. Release cadence on 2026-11-26: v2.10.1 on 2026-11-20, v2.10.0 on 2026-10-26, v2.9.6 on 2026-10-01. The adopters data file is a list without write-ups, see [[examples/the-flux-adopters-data-file-lists-xenit-sortlist-tietoevry-nexxiot-soulcycle-and-luma-health-among-others-with-no-write-ups]]. [[sources/research-gap-o1-argocd-flux-gitops]]
 The full OCIRepository text, read in the source-controller repository, adds the verification details: a Secret of `.pub` keys or keyless matching, a pinnable Sigstore trust root, a `SourceVerified` condition, and a status fingerprint that re-triggers verification when keys or the Notation trust policy change. Rotation of the public Sigstore trust anchors is not detected unless the trust root is pinned, and keyless verification does not work with `.spec.proxySecretRef`. See [[findings/ocirepository-signature-verification-reruns-on-a-key-or-policy-change-but-not-on-a-rotation-of-the-public-sigstore-trust-roots]]. Registry authentication for OCIRepository can use a pull Secret, a ServiceAccount (including a short-lived ServiceAccount token sent as a bearer token or basic-auth password), or the `aws`, `azure` and `gcp` workload identity providers. [[sources/flux-ocirepository-docs]]
+The full tag list confirms those three dates, and puts every minor from v2.2.0 to v2.10.0 between 98 and 153 days apart, with API removals announced in v2.7.0, v2.8.0 and v2.9.0; see [[findings/flux-publishes-a-minor-release-every-three-to-five-months-and-removes-deprecated-apis-about-two-years-after-deprecating-them]]. [[sources/flux-release-history]]

@@ -3,7 +3,7 @@ title: "Flux: Reconciliation and drift"
 type: entity
 status: active
 created: 2026-11-25
-updated: 2026-11-26
+updated: 2026-12-10
 facet_of: "[[entities/flux]]"
 sources:
   - id: research-gap-b1-recheck-flux-k8s
@@ -33,6 +33,9 @@ sources:
   - id: research-gap-g3-reconcile-defaults
     hash: b7be7201239c
     ingested: 2026-11-26
+  - id: flux-release-history
+    hash: 1dc65cb45743
+    ingested: 2026-12-10
 ---
 
 # Flux: Reconciliation and drift
@@ -51,7 +54,7 @@ Flux re-reconciles a Kustomization at `spec.interval` (required, recommended min
 
 ## Helm drift detection and field ownership
 
-A HelmRelease has `spec.driftDetection.mode` with `disabled` (the default), `warn`, and `enabled`. The controller runs a server-side dry-run apply of the stored Helm manifest and patches differences, ignore rules take JSON Pointers with optional target selectors, and `.spec.interval` sets the cadence. Since Flux v2.2.0 this is a per-release option and no longer a controller-wide feature gate. The Kustomization `ssa` annotation (`IfNotPresent`, `Ignore`) opts single objects out. A community discussion shows the dry-run failing after a `kubectl edit` of a Service port, with `--override-manager` reported as the fix. [[sources/research-self-healing-and-drift-detection]] See [[examples/flux-helmrelease-drift-correction-blocked-by-edited-service-port]], [[findings/field-ownership-blocks-drift-correction]], [[comparisons/exemption-and-ignore-controls-across-tools]], and [[entities/tofu-controller]].
+A HelmRelease has `spec.driftDetection.mode` with `disabled` (the default), `warn`, and `enabled`. The controller runs a server-side dry-run apply of the stored Helm manifest and patches differences, ignore rules take JSON Pointers with optional target selectors, and `.spec.interval` sets the cadence. The v2.2.0 release notes introduced this as a per-release option (`.spec.driftDetection.mode` on HelmRelease v2beta2); see [[sources/flux-release-history]] and https://github.com/fluxcd/flux2/releases/tag/v2.2.0. Those notes do not say whether it had been a controller-wide feature gate before. The Kustomization `ssa` annotation (`IfNotPresent`, `Ignore`) opts single objects out. A community discussion shows the dry-run failing after a `kubectl edit` of a Service port, with `--override-manager` reported as the fix. [[sources/research-self-healing-and-drift-detection]] See [[examples/flux-helmrelease-drift-correction-blocked-by-edited-service-port]], [[findings/field-ownership-blocks-drift-correction]], [[comparisons/exemption-and-ignore-controls-across-tools]], and [[entities/tofu-controller]].
 
 ## Interval, retry, and timing in the reconciliation-loop dossier
 

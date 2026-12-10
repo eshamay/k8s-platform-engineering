@@ -193,6 +193,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[sources/crossplane-runtime-issue-1150]] — crossplane-runtime issue 1150 full thread: Connect() before the deleted check, refused usage create in a terminating namespace, 1113 interaction (draft)
 - [[sources/oneuptime-finalizers-custom-controllers]] — vendor how-to blog on the finalizer controller pattern, secondary source (2026) (draft)
 - [[sources/flux-ocirepository-docs]] — Source: Flux source-controller OCIRepository v1 spec; digest polling, ref, layer selection, auth, Cosign and Notation verification (draft)
+- [[sources/flux-release-history]] — Flux release history: tag list for 218 releases, notes for minors v2.4.0 to v2.10.0, v2.2.0 drift-detection lookup (draft)
 
 ## Examples
 
@@ -1019,6 +1020,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[findings/config-connector-acquires-by-name-or-id-only-service-generated-id-kinds-need-resourceid-and-three-kinds-cannot-be-acquired]] — Config Connector acquisition limits: 33 kinds need resourceID, 3 kinds cannot be acquired (draft)
 - [[findings/an-ocirepository-follows-a-mutable-tag-by-resolved-digest-and-only-a-digest-reference-pins-the-artifact]] — OCIRepository change detection by digest and tag pinning (draft)
 - [[findings/ocirepository-signature-verification-reruns-on-a-key-or-policy-change-but-not-on-a-rotation-of-the-public-sigstore-trust-roots]] — verification triggers, trust root pinning, proxy limit (draft)
+- [[findings/flux-publishes-a-minor-release-every-three-to-five-months-and-removes-deprecated-apis-about-two-years-after-deprecating-them]] — Flux minor releases every 98 to 153 days; API removals in v2.7 to v2.9 (draft)
 
 ## Methodologies
 

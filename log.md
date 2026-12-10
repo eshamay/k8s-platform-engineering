@@ -430,3 +430,13 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - fact conflicts: none
 - gaps drafted: none (evidence noted on g-20261125-e797)
 - rationale: todo t-20261126-51e6, the spec moved from fluxcd/website to the source-controller repository; the full text replaces earlier fragment quotes. The page does not say how Kustomization or HelmRelease consume the Artifact.
+
+## [2026-12-10] ingest | Flux fluxcd/flux2 release history and minor-release notes
+- source: Flux fluxcd/flux2 release history, https://github.com/fluxcd/flux2/releases (plus v2.2.0 release body read through gh api)
+- raw: raw/flux-release-history (sha256: 1dc65cb45743)
+- pages touched: entities/flux/flux-reconciliation, entities/flux/flux-adoption, sources/research-gap-b1-recheck-flux-k8s
+- new pages: sources/flux-release-history, findings/flux-publishes-a-minor-release-every-three-to-five-months-and-removes-deprecated-apis-about-two-years-after-deprecating-them
+- contradictions raised: none
+- fact conflicts: none
+- gaps drafted: none (note added to g-20261125-e6fe)
+- rationale: settled the v2.2.0 drift-detection claim (t-20261126-cbec) from the v2.2.0 release notes; existing release dates in the wiki matched the tag list; the "no longer a controller-wide feature gate" wording was dropped because the notes do not support it
