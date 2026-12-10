@@ -1005,3 +1005,12 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - replaces: "The documentation excerpts behind this document are summaries ..." became an instruction to check field names against the reference pages, since the original narrated how the document was built
 - replaces: "The sources consulted do not say" became "Flux's documentation does not say"
 - replaces: "not stated in the sources, and they do not describe" became a statement about the sharding documentation
+
+## [2026-12-10] summarize | outputs: crossplane-ramp-up: Function package caveat, remove wiki narration
+- file: outputs/products/crossplane-ramp-up.md
+- todos: t-20261126-efed (Edits 31-34)
+- changes: updated the Function package activation-policy caveat from the Go types; removed the pointer to the internal gap list and wiki narration
+- replaces: "The wiki's synthesis (the wiki authors' own ...)" became a plain statement that no published source compares the two, so this is an interpretation
+- replaces: "activation policy and history limit for Function packages are not stated" became the documented Provider and Configuration behavior, the same fields in the Function Go types, and the remaining open question about the controller
+- replaces: "Check open-knowledge-gaps for the live list" was dropped because it points readers at the research gap list
+- replaces: "Source URLs surfaced in the wiki pages" became "Source URLs cited in the pages above"

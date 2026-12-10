@@ -22,7 +22,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#review-closed-gap-resolutions-refined-by-the-b1-recheck-of-kro-and-crossplane](#review-closed-gap-resolutions-refined-by-the-b1-recheck-of-kro-and-crossplane--status-open) — open
 - [#review-closed-gap-resolutions-refined-by-the-b1-recheck-of-flux-and-kubernetes](#review-closed-gap-resolutions-refined-by-the-b1-recheck-of-flux-and-kubernetes--status-open) — open
 - [#decide-on-the-26-partial-and-3-still-open-mechanics-gaps](#decide-on-the-26-partial-and-3-still-open-mechanics-gaps--status-open) — open
-- [#review-the-unrevised-passages-that-kept-their-caveats-in-the-seven-outputs](#review-the-unrevised-passages-that-kept-their-caveats-in-the-seven-outputs--status-open) — open
 - [#decide-on-the-19-partial-and-5-still-open-other-tool-gaps](#decide-on-the-19-partial-and-5-still-open-other-tool-gaps--status-open) — open
 - [#review-the-radius-single-blog-finding-that-the-other-tool-pass-marked-contradicted](#review-the-radius-single-blog-finding-that-the-other-tool-pass-marked-contradicted--status-open) — open
 
@@ -115,14 +114,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **What:** Review the 26 partial and 3 still-open rows in [[findings/mechanics-and-accuracy-pass-gap-dispositions]]. Two still-open gaps ("best default conflict policy" and "criteria for choosing an operator framework") are decisions the user can make without more research, using [[decisions/force-conflicts-or-strip-or-adopt-when-two-controllers-co-own-a-field]] and the operator-framework decision page.
 - **Why:** Each needs a user decision: another targeted pass, close as unanswerable with current sources, or accept the decision page.
 - **Acceptance:** Each gap has a decision recorded.
-- **Drafted by:** agent on 2026-11-26
-
-## Review the unrevised passages that kept their caveats in the seven outputs — status: open
-
-- **Id:** t-20261126-efed
-- **What:** The diff check found no output todo left unapplied, but several revised passages keep caveats the dossiers could not settle (for example unread KREP documents, the Airbnb webhook talk, Config Connector direct controllers, and managed-distribution defaults for the owner-reference admission plugin). Read each output once for these and decide whether to keep the caveat or reopen research.
-- **Why:** The outputs are still `draft`, and a delivery review is the point at which leftover caveats should be accepted or removed.
-- **Acceptance:** Each remaining caveat is accepted, researched, or dropped.
 - **Drafted by:** agent on 2026-11-26
 
 ## Decide on the 19 partial and 5 still-open other-tool gaps — status: open
@@ -797,6 +788,16 @@ Repair the paragraph in `outputs/k8s-platform-rampup/part-1-core-architectural-p
 - **Acceptance:** Passage revised and citing [[findings/a-flux-waitfortermination-deletion-policy-gives-up-at-spec-timeout-and-lets-the-kustomization-be-deleted-while-a-provider-resource-may-still-be-finalizing]].
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. [[outputs/products/flux-ramp-up]] now says the WaitForTermination wait is limited by the Kustomization's timeout, that the controller then logs an error and lets the Kustomization be deleted, and why that matters for provider-managed resources, citing [[findings/a-flux-waitfortermination-deletion-policy-gives-up-at-spec-timeout-and-lets-the-kustomization-be-deleted-while-a-provider-resource-may-still-be-finalizing]].
+- **Done by:** agent on 2026-12-10
+
+## Review the unrevised passages that kept their caveats in the seven outputs — status: done (2026-12-10)
+
+- **Id:** t-20261126-efed
+- **What:** The diff check found no output todo left unapplied, but several revised passages keep caveats the dossiers could not settle (for example unread KREP documents, the Airbnb webhook talk, Config Connector direct controllers, and managed-distribution defaults for the owner-reference admission plugin). Read each output once for these and decide whether to keep the caveat or reopen research.
+- **Why:** The outputs are still `draft`, and a delivery review is the point at which leftover caveats should be accepted or removed.
+- **Acceptance:** Each remaining caveat is accepted, researched, or dropped.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. Reviewed the caveats in the seven outputs. Updated the stale Config Connector and helm-controller apply caveat in [[outputs/k8s-platform-rampup/part-5-platform-architecture-principles-and-operating-at-scale]], the Function package caveat in [[outputs/products/crossplane-ramp-up]] and the kro orphan sentence in [[outputs/k8s-platform-rampup/part-1-core-architectural-principles]], and reworded caveats that narrated the research in Parts 1, 2, 3 and 5, Flux and Crossplane. Kept as honest caveats: the OwnerReferencesPermissionEnforcement managed-distribution defaults, the Config Connector Terraform-based controller and abandon question, and the Kratix scheduler and work-creator code. The KREP caveats were already absent. Flagged for research: the Backstage Scaffolder built-in actions, the Flux image-controller sharding and Flux Operator sharding guide, and the Argo CD admission-webhook manifest check. Left for the owner to decide: the "remaining unknowns" section titles and the pervasive "the wiki" and "the sources" narration.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped
