@@ -3,11 +3,14 @@ title: function-kro lists documented behavioral differences from upstream kro so
 type: finding
 status: active
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-10
 sources:
   - id: research-gap-o5-kro-ecosystem
     hash: 7905031da128
     ingested: 2026-11-26
+  - id: function-kro-engine
+    hash: 29c9755883e9
+    ingested: 2026-12-10
 aliases: [function-kro upstream differences]
 tags: [function-kro, kro, crossplane, parity, verification]
 ---
@@ -21,6 +24,10 @@ The function-kro README says it "natively embeds KRO's graph builder, CEL evalua
 ## What changed in v0.4.0
 
 Release v0.4.0 (2026-11-26) imports kro v0.10.0 as a Go module and "runs kro's own graph engine, so its behavior matches upstream kro much more closely." A resource is now held back until every resource it references is ready, "matching upstream kro". The parity claim is therefore best read as the same engine with a documented list of gaps. See [[examples/function-kro-v0-4-0-moved-onto-the-kro-v0-10-0-graph-engine-on-2026-11-26-with-one-listed-maintainer]].
+
+## What the code shows
+
+The function-kro source code at commit e31601535601dafbb06e9ce530012b4e78ab2176 agrees with the listed differences and shows where they come from. function-kro keeps kro's compiler and runtime and replaces the executor's apply step with one that emits Crossplane desired state, so pruning, ownership, and scope lookup move to Crossplane, patches are limited to the XR's status, and the XR's status is not checked against the XRD. The feature-by-feature breakdown, with file and line locators, is in [[findings/function-kro-replaces-kro-s-apply-step-with-an-executor-that-emits-crossplane-desired-state]]. [[sources/function-kro-engine]] (`crossplane.go:1412-1416`, `crossplane.go:1725-1751`, `engine.go:1155-1182`).
 
 ## What is not known
 

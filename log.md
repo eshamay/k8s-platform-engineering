@@ -482,3 +482,14 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - fact conflicts: none
 - gaps drafted: none (note added to g-20261125-a344)
 - rationale: closes the ApplicationSet half of todo t-20261126-d04c and adds the Argo CD half of the hub-and-spoke comparison with Flux
+
+## [2026-12-10] ingest | function-kro README, fn.go, engine.go, graph engine executors
+- source: https://github.com/crossplane-contrib/function-kro at e31601535601dafbb06e9ce530012b4e78ab2176 (README, fn.go, engine.go, executor.go, crossplane.go; simple.go omitted)
+- raw: raw/function-kro-engine.md (sha256: 29c9755883e9)
+- pages touched: entities/function-kro (repair for t-20261126-38ff), findings/function-kro-lists-documented-behavioral-differences-from-upstream-kro-so-its-full-parity-claim-reads-as-same-engine-with-gaps
+- new pages: sources/function-kro-engine, findings/function-kro-replaces-kro-s-apply-step-with-an-executor-that-emits-crossplane-desired-state
+- contradictions raised: none
+- fact conflicts: none
+- gaps drafted: none (note added to g-20261125-767b)
+- rationale: the code shows which kro features run inside the function and where the executor differs; the entity page now states them directly
+- replaces: entity section "Update from the o5 dossier" reworded as "Parity with kro"

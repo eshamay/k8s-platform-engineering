@@ -67,7 +67,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[entities/cert-manager]] — operator with validation, defaulting, and conversion webhooks (draft)
 - [[entities/operator-sdk]] — Operator Framework SDK and its five capability levels (active)
 - [[entities/crossplane-provider-btp]] — SAP provider with explicit external names and bounded create recovery (draft)
-- [[entities/function-kro]] — Crossplane function that runs kro-style resource graphs in a pipeline step (active)
+- [[entities/function-kro]] — Crossplane composition function running kro's graph engine; states supported features and differences directly (active)
 - [[entities/upjet]] — generator of Crossplane providers from Terraform providers (active)
 - [[entities/azure-service-operator]] — Azure resources as Kubernetes objects, CRDs generated from ARM schemas (draft)
 - [[entities/flux-operator]] — operator that installs Flux and automates controller sharding (draft)
@@ -197,6 +197,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[sources/flux-adopters]] — Flux adopters list from fluxcd/website: 244 self-reported name, URL and logo entries (127 Flux, 36 Flagger, 81 legacy), no use-case detail (draft)
 - [[sources/argo-cd-sync-phases-waves-and-hooks]] — hook phases, hook-delete-policy, sync waves, wave delay, and failure behavior, read in full (draft)
 - [[sources/argo-cd-applicationset-generators]] — Argo CD ApplicationSet overview and Generators overview: generators, templating, and multi-cluster fan-out (draft)
+- [[sources/function-kro-engine]] — function-kro README, fn.go, engine.go and executor source at commit e31601535601 (draft)
 
 ## Examples
 
@@ -1033,6 +1034,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[findings/an-argo-cd-hook-job-with-ttlsecondsafterfinished-can-vanish-before-argo-cd-reads-its-result]] — two cleanup owners (draft)
 - [[findings/a-failing-argo-cd-predelete-or-postdelete-hook-blocks-application-deletion-with-a-deletionerror]] — deletion hooks and their failure modes (draft)
 - [[findings/an-applicationset-turns-fleet-membership-into-generator-data-and-the-generated-applications-are-ordinary-applications]] — fleet membership as generator data, output is ordinary Applications (draft)
+- [[findings/function-kro-replaces-kro-s-apply-step-with-an-executor-that-emits-crossplane-desired-state]] — which kro features run inside function-kro and which change, with code locators (draft)
 
 ## Methodologies
 

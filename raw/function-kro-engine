@@ -1,0 +1,1880 @@
+function-kro: README, RunFunction (fn.go), engine.go, graph engine executors
+Source: https://github.com/crossplane-contrib/function-kro
+Fetched: 2026-12-10 via gh api (crossplane-contrib/function-kro@e31601535601dafbb06e9ce530012b4e78ab2176)
+Cut: kro/graphengine/executor/simple.go (103 KB) omitted for size; fetch it separately if needed. Files included: README.md, fn.go, engine.go, kro/graphengine/executor/executor.go, kro/graphengine/executor/crossplane.go.
+
+
+===== README.md =====
+# function-kro
+
+A [Crossplane Composition Function][functions] for YAML+[CEL][cel] resource
+composition that implements the same syntax and experience provided by
+[KRO][kro] (Kubernetes Resource Orchestrator). Define complex, interdependent
+Kubernetes resources using CEL expressions — all inline in your Crossplane
+Composition's function pipeline.
+
+## Overview
+
+`function-kro` is a Crossplane composition function for declarative resource
+orchestration. It adapts [KRO][kro]'s approach to run inside Crossplane, letting
+you combine CEL-based resource definitions with other Crossplane functions in a
+single pipeline.
+
+There is no need to install KRO itself — `function-kro` natively embeds KRO's
+graph builder, CEL evaluator, and runtime engine with full feature parity. See
+the [KRO documentation][kro-docs] for details on all available capabilities.
+
+## Usage
+
+Use `function-kro` as a step in a Crossplane Composition pipeline. The function
+takes a `ResourceGraph` input that defines your resources and their
+relationships using `${...}` CEL expressions.
+
+If you already have KRO resource definitions, the `resources` and `status`
+blocks are identical to what you'd write in a standalone KRO
+`ResourceGraphDefinition` — they drop into the pipeline input without changes.
+
+```yaml
+apiVersion: apiextensions.crossplane.io/v1
+kind: Composition
+spec:
+  compositeTypeRef:
+    apiVersion: example.crossplane.io/v1alpha1
+    kind: MyResource
+  mode: Pipeline
+  pipeline:
+  - step: kro
+    functionRef:
+      name: function-kro
+    input:
+      apiVersion: kro.fn.crossplane.io/v1alpha1
+      kind: ResourceGraph
+      status:
+        vpcId: ${vpc.status.atProvider.id}
+      resources:
+      - id: vpc
+        template:
+          apiVersion: ec2.aws.upbound.io/v1beta1
+          kind: VPC
+          spec:
+            forProvider:
+              region: ${schema.spec.region}
+              cidrBlock: "10.0.0.0/16"
+      - id: subnet
+        template:
+          apiVersion: ec2.aws.upbound.io/v1beta1
+          kind: Subnet
+          spec:
+            forProvider:
+              region: ${schema.spec.region}
+              vpcId: ${vpc.status.atProvider.id}
+              cidrBlock: "10.0.1.0/24"
+```
+
+### Graph input
+
+`function-kro` also takes a `Graph` input, which mirrors kro's
+[Graph API][kro-graph]. Its `nodes` are the same as a kro Graph's, so you can
+use the node kinds an RGD doesn't have: `def` nodes that compute a value once,
+nested `graph` nodes that group resources under one ID, and CEL in a resource's
+`apiVersion` or `kind`. Templates read the XR as `${schema.spec...}`, the same
+as in a `ResourceGraph`.
+
+```yaml
+    input:
+      apiVersion: kro.fn.crossplane.io/v1alpha1
+      kind: Graph
+      nodes:
+      - id: settings
+        def:
+          replicas: '${schema.spec.environment == "prod" ? 3 : 1}'
+      - id: backend
+        graph:
+          nodes:
+          - id: workload
+            template:
+              apiVersion: apps/v1
+              kind: Deployment
+              spec:
+                replicas: ${settings.replicas}
+                # ...
+```
+
+A function can only set its XR's status, so a `patch` node must target the
+XR's status. See the [graph example](example/graph/) for a full composition.
+
+## Why Crossplane?
+
+Running resource definitions inside Crossplane's architecture adds capabilities
+that come with the platform:
+
+- **Pipeline composability.** Add functions from a broad ecosystem of pipeline
+  steps alongside your resource definitions. Enforce policy, inject tags, pull
+  secrets, or call external APIs — each as an independent pipeline step that
+  adds functionality while leaving your resource definitions untouched.
+- **Safe rollouts.** CompositionRevisions let you pin existing instances to a
+  known-good revision, roll forward incrementally, and roll back without a
+  rewrite.
+- **Multi-implementation APIs.** Define one API backed by multiple Compositions.
+  The same API schema can have separate AWS, GCP, and Azure implementations
+  behind it.
+- **Operational controls.** Pause reconciliation, set management policies, and
+  control resource lifecycle per-instance without touching the Composition.
+- **Developer experience.** Test and validate locally with `crossplane render`,
+  [diff][crossplane-diff] against a live environment, and run unit and
+  integration tests before deploying.
+
+### CEL Expressions
+
+Expressions use `${...}` syntax within resource templates:
+
+- Reference the XR spec: `${schema.spec.region}`
+- Reference the function context: `${schema.context["apiextensions.crossplane.io/environment"].region}`
+- Reference other resources' observed state: `${vpc.status.atProvider.id}`
+- Execute logic inline: `${schema.spec.replicas * 2}`, `arn:aws:s3:::${bucket.status.atProvider.id}`
+
+You don't need to manually order your resources or wire up dependencies.
+`function-kro` analyzes the expressions in your templates, builds a dependency
+graph (DAG), and automatically determines the correct order to create and
+reconcile resources. If a resource references another resource's status, it will
+wait until that dependency is ready before proceeding.
+
+## Examples
+
+See the [`example/`](example/) directory for complete working examples:
+
+| Example | Description |
+|---------|-------------|
+| [basic](example/basic/) | Resource dependencies and status aggregation |
+| [conditionals](example/conditionals/) | Conditional resource creation with `includeWhen` |
+| [readiness](example/readiness/) | Custom readiness conditions with `readyWhen` |
+| [externalref](example/externalref/) | Referencing existing cluster resources outside of the XR/composition |
+| [collections](example/collections/) | Dynamic resource expansion with `forEach` |
+| [omit](example/omit/) | Conditional field removal using the `omit()` CEL function |
+| [core](example/core/) | Composing native Kubernetes resources such as a `Secret` |
+| [Kubernetes App](example/app/) | Composing a native `Deployment` and `Service`, similar to the Crossplane docs [getting started][get-started] guide |
+| [context](example/context/) | Reading values an earlier pipeline step wrote to the function context |
+| [conditions](example/conditions/) | Setting custom conditions on the XR with `runtime.newCondition` |
+| [collection-limits](example/collection-limits/) | Enforcing maximum collection size limits |
+| [graph](example/graph/) | A two-tier web app from a `Graph` input, with `def` and nested `graph` nodes, CEL in `kind`, and XR status patches |
+
+See the [examples README](example/README.md) for setup instructions and walkthroughs.
+
+## Development
+
+```shell
+# Run code generation - see input/generate.go
+$ go generate ./...
+
+# Run tests - see fn_test.go
+$ go test ./...
+
+# Build the function's runtime image - see Dockerfile
+$ docker build . --tag=runtime
+
+# Build a function package - see package/crossplane.yaml
+$ crossplane xpkg build -f package --embed-runtime-image=runtime
+```
+
+## Contributing
+
+We welcome contributions of all kinds — opening issues, improving documentation,
+fixing bugs, or adding new features. If you don't know where to start or have
+any questions, please reach out to us on the `#function-kro` channel on
+Crossplane's [Slack][slack].
+
+## License
+
+Apache 2.0. See [LICENSE](LICENSE) for details.
+
+[functions]: https://docs.crossplane.io/latest/packages/functions/
+[kro]: https://kro.run
+[kro-docs]: https://kro.run/docs/overview
+[kro-graph]: https://kro.run/docs/concepts/graph/overview
+[cel]: https://github.com/google/cel-go
+[crossplane-diff]: https://github.com/crossplane-contrib/crossplane-diff
+[slack]: https://slack.crossplane.io
+[get-started]: https://docs.crossplane.io/latest/get-started/get-started-with-composition/
+
+===== fn.go =====
+package main
+
+import (
+	"context"
+	"encoding/json"
+	stderrors "errors"
+	"maps"
+	"strings"
+
+	xpv1 "github.com/crossplane/crossplane/apis/v2/apiextensions/v1"
+	xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
+	"github.com/gobuffalo/flect"
+	"github.com/kubernetes-sigs/kro/api/v1alpha1"
+	"github.com/kubernetes-sigs/kro/pkg/cel"
+	"github.com/kubernetes-sigs/kro/pkg/graph"
+	"github.com/kubernetes-sigs/kro/pkg/graphengine/compiler"
+	"github.com/kubernetes-sigs/kro/pkg/graphengine/rgdadapter"
+	"github.com/kubernetes-sigs/kro/pkg/graphengine/runtime"
+	"github.com/kubernetes-sigs/kro/pkg/metadata"
+	"google.golang.org/protobuf/encoding/protojson"
+	"google.golang.org/protobuf/types/known/structpb"
+	extv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
+	k8sruntime "k8s.io/apimachinery/pkg/runtime"
+	"k8s.io/apimachinery/pkg/runtime/schema"
+	k8sjson "k8s.io/apimachinery/pkg/util/json"
+	"k8s.io/apiserver/pkg/cel/openapi/resolver"
+	"k8s.io/kube-openapi/pkg/validation/spec"
+
+	"github.com/crossplane/crossplane-runtime/v2/pkg/errors"
+	"github.com/crossplane/crossplane-runtime/v2/pkg/logging"
+
+	fnv1 "github.com/crossplane/function-sdk-go/proto/v1"
+	"github.com/crossplane/function-sdk-go/request"
+	"github.com/crossplane/function-sdk-go/resource"
+	"github.com/crossplane/function-sdk-go/resource/composite"
+	"github.com/crossplane/function-sdk-go/response"
+
+	input "github.com/crossplane-contrib/function-kro/input/v1alpha1"
+	schemaresolver "github.com/crossplane-contrib/function-kro/internal/schemaresolver"
+	"github.com/crossplane-contrib/function-kro/kro/graphengine/executor"
+)
+
+// Function runs a KRO ResourceGraph as a Crossplane composition function.
+type Function struct {
+	fnv1.UnimplementedFunctionRunnerServiceServer
+
+	log       logging.Logger
+	rgdConfig graph.Config
+}
+
+// NewFunction returns a Function with the supplied configuration. A nil logger
+// defaults to a no-op logger.
+func NewFunction(log logging.Logger, rgdConfig graph.Config) *Function {
+	if log == nil {
+		log = logging.NewNopLogger()
+	}
+	return &Function{log: log, rgdConfig: rgdConfig}
+}
+
+// RunFunction runs the Function.
+func (f *Function) RunFunction(ctx context.Context, req *fnv1.RunFunctionRequest) (*fnv1.RunFunctionResponse, error) {
+	f.log.Debug("Running function", "tag", req.GetMeta().GetTag(), "advertisesCapabilities", request.AdvertisesCapabilities(req), "capabilities", req.GetMeta().GetCapabilities())
+	rsp := response.To(req, response.DefaultTTL)
+
+	// Get the input, which is either a ResourceGraph or a Graph
+	rg, g, err := getInput(req)
+	if err != nil {
+		response.Fatal(rsp, errors.Wrapf(err, "cannot get Function input from %T", req))
+		return rsp, nil
+	}
+
+	// Get the observed XR and decode it in a format KRO expects
+	oxr, err := request.GetObservedCompositeResource(req)
+	if err != nil {
+		response.Fatal(rsp, errors.Wrap(err, "cannot get observed composite resource"))
+		return rsp, nil
+	}
+
+	if err := decodeAsK8sAPI(&oxr.Resource.Unstructured); err != nil {
+		response.Fatal(rsp, errors.Wrap(err, "cannot decode observed composite resource as Kubernetes API object"))
+		return rsp, nil
+	}
+
+	// Wrap the input as a KRO ResourceGraphDefinition. For a Graph it has no
+	// resources, only the XR's kind and scope, which we use to type `schema`.
+	xr := &oxr.Resource.Unstructured
+	rgd := resourceGraphDefinition(rg, xr)
+	nodes, err := graphNodes(rgd, g)
+	if err != nil {
+		response.Fatal(rsp, err)
+		return rsp, nil
+	}
+
+	// Collect all GVKs we need schemas for, which is the XR and every template,
+	// patch and external ref, including those in nested graphs.
+	xrGVK := schema.FromAPIVersionAndKind(oxr.Resource.GetAPIVersion(), oxr.Resource.GetKind())
+	gvks, err := collectGVKs(xrGVK, nodes)
+	if err != nil {
+		response.Fatal(rsp, err)
+		return rsp, nil
+	}
+
+	// Request the schemas we need in the function response so Crossplane will
+	// send them to us as part of the next request. Do this on every function
+	// run so our requirements are stable.
+	requireSchemas(req, rsp, gvks)
+
+	// Build the schema resolver from the schemas that Crossplane has provided to us.
+	resolver, xrSchema, err := f.buildResolver(req, gvks, xrGVK)
+	if err != nil {
+		response.Fatal(rsp, errors.Wrapf(err, "cannot process schemas"))
+		return rsp, nil
+	} else if resolver == nil {
+		f.log.Debug("Waiting for Crossplane to provide schemas")
+		return rsp, nil
+	}
+
+	// Expose the function context to CEL as schema.context. Context keys and
+	// values are whatever earlier pipeline steps wrote, so we can't give them
+	// a schema. Values are nullable, so if a template reads a field under a
+	// context key whose value is null, its resource waits instead of failing.
+	xrSchema.Properties["context"] = spec.Schema{
+		Type: []string{"object"},
+		AdditionalProperties: &spec.SchemaOrBool{
+			Schema: &spec.Schema{
+				Nullable:   true,
+				Extensions: spec.Extensions{cel.XKubernetesPreserveUnknownFields: true},
+			},
+		},
+	}
+
+	// KRO limits how many dimensions a forEach can have when it validates an
+	// RGD, which we don't run, so we check it here.
+	for _, r := range rg.Resources {
+		if len(r.ForEach) > f.rgdConfig.MaxCollectionDimensionSize {
+			response.Fatal(rsp, errors.Errorf("resource %q: forEach cannot have more than %d dimensions, got %d", r.ID, f.rgdConfig.MaxCollectionDimensionSize, len(r.ForEach)))
+			return rsp, nil
+		}
+	}
+
+	// Tell KRO which kinds are namespaced.
+	rm, err := restMapperFor(xr, nodes)
+	if err != nil {
+		response.Fatal(rsp, errors.Wrap(err, "cannot get REST mapper"))
+		return rsp, nil
+	}
+
+	// The context isn't part of the XR, so we set it on a copy that only the
+	// runtime sees. It's decoded like the XR so integer math on context values
+	// works in CEL.
+	fnContext := &unstructured.Unstructured{}
+	if err := resource.AsObject(req.GetContext(), fnContext); err != nil {
+		response.Fatal(rsp, errors.Wrap(err, "cannot create context object"))
+		return rsp, nil
+	}
+	if err := decodeAsK8sAPI(fnContext); err != nil {
+		response.Fatal(rsp, errors.Wrap(err, "cannot decode context object"))
+		return rsp, nil
+	}
+	xrc := xr.DeepCopy()
+	xrc.Object["context"] = fnContext.Object
+
+	// Create the KRO runtime from the graph and XR. This will perform a type
+	// check on every CEL expression against the XR's schema, including the
+	// context property we added above.
+	c, err := newXRSchemaCompiler(compiler.NewCompilerWithDependencies(&schemalessStatusResolver{SchemaResolver: resolver, gvk: xrGVK}, rm), rgd, xrSchema)
+	if err != nil {
+		response.Fatal(rsp, errors.Wrap(err, "cannot create compiler"))
+		return rsp, nil
+	}
+	rt, err := newRuntime(rgd, g, xr, c,
+		runtime.WithMaxCollectionSize(f.rgdConfig.MaxCollectionSize),
+		// Read schema.* from the copy of the XR with the context. Otherwise KRO
+		// reads only the XR's standard fields like apiVersion, kind, metadata,
+		// spec and status, and leaves out the context we added.
+		runtime.WithNodeObjectOverride(rgdadapter.SchemaNodeID, xrc))
+	if err != nil {
+		response.Fatal(rsp, errors.Wrap(err, "cannot create graph runtime"))
+		return rsp, nil
+	}
+
+	// KRO doesn't allow CEL in an RGD's apiVersion or kind, only in a Graph's,
+	// so we don't allow it in a ResourceGraph either.
+	if id := dynamicGVKNode(rt); g == nil && id != "" {
+		response.Fatal(rsp, errors.Errorf("resource %q: CEL expressions in apiVersion or kind are not supported", id))
+		return rsp, nil
+	}
+
+	// Gather the external resources Crossplane fetched for our external refs.
+	required, err := requiredExternalResources(req, nodes)
+	if err != nil {
+		response.Fatal(rsp, err)
+		return rsp, nil
+	}
+
+	// Group observed composed resources by the name of the node they belong to.
+	ocds, err := request.GetObservedComposedResources(req)
+	if err != nil {
+		response.Fatal(rsp, errors.Wrap(err, "cannot get observed composed resources"))
+		return rsp, nil
+	}
+	observed := groupObservedByNodeID(f.log, ocds, rt)
+	for id, objs := range observed {
+		if err := decodeAsK8sAPI(objs...); err != nil {
+			response.Fatal(rsp, errors.Wrapf(err, "cannot decode observed composed resources for %q as Kubernetes API objects", id))
+			return rsp, nil
+		}
+	}
+
+	// Process all resources in dependency order, generating the desired
+	// composed resources.
+	e := executor.NewCrossplane(xr, rm, observed, required)
+	err = e.Apply(ctx, rt)
+
+	// Ask Crossplane to fetch the external resources this run referenced. A
+	// reference whose name or selector reads data that doesn't exist yet isn't
+	// asked for yet.
+	if rsp.GetRequirements().GetResources() == nil {
+		rsp.Requirements.Resources = make(map[string]*fnv1.ResourceSelector)
+	}
+	maps.Copy(rsp.GetRequirements().GetResources(), e.ExternalRefSelectors)
+
+	// A resource that can't be rendered would be left out of desired state and
+	// deleted by Crossplane. Fail instead, so Crossplane leaves everything as it
+	// is.
+	//
+	// If we're still waiting on Crossplane to fetch an external ref though, we
+	// don't fail yet, because Crossplane won't fetch anything for us after a
+	// fatal result. The resource we couldn't render isn't in e.Desired, so this
+	// response leaves it out. That's fine, because Crossplane will fetch the ref,
+	// call us again, and only use the response from that last call.
+	if err != nil && !stderrors.Is(err, executor.ErrNotReady) && !fetching(e.ExternalRefSelectors, required) {
+		response.Fatal(rsp, err)
+		return rsp, nil
+	}
+	allReady := err == nil
+	if !allReady {
+		f.log.Debug("Resources not ready yet", "reason", err)
+	}
+
+	dcds, err := request.GetDesiredComposedResources(req)
+	if err != nil {
+		response.Fatal(rsp, errors.Wrap(err, "cannot get desired composed resources"))
+		return rsp, nil
+	}
+	maps.Copy(dcds, e.Desired)
+	if err := response.SetDesiredComposedResources(rsp, dcds); err != nil {
+		response.Fatal(rsp, errors.Wrap(err, "cannot set desired composed resources"))
+		return rsp, nil
+	}
+
+	// Build a minimal desired XR containing only the status paths declared in
+	// the ResourceGraph. This is critical for SSA - we must only include fields
+	// we want to own.
+	dxr := &composite.Unstructured{Object: map[string]any{}}
+	dxr.SetAPIVersion(xr.GetAPIVersion())
+	dxr.SetKind(xr.GetKind())
+	if len(e.Status) > 0 {
+		dxr.Object["status"] = e.Status
+	}
+	if err := response.SetDesiredCompositeResource(rsp, &resource.Composite{Resource: dxr}); err != nil {
+		response.Fatal(rsp, errors.Wrap(err, "cannot set desired composite resource"))
+		return rsp, nil
+	}
+
+	// evaluate custom conditions and include them in the response
+	setAuthorConditions(f.log, rsp, rt, rgd, allReady)
+
+	return rsp, nil
+}
+
+// getInput returns the function's input, which is either a ResourceGraph or a
+// Graph. The Graph is nil for a ResourceGraph input, and the ResourceGraph is
+// empty for a Graph input.
+func getInput(req *fnv1.RunFunctionRequest) (*input.ResourceGraph, *input.Graph, error) {
+	rg := &input.ResourceGraph{}
+	if req.GetInput().GetFields()["kind"].GetStringValue() != "Graph" {
+		return rg, nil, request.GetInput(req, rg)
+	}
+	g := &input.Graph{}
+	return rg, g, request.GetInput(req, g)
+}
+
+// graphNodes returns the nodes of the input's graph: a Graph's nodes, or a
+// ResourceGraph's resources translated to nodes the way KRO does. That lets us
+// look at both inputs the same way.
+func graphNodes(rgd *v1alpha1.ResourceGraphDefinition, g *input.Graph) ([]v1alpha1.Node, error) {
+	if g != nil {
+		return g.Nodes, nil
+	}
+	translated, err := rgdadapter.ResourceGraphDefinitionToGraph(rgd)
+	if err != nil {
+		return nil, errors.Wrap(err, "cannot translate resource graph")
+	}
+	return translated.Spec.Nodes, nil
+}
+
+// dynamicGVKNode returns the ID of the first node whose apiVersion or kind is
+// computed by CEL, or "" if there isn't one.
+func dynamicGVKNode(rt *runtime.Runtime) string {
+	for _, n := range rt.Nodes() {
+		if n.DynamicGVK() {
+			return n.ID()
+		}
+	}
+	return ""
+}
+
+// decodeAsK8sAPI re-decodes the supplied objects in place using the same JSON decoder the API
+// server uses, so KRO sees the data exactly as it would reading straight from the API server.
+//
+// Standalone KRO reads observed state from the API server. We instead receive it from Crossplane
+// over gRPC, where every JSON number is a double and function-sdk-go leaves them as float64. The
+// most visible consequence is integers: KRO is happy with what it gets from the API server (int64),
+// but is not happy with the float64 type we get from gRPC/function-sdk-go if we were to pass that
+// directly to KRO.
+//
+// Round-tripping through k8sjson.Unmarshal re-decodes the data more like how reading from the API
+// server would, so the data format KRO gets matches what it expects.
+func decodeAsK8sAPI(objs ...*unstructured.Unstructured) error {
+	for _, u := range objs {
+		if u == nil || u.Object == nil {
+			continue
+		}
+		b, err := json.Marshal(u.Object)
+		if err != nil {
+			return errors.Wrapf(err, "cannot marshal %s/%s", u.GetKind(), u.GetName())
+		}
+		out := map[string]any{}
+		if err := k8sjson.Unmarshal(b, &out); err != nil {
+			return errors.Wrapf(err, "cannot unmarshal %s/%s", u.GetKind(), u.GetName())
+		}
+		u.Object = out
+	}
+	return nil
+}
+
+// collectGVKs returns the GVKs for the XR and every resource in the graph. KRO
+// doesn't type check a resource whose apiVersion or kind is computed by CEL,
+// so it doesn't need a schema for one.
+func collectGVKs(xrGVK schema.GroupVersionKind, nodes []v1alpha1.Node) ([]schema.GroupVersionKind, error) {
+	gvks := []schema.GroupVersionKind{xrGVK}
+	seen := map[schema.GroupVersionKind]bool{xrGVK: true}
+	err := walkNodes(nodes, "", func(path string, n *v1alpha1.Node) error {
+		u, err := nodeObject(path, n)
+		if err != nil || u == nil || dynamicGVK(u) {
+			return err
+		}
+		if gvk := u.GroupVersionKind(); !seen[gvk] {
+			seen[gvk] = true
+			gvks = append(gvks, gvk)
+		}
+		return nil
+	})
+	return gvks, err
+}
+
+func requireSchemas(req *fnv1.RunFunctionRequest, rsp *fnv1.RunFunctionResponse, gvks []schema.GroupVersionKind) {
+	// If Crossplane supports required_schemas (v2.2+), use those exclusively.
+	if request.HasCapability(req, fnv1.Capability_CAPABILITY_REQUIRED_SCHEMAS) {
+		for _, gvk := range gvks {
+			response.RequireSchema(rsp, gvk.String(), gvk.GroupVersion().String(), gvk.Kind)
+		}
+		return
+	}
+
+	// Crossplane doesn't support required_schemas, fall back to requesting CRDs
+	// via required_resources.
+	if rsp.GetRequirements() == nil {
+		rsp.Requirements = &fnv1.Requirements{}
+	}
+
+	resources := map[string]*fnv1.ResourceSelector{}
+	for _, gvk := range gvks {
+		resources[gvk.String()] = &fnv1.ResourceSelector{
+			ApiVersion: "apiextensions.k8s.io/v1",
+			Kind:       "CustomResourceDefinition",
+			Match: &fnv1.ResourceSelector_MatchName{
+				MatchName: strings.ToLower(flect.Pluralize(gvk.Kind) + "." + gvk.Group),
+			},
+		}
+	}
+
+	rsp.Requirements.Resources = resources
+}
+
+func (f *Function) buildResolver(req *fnv1.RunFunctionRequest, gvks []schema.GroupVersionKind, xrGVK schema.GroupVersionKind) (resolver.SchemaResolver, *spec.Schema, error) {
+	// If Crossplane supports required_schemas (v2.2+), use those exclusively.
+	if request.HasCapability(req, fnv1.Capability_CAPABILITY_REQUIRED_SCHEMAS) {
+		return f.buildResolverFromSchemas(req, gvks, xrGVK)
+	}
+
+	return f.buildResolverFromCRDs(req, gvks, xrGVK)
+}
+
+// buildResolverFromSchemas attempts to build a resolver from Crossplane's required_schemas.
+// Returns (nil, nil, nil) if schemas aren't available yet (not an error).
+// Returns (resolver, xrSchema, nil) on success.
+// Returns (nil, nil, error) on fatal errors.
+func (f *Function) buildResolverFromSchemas(req *fnv1.RunFunctionRequest, gvks []schema.GroupVersionKind, xrGVK schema.GroupVersionKind) (resolver.SchemaResolver, *spec.Schema, error) {
+	reqSchemas := request.GetRequiredSchemas(req)
+	if len(reqSchemas) == 0 {
+		// Crossplane hasn't sent any schemas yet
+		return nil, nil, nil
+	}
+
+	schemas := make(map[schema.GroupVersionKind]*spec.Schema)
+	for _, gvk := range gvks {
+		s, ok := reqSchemas[gvk.String()]
+		if !ok {
+			// This GVK wasn't in the response, log it but continue
+			f.log.Debug("Schema not in required_schemas response", "gvk", gvk.String())
+			continue
+		}
+
+		if s == nil {
+			// Schema exists but has no content, log it but continue
+			f.log.Debug("Schema has no OpenAPI v3 content", "gvk", gvk.String())
+			continue
+		}
+
+		// convert the schema protobuf struct to the schema type KRO expects
+		specSchema, err := structToSpecSchema(s)
+		if err != nil {
+			return nil, nil, errors.Wrapf(err, "cannot convert schema for %q", gvk)
+		}
+
+		schemas[gvk] = specSchema
+	}
+
+	// Crossplane responded with required schemas, but we have no usable schemas from the response.
+	if len(schemas) == 0 {
+		return nil, nil, errors.New("no usable schemas found in response")
+	}
+
+	// Create the schema map resolver
+	schemaMapResolver := schemaresolver.NewSchemaMapResolver(schemas)
+	combinedResolver := schemaresolver.NewCombinedResolverFromSchemas(schemaMapResolver)
+
+	// Get XR schema from the combined resolver.
+	xrSchema, err := combinedResolver.ResolveSchema(xrGVK)
+	if err != nil {
+		return nil, nil, errors.Wrapf(err, "cannot resolve schema for XR %q", xrGVK)
+	}
+	if xrSchema == nil {
+		return nil, nil, errors.Errorf("schema for XR %q not found", xrGVK)
+	}
+
+	f.log.Debug("Using required_schemas path")
+	return combinedResolver, xrSchema, nil
+}
+
+// buildResolverFromCRDs attempts to build a resolver by extracting schemas from CRDs.
+// Returns (nil, nil, nil) if CRDs aren't available yet (not an error).
+// Returns (resolver, xrSchema, nil) on success.
+// Returns (nil, nil, error) on fatal errors.
+func (f *Function) buildResolverFromCRDs(req *fnv1.RunFunctionRequest, gvks []schema.GroupVersionKind, xrGVK schema.GroupVersionKind) (resolver.SchemaResolver, *spec.Schema, error) {
+	requiredResources, err := request.GetRequiredResources(req)
+	if err != nil {
+		return nil, nil, errors.Wrap(err, "cannot get required resources")
+	}
+	if len(requiredResources) == 0 {
+		// Crossplane hasn't sent any required resources yet.
+		return nil, nil, nil
+	}
+
+	crds := make([]*extv1.CustomResourceDefinition, 0, len(gvks))
+	for _, gvk := range gvks {
+		resources, ok := requiredResources[gvk.String()]
+		if !ok {
+			// This GVK wasn't in the response - Crossplane might not have
+			// processed our requirements yet.
+			f.log.Debug("CRD not in required_resources response", "gvk", gvk.String())
+			return nil, nil, nil
+		}
+
+		if len(resources) == 0 {
+			// Crossplane is telling us the CRD doesn't exist.
+			// This might be a built-in type without a CRD.
+			f.log.Debug("CRD unavailable", "gvk", gvk.String())
+			continue
+		}
+
+		// convert from the unstructured CRD to a strongly typed CRD. Note that
+		// we should only have at most one CRD for each GVK.
+		ucrd := resources[0].Resource.Object
+		crd := &extv1.CustomResourceDefinition{}
+		if err := k8sruntime.DefaultUnstructuredConverter.FromUnstructured(ucrd, crd); err != nil {
+			return nil, nil, errors.Wrapf(err, "cannot convert CRD for %q", gvk)
+		}
+
+		crds = append(crds, crd)
+	}
+
+	// Crossplane responded to our request for CRDs, but we have no usable CRDS from the response.
+	if len(crds) == 0 {
+		return nil, nil, errors.New("no usable CRDs found in response")
+	}
+
+	// Create combined resolver from CRDs.
+	crdResolver, err := schemaresolver.NewCRDSchemaResolver(crds)
+	if err != nil {
+		return nil, nil, errors.Wrap(err, "cannot create schema resolver from CRDs")
+	}
+	combinedResolver := schemaresolver.NewCombinedResolverFromCRDs(crdResolver)
+
+	// Get XR schema from the combined resolver.
+	xrSchema, err := combinedResolver.ResolveSchema(xrGVK)
+	if err != nil {
+		return nil, nil, errors.Wrapf(err, "cannot resolve schema for XR %q", xrGVK)
+	}
+	if xrSchema == nil {
+		return nil, nil, errors.Errorf("schema for XR %q not found", xrGVK)
+	}
+
+	f.log.Debug("Using required_resources CRD path")
+	return combinedResolver, xrSchema, nil
+}
+
+// requiredExternalResources returns the resources Crossplane fetched for each
+// external ref, by the ref's name (see executor.ComposedName). A ref Crossplane
+// hasn't answered yet has no entry.
+func requiredExternalResources(req *fnv1.RunFunctionRequest, nodes []v1alpha1.Node) (map[string][]*unstructured.Unstructured, error) {
+	all, err := request.GetRequiredResources(req)
+	if err != nil {
+		return nil, errors.Wrap(err, "cannot get required resources")
+	}
+	out := map[string][]*unstructured.Unstructured{}
+	err = walkNodes(nodes, "", func(path string, n *v1alpha1.Node) error {
+		if n.Ref == nil {
+			return nil
+		}
+		found, ok := all[executor.ComposedName(path)]
+		if !ok {
+			return nil
+		}
+		objs := make([]*unstructured.Unstructured, len(found))
+		for i := range found {
+			objs[i] = found[i].Resource
+		}
+		if err := decodeAsK8sAPI(objs...); err != nil {
+			return errors.Wrapf(err, "cannot decode external resources for %q as Kubernetes API objects", path)
+		}
+		out[executor.ComposedName(path)] = objs
+		return nil
+	})
+	return out, err
+}
+
+// fetching returns true if we've asked Crossplane for an external ref that it
+// hasn't fetched for us yet. A ref that Crossplane looked for but didn't find
+// still comes back to us as an empty entry, so we don't count that one.
+func fetching(selectors map[string]*fnv1.ResourceSelector, required map[string][]*unstructured.Unstructured) bool {
+	for id := range selectors {
+		if _, ok := required[id]; !ok {
+			return true
+		}
+	}
+	return false
+}
+
+// groupObservedByNodeID groups observed composed resources by the name of the
+// node they belong to (see executor.ComposedName). A single resource's composed
+// resource name is the node's name. A collection item's is the node's name,
+// "-", and the item's metadata.name (e.g., "subnets-my-app-us-east-1"), and it
+// has the kro.run/collection-index label set.
+func groupObservedByNodeID(log logging.Logger, ocds map[resource.Name]resource.ObservedComposed, rt *runtime.Runtime) map[string][]*unstructured.Unstructured {
+	observedByNodeID := make(map[string][]*unstructured.Unstructured)
+	for name, r := range ocds {
+		id, n := templateNodeFor(rt.Program(), string(name))
+		_, isCollectionItem := r.Resource.GetLabels()[metadata.CollectionIndexLabel]
+		if n != nil && n.IsCollection() == isCollectionItem {
+			observedByNodeID[id] = append(observedByNodeID[id], &r.Resource.Unstructured)
+			continue
+		}
+		// This resource doesn't match any node - might be from a different function
+		// or a stale resource. Skip it.
+		log.Debug("Observed resource has no matching node", "name", name)
+	}
+
+	return observedByNodeID
+}
+
+// templateNodeFor returns the name of the template node a composed resource
+// name belongs to, and the node itself, or nil if there isn't one. Node IDs are only
+// letters and digits, so the name up to the first "-" is always a node ID. If
+// that node is a nested graph, the rest of the name belongs to a node inside
+// it. If it's a collection, the rest is an item's metadata.name.
+func templateNodeFor(p *compiler.Program, name string) (string, *compiler.Node) {
+	id, rest, more := strings.Cut(name, "-")
+	n := p.Nodes[id]
+	switch {
+	case n == nil:
+		return "", nil
+	case n.Kind == compiler.NodeKindGraph && more && n.SubProgram != nil:
+		childID, child := templateNodeFor(n.SubProgram, rest)
+		if child == nil {
+			return "", nil
+		}
+		return id + "-" + childID, child
+	case n.Kind == compiler.NodeKindTemplate && n.IsCollection() == more:
+		return id, n
+	}
+	return "", nil
+}
+
+// setAuthorConditions evaluates the conditions block of the ResourceGraph's
+// status (runtime.newCondition(...) expressions) and sets each resulting
+// condition on the XR.
+func setAuthorConditions(log logging.Logger, rsp *fnv1.RunFunctionResponse, rt *runtime.Runtime, rgd *v1alpha1.ResourceGraphDefinition, allReady bool) {
+	status := metav1.ConditionFalse
+	if allReady {
+		status = metav1.ConditionTrue
+	}
+
+	// runtime.condition(schema, ...) reads KRO's built-in instance conditions,
+	// which a function doesn't compute, so we approximate them from this run.
+	// GraphResolved is always True, because we only get here once the graph has
+	// compiled and run without a hard error. ResourcesReady and Ready are True
+	// once every resource is ready. InstanceManaged is about KRO's own
+	// finalizers and labels, so we leave it out.
+	builtins := []v1alpha1.Condition{
+		{Type: v1alpha1.InstanceConditionTypeGraphResolved, Status: metav1.ConditionTrue},
+		{Type: v1alpha1.InstanceConditionTypeResourcesReady, Status: status},
+		{Type: v1alpha1.InstanceConditionTypeReady, Status: status},
+	}
+
+	// A condition that's waiting for data, or whose expression fails, is left
+	// out. Crossplane only updates the conditions we return, so it keeps its
+	// last value on the XR.
+	conds, incomplete, err := rgdadapter.ProjectInstanceConditions(rt, rgd, builtins, 0)
+	if err != nil {
+		response.Warning(rsp, errors.Wrap(err, "cannot evaluate status conditions"))
+	}
+	if incomplete {
+		log.Debug("Some status conditions are waiting for data")
+	}
+	for _, c := range conds {
+		if xpv1.IsSystemConditionType(xpv2.ConditionType(c.ConditionType)) {
+			// Crossplane sets these itself, and ignores them from a function.
+			response.Warning(rsp, errors.Errorf("cannot set condition %q: Crossplane reserves this condition type", c.ConditionType))
+			continue
+		}
+
+		var opt *response.ConditionOption
+		switch metav1.ConditionStatus(c.Status) { //nolint:exhaustive // anything else is Unknown
+		case metav1.ConditionTrue:
+			opt = response.ConditionTrue(rsp, c.ConditionType, c.Reason)
+		case metav1.ConditionFalse:
+			opt = response.ConditionFalse(rsp, c.ConditionType, c.Reason)
+		default:
+			opt = response.ConditionUnknown(rsp, c.ConditionType, c.Reason)
+		}
+		if c.Message != "" {
+			opt = opt.WithMessage(c.Message)
+		}
+		opt.TargetComposite()
+	}
+}
+
+// structToSpecSchema converts a protobuf Struct (as returned by Crossplane's
+// required_schemas) to a kube-openapi spec.Schema.
+func structToSpecSchema(s *structpb.Struct) (*spec.Schema, error) {
+	if s == nil {
+		return nil, errors.New("schema struct is nil")
+	}
+
+	// Convert protobuf Struct to JSON bytes
+	jsonBytes, err := protojson.Marshal(s)
+	if err != nil {
+		return nil, errors.Wrap(err, "cannot marshal struct to JSON")
+	}
+
+	// Unmarshal JSON into spec.Schema
+	schema := &spec.Schema{}
+	if err := json.Unmarshal(jsonBytes, schema); err != nil {
+		return nil, errors.Wrap(err, "cannot unmarshal JSON to spec.Schema")
+	}
+
+	return schema, nil
+}
+
+===== engine.go =====
+package main
+
+import (
+	"encoding/json"
+	"strings"
+
+	"github.com/kubernetes-sigs/kro/api/v1alpha1"
+	"github.com/kubernetes-sigs/kro/pkg/cel"
+	kroschema "github.com/kubernetes-sigs/kro/pkg/graph/schema"
+	"github.com/kubernetes-sigs/kro/pkg/graphengine/compiler"
+	"github.com/kubernetes-sigs/kro/pkg/graphengine/rgdadapter"
+	"github.com/kubernetes-sigs/kro/pkg/graphengine/runtime"
+	"k8s.io/apimachinery/pkg/api/meta"
+	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
+	"k8s.io/apimachinery/pkg/runtime/schema"
+	k8sjson "k8s.io/apimachinery/pkg/util/json"
+	"k8s.io/apiserver/pkg/cel/openapi/resolver"
+	"k8s.io/kube-openapi/pkg/validation/spec"
+
+	"github.com/crossplane/crossplane-runtime/v2/pkg/errors"
+
+	input "github.com/crossplane-contrib/function-kro/input/v1alpha1"
+)
+
+// resourceGraphDefinition wraps our ResourceGraph input in a KRO
+// ResourceGraphDefinition, so KRO's RGD adapter can use it as is. The
+// schema block only has the XR's group, version, kind and scope. It has no
+// SimpleSchema spec because we get the XR's OpenAPI schema from Crossplane
+// instead.
+func resourceGraphDefinition(rg *input.ResourceGraph, xr *unstructured.Unstructured) *v1alpha1.ResourceGraphDefinition {
+	gvk := xr.GroupVersionKind()
+	scope := v1alpha1.ResourceScopeNamespaced
+	if xr.GetNamespace() == "" {
+		scope = v1alpha1.ResourceScopeCluster
+	}
+	return &v1alpha1.ResourceGraphDefinition{
+		Name: rg.GetName(),
+		Spec: v1alpha1.ResourceGraphDefinitionSpec{
+			Schema: &v1alpha1.Schema{
+				Group:      gvk.Group,
+				APIVersion: gvk.Version,
+				Kind:       gvk.Kind,
+				Scope:      scope,
+				Status:     rg.Status,
+			},
+			Resources: rg.Resources,
+		},
+	}
+}
+
+// newRuntime builds the KRO runtime for the input and XR. For a ResourceGraph,
+// KRO translates the RGD into a graph and adds the XR to it as a def node named
+// `schema`. A Graph has no `schema` node, so we add one the same way, which lets
+// a Graph read the XR like a ResourceGraph does.
+func newRuntime(rgd *v1alpha1.ResourceGraphDefinition, g *input.Graph, xr *unstructured.Unstructured, c rgdadapter.Compiler, opts ...runtime.Option) (*runtime.Runtime, error) {
+	if g == nil {
+		rt, _, err := rgdadapter.BuildRuntimeForInstance(rgd, xr, c, opts...)
+		return rt, err
+	}
+	schemaNode, err := rgdadapter.InstanceSchemaNode(xr)
+	if err != nil {
+		return nil, err
+	}
+	graph := &v1alpha1.Graph{
+		// KRO puts namespaced resources in the graph's namespace when their
+		// template doesn't set one.
+		Name:      xr.GetName(),
+		Namespace: xr.GetNamespace(),
+		Spec:      v1alpha1.GraphSpec{Nodes: append([]v1alpha1.Node{schemaNode}, g.Nodes...)},
+	}
+	// The XR's fields are data, so we tell KRO not to treat any ${...} in them
+	// as CEL.
+	prog, err := c.CompileWithOptions(graph, compiler.WithLiteralNode(rgdadapter.SchemaNodeID))
+	if err != nil {
+		return nil, err
+	}
+	return runtime.New(prog, graph, opts...), nil
+}
+
+// restMapperFor returns a REST mapper for every GVK the graph uses. A function
+// can't ask the API server which kinds are namespaced, so we make some educated
+// guesses here to include them in the REST mapper we'll give to KRO that it
+// uses to fill in namespaces and to check templates later on.
+//
+// 1. Crossplane only lets a namespaced XR compose resources in its own
+// namespace, so for a namespaced XR every kind is namespaced.
+//
+// 2. For a cluster-scoped XR, a kind is namespaced only if some template or
+// external ref sets a namespace on it.
+//
+// Because we just infer the scope from the templates, and we don't know if the
+// author has made a real mistake, KRO won't have the information it needs to
+// do a real check. This loses some strict validation capabilities of KRO, but
+// is a trade-off we accept for functions not having API server access.
+//
+// A kind that CEL computes isn't known until KRO renders it, so the mapper
+// guesses its scope from the XR's: namespaced for a namespaced XR, and
+// cluster-scoped otherwise. A template for a cluster-scoped XR can still set a
+// namespace itself, which KRO keeps.
+func restMapperFor(xr *unstructured.Unstructured, nodes []v1alpha1.Node) (meta.RESTMapper, error) {
+	rm := meta.NewDefaultRESTMapper(nil)
+
+	xrNamespaced := xr.GetNamespace() != ""
+	xrScope := meta.RESTScopeRoot
+	if xrNamespaced {
+		xrScope = meta.RESTScopeNamespace
+	}
+	rm.Add(xr.GroupVersionKind(), xrScope)
+
+	namespaced := map[schema.GroupVersionKind]bool{}
+	err := walkNodes(nodes, "", func(path string, n *v1alpha1.Node) error {
+		u, err := nodeObject(path, n)
+		if err != nil || u == nil || dynamicGVK(u) {
+			return err
+		}
+		gvk := u.GroupVersionKind()
+		namespaced[gvk] = namespaced[gvk] || xrNamespaced || u.GetNamespace() != ""
+		return nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	for gvk, ns := range namespaced {
+		scope := meta.RESTScopeRoot
+		if ns {
+			scope = meta.RESTScopeNamespace
+		}
+		rm.Add(gvk, scope)
+	}
+	return &scopeGuessingMapper{RESTMapper: rm, scope: xrScope}, nil
+}
+
+// scopeGuessingMapper maps a kind it doesn't know to the scope we guess for
+// kinds computed by CEL.
+type scopeGuessingMapper struct {
+	meta.RESTMapper
+
+	scope meta.RESTScope
+}
+
+func (m *scopeGuessingMapper) RESTMapping(gk schema.GroupKind, versions ...string) (*meta.RESTMapping, error) {
+	mapping, err := m.RESTMapper.RESTMapping(gk, versions...)
+	if !meta.IsNoMatchError(err) || len(versions) == 0 {
+		return mapping, err
+	}
+	gvk := gk.WithVersion(versions[0])
+	gvr, _ := meta.UnsafeGuessKindToResource(gvk)
+	return &meta.RESTMapping{Resource: gvr, GroupVersionKind: gvk, Scope: m.scope}, nil
+}
+
+// walkNodes calls fn for every node, including the nodes of nested graphs. A
+// node's path is its ID, prefixed with the IDs of the graphs it's nested in,
+// like "backend/deployment". KRO identifies nested nodes the same way.
+func walkNodes(nodes []v1alpha1.Node, prefix string, fn func(path string, n *v1alpha1.Node) error) error {
+	for i := range nodes {
+		n := &nodes[i]
+		path := prefix + n.ID
+		if err := fn(path, n); err != nil {
+			return err
+		}
+		if n.Graph == nil {
+			continue
+		}
+		sub := v1alpha1.GraphSpec{}
+		if err := k8sjson.Unmarshal(n.Graph.Raw, &sub); err != nil {
+			return errors.Wrapf(err, "cannot unmarshal graph %q", path)
+		}
+		if err := walkNodes(sub.Nodes, path+"/", fn); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// nodeObject returns the object a template, patch or external ref node is for,
+// or nil for a def or graph node. For an external ref, it has only the
+// apiVersion, kind and namespace.
+func nodeObject(path string, n *v1alpha1.Node) (*unstructured.Unstructured, error) {
+	u := &unstructured.Unstructured{Object: map[string]any{}}
+	var raw []byte
+	switch {
+	case n.Ref != nil:
+		u.SetAPIVersion(n.Ref.APIVersion)
+		u.SetKind(n.Ref.Kind)
+		u.SetNamespace(n.Ref.Metadata.Namespace)
+		return u, nil
+	case n.Template != nil:
+		raw = n.Template.Raw
+	case n.Patch != nil:
+		raw = n.Patch.Raw
+	default:
+		return nil, nil
+	}
+	if err := k8sjson.Unmarshal(raw, &u.Object); err != nil {
+		return nil, errors.Wrapf(err, "cannot unmarshal resource id %q", path)
+	}
+	return u, nil
+}
+
+// dynamicGVK returns true if CEL computes the object's apiVersion or kind.
+func dynamicGVK(u *unstructured.Unstructured) bool {
+	return strings.Contains(u.GetAPIVersion(), "${") || strings.Contains(u.GetKind(), "${")
+}
+
+// newXRSchemaCompiler wraps c so CEL that reads the `schema` variable is
+// checked against the XR's OpenAPI schema. Standalone KRO uses the RGD's
+// SimpleSchema, which a composition function doesn't have; Crossplane sends
+// the XR's OpenAPI schema instead. Pass the result to
+// rgdadapter.BuildRuntimeForInstance.
+//
+// BuildRuntimeForInstance sets its own type for the `schema` node with
+// compiler.WithNodeSchemaOverride. We append ours after its options, and the
+// compiler keeps the last override for a node.
+func newXRSchemaCompiler(c rgdadapter.Compiler, rgd *v1alpha1.ResourceGraphDefinition, xrSchema *spec.Schema) (rgdadapter.Compiler, error) {
+	s, err := instanceSchemaForCEL(rgd, xrSchema)
+	if err != nil {
+		return nil, err
+	}
+	return &xrSchemaCompiler{Compiler: c, schema: s}, nil
+}
+
+type xrSchemaCompiler struct {
+	rgdadapter.Compiler
+
+	schema *spec.Schema
+}
+
+func (c *xrSchemaCompiler) CompileWithOptions(g *v1alpha1.Graph, opts ...compiler.CompileOption) (*compiler.Program, error) {
+	// Use the XR's schema for schema.*, including the context property
+	// RunFunction adds. Without it, CEL that reads schema.spec or
+	// schema.context fails to compile.
+	opts = append(opts, compiler.WithNodeSchemaOverride(rgdadapter.SchemaNodeID, c.schema))
+	return c.Compiler.CompileWithOptions(g, opts...)
+}
+
+// instanceSchemaForCEL builds the type of the `schema` variable from the XR's
+// schema, the way KRO's graph.InstanceSchemaForCEL builds it from the RGD's
+// SimpleSchema. It drops status, because KRO doesn't let resources read the
+// XR's status, and replaces metadata with KRO's standard ObjectMeta schema,
+// without namespace for a cluster-scoped XR.
+func instanceSchemaForCEL(rgd *v1alpha1.ResourceGraphDefinition, xrSchema *spec.Schema) (*spec.Schema, error) {
+	out, err := copySchema(xrSchema)
+	if err != nil {
+		return nil, errors.Wrap(err, "cannot copy XR schema")
+	}
+	delete(out.Properties, "status")
+	if out.Properties == nil {
+		out.Properties = map[string]spec.Schema{}
+	}
+	out.Properties["metadata"] = kroschema.ObjectMetaSchema
+	if rgd.Spec.Schema != nil && rgd.Spec.Schema.Scope == v1alpha1.ResourceScopeCluster {
+		out.Properties["metadata"] = kroschema.NamespacelessObjectMetaSchema
+	}
+	return out, nil
+}
+
+// copySchema deep copies a schema. spec.Schema has no DeepCopy, so we
+// round-trip it through JSON.
+func copySchema(s *spec.Schema) (*spec.Schema, error) {
+	data, err := json.Marshal(s)
+	if err != nil {
+		return nil, err
+	}
+	out := &spec.Schema{}
+	if err := json.Unmarshal(data, out); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// schemalessStatusResolver returns the XR's schema with status as an open
+// object. KRO checks the ResourceGraph's status fields against the XR's
+// schema. Standalone KRO generates the status schema from those same fields,
+// so they always match, but an XRD's status schema is written by hand and
+// might not. So we don't check status against the XRD.
+type schemalessStatusResolver struct {
+	resolver.SchemaResolver
+
+	gvk schema.GroupVersionKind
+}
+
+func (r *schemalessStatusResolver) ResolveSchema(gvk schema.GroupVersionKind) (*spec.Schema, error) {
+	s, err := r.SchemaResolver.ResolveSchema(gvk)
+	if err != nil || s == nil || gvk != r.gvk {
+		return s, err
+	}
+	out, err := copySchema(s)
+	if err != nil {
+		return nil, errors.Wrap(err, "cannot copy XR schema")
+	}
+	if out.Properties == nil {
+		out.Properties = map[string]spec.Schema{}
+	}
+	status := spec.Schema{Type: []string{"object"}}
+	status.AddExtension(cel.XKubernetesPreserveUnknownFields, true)
+	out.Properties["status"] = status
+	return out, nil
+}
+
+===== kro/graphengine/executor/executor.go =====
+// Copyright 2026 The Kubernetes Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+// Package executor converges the cluster toward the desired state encoded
+// in a runtime.Runtime. Implementations differ in how they track ownership
+// (none, labels, ApplySet), wait for readiness, and prune drift. The Graph
+// reconciler consumes whichever implementation is wired in.
+package executor
+
+import (
+	"context"
+	"errors"
+	"fmt"
+
+	"k8s.io/apimachinery/pkg/types"
+
+	expv1alpha1 "github.com/kubernetes-sigs/kro/api/v1alpha1"
+	"github.com/kubernetes-sigs/kro/pkg/graphengine/runtime"
+	"github.com/kubernetes-sigs/kro/pkg/graphengine/watchrouter"
+)
+
+// FieldManager is the field-manager identity all SSA writes use. Keep it
+// stable across versions so re-applies don't fight prior writes.
+const FieldManager = "kro.run/applyset"
+
+// ErrNotReady is the sentinel an executor returns when one or more nodes
+// applied successfully but their readyWhen conditions evaluate false. The
+// reconciler treats this as a soft "requeue and retry" rather than a hard
+// error — the user's spec is fine, the cluster just hasn't converged yet.
+var ErrNotReady = errors.New("executor: node not ready")
+
+// ErrResourceDeleting is the sentinel signaling that a managed object an
+// executor wanted to apply is still terminating (has a deletionTimestamp).
+// The node is held soft not-ready so its dependents gate and the reconcile
+// requeues, and it is distinguishable so the reconciler can surface the
+// "ResourceDeleting" condition reason. It always also satisfies
+// errors.Is(err, ErrNotReady).
+var ErrResourceDeleting = errors.New("executor: resource is being deleted")
+
+// ErrDuplicateIdentity is the sentinel signaling that two DISTINCT nodes
+// rendered the same Kubernetes object identity (GVK + namespace + name) in one
+// Apply walk. It is a HARD error surfaced BEFORE the second node's write, so an
+// invalid graph cannot clobber a shared target (or, on the standalone-Graph
+// path, cannot leave two same-Graph template managers force-reclaiming each
+// other's fields forever while the Graph reports Ready). It does NOT satisfy
+// errors.Is(err, ErrNotReady): a duplicate identity is a permanent graph
+// misconfiguration the author must fix, not a converge-and-retry condition.
+var ErrDuplicateIdentity = errors.New("executor: duplicate resource identity across nodes")
+
+// ResourceDeletingError carries the identity of a managed object that is
+// currently terminating so the reconciler can build a condition message.
+// Detect it with errors.Is(err, ErrResourceDeleting)
+// or extract it with errors.As(err, &*ResourceDeletingError). Its Is method
+// reports both ErrResourceDeleting (for the distinguishable terminating
+// signal) and ErrNotReady (so generic soft-not-ready handling gates
+// dependents and requeues without a hard failure).
+type ResourceDeletingError struct {
+	NodeID    string
+	Namespace string
+	Name      string
+}
+
+func (e *ResourceDeletingError) Error() string {
+	return fmt.Sprintf(
+		"resource %q for node %q is currently being deleted; "+
+			"waiting for deletion to complete before continuing reconciliation",
+		e.ref(),
+		e.NodeID,
+	)
+}
+
+// ref renders "<namespace>/<name>" (or just "<name>" for cluster-scoped
+// objects) so the condition message contains the exact
+// `resource "<ns>/<name>"` substring specs assert on.
+func (e *ResourceDeletingError) ref() string {
+	if e.Namespace == "" {
+		return e.Name
+	}
+	return e.Namespace + "/" + e.Name
+}
+
+// Is makes the typed error satisfy both sentinels: ErrResourceDeleting for
+// the distinguishable terminating case and ErrNotReady so the executor's and
+// reconciler's generic soft-not-ready paths treat it as a requeue.
+func (e *ResourceDeletingError) Is(target error) bool {
+	return target == ErrResourceDeleting || target == ErrNotReady
+}
+
+// ApplyResult records what an Apply call observed. The Reconciler uses
+// it to drive the prune set: Applied lists entries whose identities we
+// know this cycle; Unresolved lists NodeIDs whose Resolve hit data-
+// pending (we can't enumerate their identities, so the Reconciler keeps
+// their previous entries as "uncertain — still wanted").
+//
+// Order matters: Applied is appended in topological apply order so
+// reverse iteration gives reverse-apply order on prune.
+type ApplyResult struct {
+	Applied    []expv1alpha1.ManagedResource
+	Unresolved []string // NodeIDs whose Resolve hit data-pending this cycle
+	// Contributions records one entry per patch node that applied this
+	// cycle. Patch nodes contribute fields to resources they do not own,
+	// so they are tracked separately from Applied — they are never pruned
+	// or deleted, only released (SSA field-manager removal) when the patch
+	// node is gone.
+	Contributions []Contribution
+}
+
+// Contribution identifies fields a patch node applied to a target resource
+// under a dedicated field manager. On prune the fields owned by FieldManager
+// are released (an empty SSA apply) so the target keeps every other field and
+// is never deleted.
+type Contribution struct {
+	APIVersion   string `json:"apiVersion"`
+	Kind         string `json:"kind"`
+	Namespace    string `json:"namespace,omitempty"`
+	Name         string `json:"name"`
+	Subresource  string `json:"subresource,omitempty"`
+	FieldManager string `json:"fieldManager"`
+}
+
+// ToleratedRejection describes a collection item whose server-side-apply UPDATE
+// was rejected as Invalid/BadRequest on an existing object and tolerated. The
+// live object is kept and the node still converges, so an immutable-field update
+// does not wedge the instance. This signal does not affect readiness or requeue;
+// other update failures hold the node not-ready instead.
+type ToleratedRejection struct {
+	NodeID     string // fully-qualified node path
+	APIVersion string // target apiVersion ("apps/v1", "v1", ...)
+	Kind       string // target kind
+	Namespace  string
+	Name       string
+	// Reason classifies the validation rejection ("field immutable" or "invalid request").
+	Reason string
+	// Cause is the raw API error string, for the log/event detail.
+	Cause string
+}
+
+// Interface is the cluster-I/O surface used by the Graph reconciler.
+// Implementations should treat Apply as idempotent and Delete as tolerant
+// of partial prior progress (NotFound is success).
+type Interface interface {
+	// Apply walks the runtime in topological order, resolves each node's
+	// desired state, registers a watch with the supplied Watcher, and
+	// applies the resource to the cluster.
+	//
+	// Soft errors (ErrDataPending from Resolve / IsIgnored,
+	// ErrWaitingForReadiness from CheckReadiness) do not abort the walk
+	// — they are recorded and returned wrapped as ErrNotReady, while
+	// the walk continues so every reachable node still declares its
+	// watch and contributes its identities to Applied. Hard errors
+	// (apply 5xx, type errors, unsupported kinds) do not abort the walk
+	// either: the failing node is recorded (and never marked ready, so
+	// its dependents stay gated), independent nodes still run, and the
+	// hard errors are joined and returned after the walk, dominating any
+	// soft signal. Applied carries everything that reached the cluster.
+	//
+	// The Watcher is the per-Graph handle obtained from the dynamic
+	// controller; pass watchrouter.NoopWatcher{} when drift
+	// detection is not desired (CLI / dry runs).
+	Apply(ctx context.Context, rt *runtime.Runtime, w watchrouter.Watcher) (ApplyResult, error)
+
+	// Delete removes the supplied managed resources from the cluster in
+	// the reverse of the slice's order. UID precondition is applied per
+	// entry so we never remove an impostor that replaced our resource
+	// out of band. NotFound is tolerated. Safe to call repeatedly.
+	//
+	// UID-free entries require a nonempty ownerUID and a readable object with
+	// this Graph's template manager and no peer template manager. Deletion uses
+	// both UID and resourceVersion from that snapshot; conflicts remain errors.
+	// NotFound or NoMatch GETs skip the entry; other GET errors, including Forbidden,
+	// propagate. DELETE NotFound is success; DELETE Forbidden and NoMatch are errors.
+	//
+	// Unlike Apply, Delete does not consult the runtime — it operates
+	// purely from the persisted tracking record. This means a Graph
+	// whose spec was edited (template renamed, forEach shrunk, node
+	// removed) can still be deleted cleanly: the record knows what was
+	// applied, regardless of what the current spec would re-derive.
+	Delete(ctx context.Context, ownerUID types.UID, resources []expv1alpha1.ManagedResource) error
+
+	// Release relinquishes the fields each Contribution's field manager
+	// owns on its target by server-side applying an object that carries
+	// only identity (apiVersion/kind/metadata.name[+namespace]) under that
+	// manager. SSA drops every field the manager previously owned while
+	// leaving the object and other managers' fields intact. A target that
+	// no longer exists (NotFound) is tolerated. Safe to call repeatedly.
+	Release(ctx context.Context, contributions []Contribution) error
+}
+
+===== kro/graphengine/executor/crossplane.go =====
+package executor
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"strconv"
+	"strings"
+
+	apierrors "k8s.io/apimachinery/pkg/api/errors"
+	"k8s.io/apimachinery/pkg/api/meta"
+	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
+	"k8s.io/apimachinery/pkg/labels"
+	"k8s.io/apimachinery/pkg/runtime/schema"
+	"k8s.io/apimachinery/pkg/selection"
+	"sigs.k8s.io/controller-runtime/pkg/client"
+
+	expv1alpha1 "github.com/kubernetes-sigs/kro/api/v1alpha1"
+	"github.com/kubernetes-sigs/kro/pkg/graphengine/compiler"
+	"github.com/kubernetes-sigs/kro/pkg/graphengine/runtime"
+	"github.com/kubernetes-sigs/kro/pkg/metadata"
+
+	fnv1 "github.com/crossplane/function-sdk-go/proto/v1"
+	"github.com/crossplane/function-sdk-go/resource"
+	"github.com/crossplane/function-sdk-go/resource/composed"
+)
+
+// Crossplane stands in for the API server when Simple runs inside a
+// composition function. Simple reads observed composed resources and the
+// external resources Crossplane fetched from it, and writes desired composed
+// resources, the external resources to fetch, and the XR status to it.
+// Crossplane applies, watches and garbage collects composed resources itself.
+type Crossplane struct {
+	// The XR this function is running for.
+	xr *unstructured.Unstructured
+
+	// mapper answers Simple's REST mapping lookups.
+	mapper meta.RESTMapper
+
+	// Observed composed resources, grouped by node name (see ComposedName).
+	Observed map[string][]*unstructured.Unstructured
+
+	// Required resources Crossplane fetched for external refs, by node name. A
+	// missing key means Crossplane hasn't answered the requirement yet; a
+	// present but empty slice means nothing matched.
+	Required map[string][]*unstructured.Unstructured
+
+	// Desired composed resources, keyed by composed resource name.
+	Desired map[resource.Name]*resource.DesiredComposed
+
+	// Selectors for the external refs Crossplane should fetch, by node name.
+	ExternalRefSelectors map[string]*fnv1.ResourceSelector
+
+	// Status is the desired XR status, merged from every patch to the XR's
+	// status, including the one KRO adds for a ResourceGraph's status block.
+	// Fields whose data is still pending are left out.
+	Status map[string]any
+
+	// What emitTemplate returned for each node, by node name. markReady uses it
+	// to set readiness on desired composed resources after the walk.
+	emitted map[string]emission
+
+	// Hard errors from preserve, which Apply returns after the walk.
+	errs []error
+}
+
+// emission records what emitTemplate returned as desired state for a node.
+type emission struct {
+	node  *runtime.Node
+	names []resource.Name
+
+	// observed is true when Crossplane has created every resource the node
+	// rendered.
+	observed bool
+}
+
+// NewCrossplane returns a Crossplane holding the XR, the REST mapper, and the
+// observed composed resources and fetched external resources for one function
+// run.
+func NewCrossplane(xr *unstructured.Unstructured, mapper meta.RESTMapper, observed, required map[string][]*unstructured.Unstructured) *Crossplane {
+	return &Crossplane{
+		xr:                   xr,
+		mapper:               mapper,
+		Observed:             observed,
+		Required:             required,
+		Desired:              map[resource.Name]*resource.DesiredComposed{},
+		ExternalRefSelectors: map[string]*fnv1.ResourceSelector{},
+		emitted:              map[string]emission{},
+	}
+}
+
+// Apply walks rt with Simple, with readiness gating on, as upstream's
+// instance controller does. It returns Simple's error: one wrapping
+// ErrNotReady when some node isn't ready yet, or a hard error when a node
+// can't be processed at all.
+func (c *Crossplane) Apply(ctx context.Context, rt *runtime.Runtime) error {
+	s := &Simple{
+		GateReadiness: true,
+		Crossplane:    c,
+		Client:        restMapperClient{mapper: c.mapper},
+	}
+	// Run Simple's Apply, but note that we ignore the ApplyResult here.
+	// Upstream uses it to work out what to prune, but Crossplane prunes
+	// composed resources itself, and preserve has already kept anything Simple
+	// couldn't process in Desired.
+	_, err := s.Apply(ctx, rt, nil)
+	c.markReady()
+
+	// Errors from preserve are hard. A hard error dominates a soft one, as in
+	// Simple.Apply, so we drop err if it only says a node isn't ready.
+	if len(c.errs) > 0 {
+		if err != nil && !errors.Is(err, ErrNotReady) {
+			c.errs = append([]error{err}, c.errs...)
+		}
+		return errors.Join(c.errs...)
+	}
+	return err
+}
+
+// ComposedName returns the name Crossplane knows a node by, from its
+// qualifiedPath: the IDs of any graphs the node is nested in, then its own ID,
+// joined by "-", e.g. "backend-cm". We use it to name a node's composed
+// resources and its external ref requirement.
+func ComposedName(qualifiedPath string) string {
+	return strings.ReplaceAll(qualifiedPath, "/", "-")
+}
+
+// nameFor returns the name Crossplane knows n by. See ComposedName.
+func (s *Simple) nameFor(n *runtime.Node) string {
+	return ComposedName(s.qualifiedPath(n.ID()))
+}
+
+// restMapperClient stands in for Simple's Kubernetes client. Inside a function
+// Simple only asks it for a REST mapper, to look up whether a kind computed by
+// CEL is namespaced. Any other call panics on the nil client.
+type restMapperClient struct {
+	client.Client
+
+	mapper meta.RESTMapper
+}
+
+func (c restMapperClient) RESTMapper() meta.RESTMapper { return c.mapper }
+
+// Get takes the place of the client read in applyRef. It asks Crossplane to
+// fetch the external ref, and answers from what Crossplane fetched. It returns
+// NotFound until Crossplane has fetched it, which applyRef treats as not ready.
+func (c *Crossplane) Get(id string, key client.ObjectKey, obj *unstructured.Unstructured) error {
+	gvk := obj.GroupVersionKind()
+	sel := &fnv1.ResourceSelector{
+		ApiVersion: gvk.GroupVersion().String(),
+		Kind:       gvk.Kind,
+		Match:      &fnv1.ResourceSelector_MatchName{MatchName: key.Name},
+	}
+	if key.Namespace != "" {
+		sel.Namespace = &key.Namespace
+	}
+	c.ExternalRefSelectors[id] = sel
+
+	items := c.Required[id]
+	if len(items) == 0 {
+		return apierrors.NewNotFound(schema.GroupResource{Group: gvk.Group, Resource: gvk.Kind}, key.Name)
+	}
+	items[0].DeepCopyInto(obj)
+	return nil
+}
+
+// List takes the place of the client list in applyRefCollection. It asks
+// Crossplane to fetch the external collection, and answers from what
+// Crossplane fetched.
+//
+// Crossplane's required resources can only match exact label values, not
+// matchExpressions like `tier In (gold, silver)`
+// (https://github.com/crossplane/crossplane/issues/6744). So we ask Crossplane
+// for everything that has the selector's exact labels, which may be more than
+// the selector matches, and filter that down with the full selector here.
+func (c *Crossplane) List(id string, list *unstructured.UnstructuredList, opts ...client.ListOption) error {
+	lo := (&client.ListOptions{}).ApplyOptions(opts)
+	selector := lo.LabelSelector
+	if selector == nil {
+		selector = labels.Everything()
+	}
+
+	// applyRefCollection gives us the selector already compiled, so we read the
+	// exact label matches back out of it: each matchLabels entry compiles to an
+	// Equals requirement. With no exact matches, we ask Crossplane for every
+	// object of the kind.
+	match := map[string]string{}
+	reqs, _ := selector.Requirements()
+	for _, r := range reqs {
+		if r.Operator() == selection.Equals || r.Operator() == selection.DoubleEquals {
+			match[r.Key()] = r.ValuesUnsorted()[0]
+		}
+	}
+
+	gvk := list.GroupVersionKind()
+	sel := &fnv1.ResourceSelector{
+		ApiVersion: gvk.GroupVersion().String(),
+		Kind:       gvk.Kind,
+		Match:      &fnv1.ResourceSelector_MatchLabels{MatchLabels: &fnv1.MatchLabels{Labels: match}},
+	}
+	// An empty namespace means all namespaces.
+	if lo.Namespace != "" {
+		sel.Namespace = &lo.Namespace
+	}
+	c.ExternalRefSelectors[id] = sel
+
+	items, answered := c.Required[id]
+	if !answered {
+		return fmt.Errorf("resource %q: waiting for Crossplane to fetch %s resources: %w", id, gvk.Kind, ErrNotReady)
+	}
+	// Crossplane may have sent more than the selector matches, so apply the full
+	// selector, including any matchExpressions.
+	for _, item := range items {
+		if selector.Matches(labels.Set(item.GetLabels())) {
+			list.Items = append(list.Items, *item.DeepCopy())
+		}
+	}
+	return nil
+}
+
+// emitTemplate takes the place of applyTemplate. Instead of applying each
+// rendered object, it adds it to Crossplane's desired state.
+//
+// When applyTemplate applies an object, the API server sends back the object
+// as it now exists, including fields the server sets, and that replaces the
+// object in desired. The caller then publishes desired for dependents to read.
+// We can't apply, so we put the observed resource in desired instead, or leave
+// what we rendered if Crossplane hasn't created it yet. Dependents can use
+// fields we set, like metadata.name, in the same pass, while fields only the
+// server sets stay pending until they're observed.
+func (s *Simple) emitTemplate(rt *runtime.Runtime, n *runtime.Node, desired []*unstructured.Unstructured) ([]expv1alpha1.ManagedResource, error) {
+	c := s.Crossplane
+	id := s.nameFor(n)
+	names := make([]resource.Name, 0, len(desired))
+	// byName records which object each collection item's composed resource
+	// name was given to, so two items can't share one.
+	byName := make(map[resource.Name]string, len(desired))
+	for i, obj := range desired {
+		_, namespaced, err := s.mappingFor(n, obj)
+		if err != nil {
+			return nil, err
+		}
+
+		// We match observed collection items back to their collection by
+		// index. Upstream's stampKROMeta also stamps labels and annotations
+		// that only its own watches and pruning use.
+		if n.IsCollection() {
+			l := obj.GetLabels()
+			if l == nil {
+				l = map[string]string{}
+			}
+			l[metadata.CollectionIndexLabel] = strconv.Itoa(i)
+			obj.SetLabels(l)
+		}
+
+		// We leave the namespace unset in what we return, because Crossplane
+		// sets it to the XR's namespace when it applies the resource.
+		cd, err := composed.From(obj.DeepCopy())
+		if err != nil {
+			return nil, fmt.Errorf("cannot create composed resource from resource %q: %w", id, err)
+		}
+
+		// The runtime's copy gets upstream's namespace defaulting, so observed
+		// resources line up with desired ones.
+		s.defaultNamespace(rt, namespaced, obj)
+
+		// A resource with no name gets one generated by Crossplane, so it
+		// can't collide with another.
+		if obj.GetName() != "" {
+			if err := s.identityClaims.claim(identityKey(obj), id); err != nil {
+				return nil, err
+			}
+		}
+
+		// Collection items are named after their metadata.name so composed
+		// resource names don't depend on list order.
+		name := resource.Name(id)
+		if n.IsCollection() {
+			name = resource.Name(id + "-" + obj.GetName())
+			// One way to avoid this conflict would be to also include the namespace,
+			// but we can't because that would cause existing resources to be
+			// renamed and recreated. Consider this conflict an error instead.
+			if other, ok := byName[name]; ok {
+				return nil, fmt.Errorf("resource %q: collection items %s and %s would both get composed resource name %q; give each item a unique metadata.name", id, other, identityKey(obj), name)
+			}
+			byName[name] = identityKey(obj)
+		}
+		c.Desired[name] = &resource.DesiredComposed{Resource: cd}
+		names = append(names, name)
+	}
+
+	// Swap the observed resources into desired, so dependents read each
+	// resource as it exists rather than as we rendered it. What we return to
+	// Crossplane was copied above, so it keeps only the fields we rendered.
+	// We record what we returned so markReady can set readiness after the walk.
+	observed := c.overlayObserved(id, n, desired)
+	c.emitted[id] = emission{node: n, names: names, observed: observed}
+
+	// Upstream knows everything it applied exists. Crossplane may not have
+	// created ours yet, so a node that declares readiness isn't ready until it
+	// has.
+	if len(n.Spec().ReadyWhen) > 0 && !observed {
+		publishScope(rt, n, desired)
+		return nil, fmt.Errorf("resource %q: waiting for Crossplane to create it: %w", id, ErrNotReady)
+	}
+	return nil, nil
+}
+
+// overlayObserved replaces each rendered object in desired with its observed
+// counterpart, where one exists. It reports whether every rendered object was
+// observed.
+func (c *Crossplane) overlayObserved(path string, n *runtime.Node, desired []*unstructured.Unstructured) bool {
+	observed := c.Observed[path]
+	if !n.IsCollection() {
+		// Crossplane matches a single composed resource by its composed
+		// resource name, not its metadata.name, which Crossplane may have
+		// generated. So the observed resource is ours whatever its name.
+		if len(observed) == 0 || len(desired) == 0 {
+			return false
+		}
+		desired[0] = observed[0]
+		return true
+	}
+
+	byKey := make(map[string]*unstructured.Unstructured, len(observed))
+	for _, o := range observed {
+		byKey[identityKey(o)] = o
+	}
+	all := true
+	for i, d := range desired {
+		o, ok := byKey[identityKey(d)]
+		if !ok {
+			all = false
+			continue
+		}
+		desired[i] = o
+	}
+	return all
+}
+
+// capturePatch takes the place of applyPatch. A function can't patch
+// resources other than the ones it composes, but it can set the XR's status.
+// So we only accept a patch to the XR's status, and what it renders becomes
+// the desired XR's status. For a ResourceGraph, that's the patch KRO adds for
+// its status block.
+func (s *Simple) capturePatch(desired []*unstructured.Unstructured) ([]Contribution, error) {
+	c := s.Crossplane
+	for _, obj := range desired {
+		if !c.isXR(obj) {
+			return nil, fmt.Errorf("can only patch the XR's status, not %s %q", obj.GetKind(), obj.GetName())
+		}
+		for k := range obj.Object {
+			if k != "apiVersion" && k != "kind" && k != "metadata" && k != "status" {
+				return nil, fmt.Errorf("can only patch the XR's status, not its %s", k)
+			}
+		}
+		md, _ := obj.Object["metadata"].(map[string]any)
+		for k := range md {
+			if k != "name" && k != "namespace" {
+				return nil, fmt.Errorf("can only patch the XR's status, not its metadata.%s", k)
+			}
+		}
+		status, _ := obj.Object["status"].(map[string]any)
+		c.Status = mergeStatus(c.Status, status)
+	}
+	return nil, nil
+}
+
+// isXR returns true if a patch targets the XR. A patch can leave out the
+// namespace, because KRO fills it in with the XR's.
+func (c *Crossplane) isXR(obj *unstructured.Unstructured) bool {
+	ns := obj.GetNamespace()
+	if ns == "" {
+		ns = c.xr.GetNamespace()
+	}
+	return obj.GroupVersionKind() == c.xr.GroupVersionKind() &&
+		obj.GetName() == c.xr.GetName() &&
+		ns == c.xr.GetNamespace()
+}
+
+// mergeStatus merges src into dst, so more than one patch can set fields of
+// the XR's status.
+func mergeStatus(dst, src map[string]any) map[string]any {
+	if dst == nil {
+		return src
+	}
+	for k, v := range src {
+		d, dok := dst[k].(map[string]any)
+		s, sok := v.(map[string]any)
+		if dok && sok {
+			dst[k] = mergeStatus(d, s)
+			continue
+		}
+		dst[k] = v
+	}
+	return dst
+}
+
+// preserve keeps a node's existing composed resources in the desired state
+// when Apply can't process the node this walk. Upstream holds back pruning for
+// such nodes. Crossplane deletes any composed resource the function stops
+// returning, so we have to render it again to keep it. If we can't render it,
+// we record a hard error, which makes the function return a fatal result so
+// Crossplane leaves every resource as it is.
+func (s *Simple) preserve(ctx context.Context, rt *runtime.Runtime, n *runtime.Node) {
+	c := s.Crossplane
+	id := s.nameFor(n)
+	switch n.Kind() {
+	case compiler.NodeKindRef, compiler.NodeKindDef, compiler.NodeKindPatch:
+		// An external ref or def has nothing to keep, but an existing resource
+		// that reads it can't be rendered again without it. So we read or
+		// render it as Apply would, which also keeps asking Crossplane to fetch
+		// an external ref. If we can't, any resource that needs it fails to
+		// render and reports why.
+		//
+		// Crossplane drops any XR status field the function stops returning,
+		// so we render a patch to the XR's status again too.
+		if desired, err := n.Resolve(); err == nil {
+			_, _ = s.applyNodeByKind(ctx, rt, nil, n, desired, &ApplyResult{})
+		}
+		return
+	case compiler.NodeKindGraph:
+		s.preserveSubgraph(ctx, rt, n)
+		return
+	}
+	if n.Kind() != compiler.NodeKindTemplate || len(c.Observed[id]) == 0 {
+		// nothing exists yet, so nothing to keep
+		return
+	}
+
+	desired, err := n.Resolve()
+	if err != nil {
+		c.errs = append(c.errs, fmt.Errorf("resource %q already exists but cannot be rendered, refusing to delete it: %w", id, err))
+		return
+	}
+	if _, err := s.emitTemplate(rt, n, desired); err != nil {
+		if !errors.Is(err, ErrNotReady) {
+			c.errs = append(c.errs, err)
+		}
+		return
+	}
+	n.SetObserved(desired, desired)
+	publishScope(rt, n, n.Observed())
+}
+
+// preserveSubgraph keeps the existing composed resources of a nested graph
+// that Apply can't process this walk, by preserving each of its nodes in a
+// child runtime built the way applySubgraph builds it. Like applySubgraph, it
+// publishes the child nodes under the graph node's ID, so dependents can read
+// them.
+func (s *Simple) preserveSubgraph(ctx context.Context, rt *runtime.Runtime, n *runtime.Node) {
+	sub := n.Spec().SubProgram
+	if sub == nil {
+		return
+	}
+	childRT := runtime.New(sub, rt.Graph(),
+		runtime.WithSeedScope(rt.Scope()),
+		runtime.WithMaxCollectionSize(rt.MaxCollectionSize()),
+	)
+	child := *s
+	child.nodePrefix = s.nodePrefix + n.ID() + "/"
+	out := make(map[string]any, len(childRT.Nodes()))
+	for _, cn := range childRT.Nodes() {
+		child.preserve(ctx, childRT, cn)
+		if v, ok := childRT.Scope()[cn.ID()]; ok {
+			out[cn.ID()] = v
+		}
+	}
+	rt.Set(n.ID(), out)
+}
+
+// markReady records readiness on desired composed resources. With no readyWhen
+// we leave readiness unspecified, so later functions in the pipeline (like
+// function-auto-ready) can decide.
+func (c *Crossplane) markReady() {
+	for _, e := range c.emitted {
+		if len(e.node.Spec().ReadyWhen) == 0 {
+			continue
+		}
+		state := resource.ReadyFalse
+		if e.observed && e.node.CheckReadiness() == nil {
+			state = resource.ReadyTrue
+		}
+		for _, name := range e.names {
+			c.Desired[name].Ready = state
+		}
+	}
+}
+
+// identityKey identifies an object in the cluster by its apiVersion, kind,
+// namespace and name, in the same format upstream's prepareItem uses for
+// identity claims.
+func identityKey(u *unstructured.Unstructured) string {
+	gvk := u.GroupVersionKind()
+	return fmt.Sprintf("%s/%s/%s/%s", gvk.GroupVersion().String(), gvk.Kind, u.GetNamespace(), u.GetName())
+}
