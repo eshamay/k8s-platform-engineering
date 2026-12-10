@@ -90,7 +90,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#date-the-vshn-figures-on-the-vshn-appcat-example](#date-the-vshn-figures-on-the-vshn-appcat-example--status-open) — open
 - [#remove-the-corrects-earlier-statements-section-wording-from-the-crossplane-entity](#remove-the-corrects-earlier-statements-section-wording-from-the-crossplane-entity--status-open) — open
 - [#decide-whether-to-restore-the-flux-five-minute-origin-speculation-in-part-2](#decide-whether-to-restore-the-flux-five-minute-origin-speculation-in-part-2--status-open) — open
-- [#make-the-orphan-and-dangling-link-checks-work-with-markdown-links](#make-the-orphan-and-dangling-link-checks-work-with-markdown-links--status-open) — open
 
 ## Open
 
@@ -716,14 +715,18 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **Acceptance:** A decision is recorded either to keep the document as it stands or to restore the speculation, and the two findings agree.
 - **Drafted by:** agent on 2026-11-26
 
-## Make the orphan and dangling-link checks work with markdown links — status: open
+## Done
+
+Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as of 2026-11-26). Move a todo there once it is marked done or dropped.
+
+## Dropped
+
+## Make the orphan and dangling-link checks work with markdown links — status: dropped (2026-12-09)
 
 - **Id:** t-20261126-a2e4
 - **What:** sticki-lint checks 3 (orphan pages) and 4 (dangling links) look only for `[[wikilinks]]`, so after the wikilink conversion it would report every page as an orphan and find no dangling links. Until the plugin reads markdown links, use `python3 -I bin/gh_links.py --check` for dangling links and treat lint orphan results as invalid. Either request markdown-link support in the sticki-wiki plugin source (never edit the installed cache) or add an orphan report to `bin/gh_links.py` (pages with no inbound markdown link from another page, excluding `index.md` and `type: output` pages).
 - **Why:** The wiki now stores relative markdown links so that GitHub renders them, which the lint skill does not recognize.
 - **Acceptance:** Orphan and dangling-link checks give correct results on the converted wiki.
 - **Drafted by:** agent on 2026-11-26
-
-## Done
-
-Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as of 2026-11-26). Move a todo there once it is marked done or dropped.
+- **Reason:** Superseded by sticki-wiki 2.0.0 (2026-12-09): `migrate links` converted the wiki's relative links outside `outputs/` to path-form wikilinks, the 2.0.0 index reads both link forms in every folder, and `bin/gh_links.py` was removed in the 2.0.0 repair op, so the premise of this entry (a wiki storing relative links that lint checks 3 and 4 do not read) no longer holds.
+- **Dropped by:** agent on 2026-12-09
