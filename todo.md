@@ -51,7 +51,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#tighten-the-crossplane-v2-4-and-v2-5-memory-example](#tighten-the-crossplane-v24-and-v25-memory-example--status-open) — open
 - [#remove-evolution-wording-from-the-radius-and-score-sandbox-finding](#remove-evolution-wording-from-the-radius-and-score-sandbox-finding--status-open) — open
 - [#remove-revision-wording-from-the-cluster-api-v1-15-release-candidate-finding](#remove-revision-wording-from-the-cluster-api-v115-release-candidate-finding--status-open) — open
-- [#update-the-tofu-controller-finding-and-entity-for-v0-17-0](#update-the-tofu-controller-finding-and-entity-for-v0170--status-open) — open
 - [#remove-history-wording-from-the-crossplane-v2-5-stage-label-disagreement-finding](#remove-history-wording-from-the-crossplane-v25-stage-label-disagreement-finding--status-open) — open
 - [#reconcile-the-legacycluster-xrd-scope-finding-with-the-404-finding](#reconcile-the-legacycluster-xrd-scope-finding-with-the-404-finding--status-open) — open
 - [#remove-earlier-text-wording-from-the-kro-faq-versus-tuning-page-finding](#remove-earlier-text-wording-from-the-kro-faq-versus-tuning-page-finding--status-open) — open
@@ -393,14 +392,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **What:** Repair [[findings/cluster-api-v1-15-0-final-was-not-released-on-2026-11-26-so-every-v1-15-statement-is-a-release-candidate-claim]]. The page contains date of this revision and a further check phrasing instead of stating dated facts.
 - **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-4-platform-abstractions]] against the wiki, and the outputs draw on these pages.
 - **Acceptance:** The page states dated facts without revision wording.
-- **Drafted by:** agent on 2026-11-26
-
-## Update the tofu-controller finding and entity for v0.17.0 — status: open
-
-- **Id:** t-20261126-c701
-- **What:** Repair [[findings/tofu-controller-is-community-maintained-under-flux-iac-and-v0-17-0-removed-the-v1alpha1-api]], [[entities/tofu-controller]]. The finding contains is now checked and refers to an earlier wiki note about version 0.16. The entity page still states that version 0.16 pairs with Terraform 1.5.7 and Flux 2.6.x as if current, although v0.17.0 is released.
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-4-platform-abstractions]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** Both pages state the v0.17.0 pairing and carry no revision wording.
 - **Drafted by:** agent on 2026-11-26
 
 ## Remove history wording from the Crossplane v2.5 stage-label disagreement finding — status: open
@@ -752,6 +743,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The page is confirmed or corrected against the final release.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. The short-circuit finding was checked against the v1.15.0 tag through [[sources/cluster-api-v1-15-0-release]] (seq 101). The v1beta2 types and the health-checking guide at the tag still give `unhealthyLessThanOrEqualTo` a default of 100 percent, so the finding is confirmed for the final release.
+- **Done by:** agent on 2026-12-10
+
+## Update the tofu-controller finding and entity for v0.17.0 — status: done (2026-12-10)
+
+- **Id:** t-20261126-c701
+- **What:** Repair [[findings/tofu-controller-is-community-maintained-under-flux-iac-and-v0-17-0-removed-the-v1alpha1-api]], [[entities/tofu-controller]]. The finding contains is now checked and refers to an earlier wiki note about version 0.16. The entity page still states that version 0.16 pairs with Terraform 1.5.7 and Flux 2.6.x as if current, although v0.17.0 is released.
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-4-platform-abstractions]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** Both pages state the v0.17.0 pairing and carry no revision wording.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. The v0.17.0 release and the files at its tag were ingested as [[sources/tofu-controller-v0-17-0-release]] (seq 102). The finding no longer refers to the earlier wiki note. The entity now states the v0.17.0 pairing: an OpenTofu 1.12.1 runner by default, `source-controller/api` v1.10.1 in go.mod, and no file stating a supported Flux release. Three other pages still carry the 0.16 pairing and are covered by a follow-up todo.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped
