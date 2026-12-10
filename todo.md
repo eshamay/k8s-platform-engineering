@@ -36,7 +36,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#add-the-argo-cd-integration-detail-to-the-eks-kro-capability-example](#add-the-argo-cd-integration-detail-to-the-eks-kro-capability-example--status-open) — open
 - [#remove-research-process-wording-from-the-universal-control-plane-concept-and-the-evidence-dispositions-finding](#remove-research-process-wording-from-the-universal-control-plane-concept-and-the-evidence-dispositions-finding--status-open) — open
 - [#consolidate-the-crossplane-v1-claims-versus-v2-composites-comparison](#consolidate-the-crossplane-v1-claims-versus-v2-composites-comparison--status-open) — open
-- [#remove-the-speculative-folklore-attribution-from-the-flux-jitter-finding](#remove-the-speculative-folklore-attribution-from-the-flux-jitter-finding--status-open) — open
 - [#narrow-or-archive-the-single-blog-radius-finding](#narrow-or-archive-the-single-blog-radius-finding--status-open) — open
 - [#consolidate-the-forced-finalizer-removal-finding](#consolidate-the-forced-finalizer-removal-finding--status-open) — open
 - [#consolidate-the-propagation-modes-comparison-and-settle-the-kubectl-cascade-version](#consolidate-the-propagation-modes-comparison-and-settle-the-kubectl-cascade-version--status-open) — open
@@ -268,14 +267,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **What:** Repair [[comparisons/crossplane-v1-claims-versus-v2-namespaced-composite-resources]]. The page is built from dated correction and update notes. Its summary line says claims are removed for new-style XRDs, while a later note says claims remain supported for legacy cluster-scoped composites. It also says the wiki did not check URL redirects, which the 404 finding already answers, and uses wording such as wiki found no removal date.
 - **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-2-krm-and-api-machinery]], [[outputs/k8s-platform-rampup/part-4-platform-abstractions]] against the wiki, and the outputs draw on these pages.
 - **Acceptance:** The page gives one consistent claims statement and drops the process wording.
-- **Drafted by:** agent on 2026-11-26
-
-## Remove the speculative folklore attribution from the Flux jitter finding — status: open
-
-- **Id:** t-20261126-5c41
-- **What:** Repair [[findings/flux-controllers-jitter-reconcile-intervals-by-plus-or-minus-5-percent-by-default]]. The page has a What this settles section that narrates earlier wiki pages. It also attributes the five-minute folklore to a jitter-package comment, which the sibling five-minute finding treats as unverified.
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-2-krm-and-api-machinery]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** The section states the jitter facts without narration and the attribution is removed or labeled unverified.
 - **Drafted by:** agent on 2026-11-26
 
 ## Narrow or archive the single-blog Radius finding — status: open
@@ -757,6 +748,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The page states the facts without narration.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. While ingesting [[sources/function-kro-engine]] (seq 97), the function-kro entity page was rewritten to state the parity facts directly from the code. It replaced the dossier-update section with a "Parity with kro" section.
+- **Done by:** agent on 2026-12-10
+
+## Remove the speculative folklore attribution from the Flux jitter finding — status: done (2026-12-10)
+
+- **Id:** t-20261126-5c41
+- **What:** Repair [[findings/flux-controllers-jitter-reconcile-intervals-by-plus-or-minus-5-percent-by-default]]. The page has a What this settles section that narrates earlier wiki pages. It also attributes the five-minute folklore to a jitter-package comment, which the sibling five-minute finding treats as unverified.
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-2-krm-and-api-machinery]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** The section states the jitter facts without narration and the attribution is removed or labeled unverified.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. Removed the narration and the unverified folklore attribution from [[findings/flux-controllers-jitter-reconcile-intervals-by-plus-or-minus-5-percent-by-default]]; the jitter facts and the code-comment example stay. Part 2 of t-20261126-1b50 is untouched.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped

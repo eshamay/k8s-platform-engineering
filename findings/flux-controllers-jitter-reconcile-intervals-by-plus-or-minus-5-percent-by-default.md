@@ -26,11 +26,11 @@ The package default became plus or minus 5 percent on 2023-08-07 in fluxcd/pkg c
 
 ## What this settles
 
-The earlier wiki pages said the Kustomization reference mentions jitter and that the value "was not read". The value is now read: it is 5 percent, symmetric, controller-wide, and the same flag exists on the options page for kustomize-controller. See [[findings/the-flux-concepts-page-says-five-minutes-by-default-but-the-kustomization-and-helmrelease-references-require-the-interval-and-set-no-default]].
+The jitter value is 5 percent. It is symmetric, it applies controller-wide, and the same `--interval-jitter-percentage` flag is documented on the options page for kustomize-controller. The Kustomization reference mentions that jitter exists but not its value. For how the author-set interval relates to documented defaults, see [[findings/the-flux-concepts-page-says-five-minutes-by-default-but-the-kustomization-and-helmrelease-references-require-the-interval-and-set-no-default]].
 
 ## Why it matters
 
-Jitter is why a fleet of Kustomizations with the same interval does not apply on the same second, and it is why drift-correction latency is "about the interval" and not exactly the interval. See [[findings/drift-detection-latency-is-the-interval]]. A code comment in the jitter package uses "requeue every 5 minutes" as a worked example (1000 resources, concurrency 50). That example may feed the five-minute folklore, but that attribution is the dossier's inference and is unverified. See [[findings/the-flux-concepts-page-five-minute-sentence-replaced-one-minute-in-an-august-2022-docs-commit-with-no-stated-reason]].
+Jitter is why a fleet of Kustomizations with the same interval does not apply on the same second, and it is why drift-correction latency is "about the interval" and not exactly the interval. See [[findings/drift-detection-latency-is-the-interval]]. A code comment in the jitter package uses "requeue every 5 minutes" as a worked example (1000 resources, concurrency 50). The origin of the five-minute wording in Flux's documentation is covered in [[findings/the-flux-concepts-page-five-minute-sentence-replaced-one-minute-in-an-august-2022-docs-commit-with-no-stated-reason]].
 
 ## Related
 

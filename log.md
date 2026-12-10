@@ -626,3 +626,10 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 ## [2026-12-10] repair | Commit the Giant Swarm source page left out of seq 100
 - page: sources/giantswarm-argocd-to-flux
 - rationale: the seq 100 ingest commit (6b32c87) carried the raw file, example, index entry and event, but left the source page itself untracked. This commits the page unchanged.
+
+## [2026-12-10] repair | Remove the speculative folklore attribution from the Flux jitter finding
+- todo: t-20261126-5c41
+- pages: findings/flux-controllers-jitter-reconcile-intervals-by-plus-or-minus-5-percent-by-default
+- rationale: Removed earlier-page narration and the unverified folklore attribution; jitter facts and the code-comment example stay.
+- replaces: "The earlier wiki pages said ... was not read" narration, restated as plain facts without the history.
+- replaces: "That example may feed the five-minute folklore ... unverified" speculation, replaced by a pointer to the finding on the origin of the five-minute wording.
