@@ -641,3 +641,11 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - replaces: "Correction 2026-11-26:" prefix and "2026-11-26 verification settles" opener, fact kept as plain statements.
 - replaces: "jitter whose value was not read", now states the 5 percent symmetric default with a link to the jitter finding.
 - replaces: "Correction note ... replaced in place above ... is now answered ... confirmed ... was not rechecked and stays unverified", rewritten as present-tense statements; the v2.2.0 sentence now follows the verified release notes already cited in the Helm drift section.
+
+## [2026-12-10] repair | Remove update narration from the Flux concepts five-minute finding
+- todo: t-20261126-7995
+- pages: findings/the-flux-concepts-page-says-five-minutes-by-default-but-the-kustomization-and-helmrelease-references-require-the-interval-and-set-no-default
+- rationale: Folded the update's facts into the sections where the open points had been and deleted the update-narration section.
+- replaces: "origin of the five-minute wording ... was not traced", replaced by the 2022-08-10 docs-commit origin with a link to the finding.
+- replaces: "(the jitter value was not read)", replaced by the 5 percent default jitter with a link.
+- replaces: "Update from the Flux and Kubernetes recheck" section; its facts now live in the two sections above, and the remaining re-read note is research process, not a fact about Flux.
