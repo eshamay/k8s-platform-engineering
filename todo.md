@@ -63,7 +63,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#finish-the-retry-and-backoff-comparison](#finish-the-retry-and-backoff-comparison--status-open) — open
 - [#cite-the-source-of-the-faq-advice-for-argo-cd-users-on-the-kro-owner-reference-finding](#cite-the-source-of-the-faq-advice-for-argo-cd-users-on-the-kro-owner-reference-finding--status-open) — open
 - [#move-the-argo-cd-integration-claim-into-the-eks-kro-overview-finding](#move-the-argo-cd-integration-claim-into-the-eks-kro-overview-finding--status-open) — open
-- [#correct-the-flux-v2-2-0-drift-detection-claim-in-the-b1-recheck-source-page](#correct-the-flux-v220-drift-detection-claim-in-the-b1-recheck-source-page--status-open) — open
 - [#update-the-persistent-volume-statements-around-the-flux-source-controller-artifacts](#update-the-persistent-volume-statements-around-the-flux-source-controller-artifacts--status-open) — open
 - [#separate-the-ack-and-kro-ten-hour-figures-on-the-cost-of-constant-reconciliation-page](#separate-the-ack-and-kro-ten-hour-figures-on-the-cost-of-constant-reconciliation-page--status-open) — open
 - [#remove-history-wording-from-the-flux-kustomization-finalizer-finding](#remove-history-wording-from-the-flux-kustomization-finalizer-finding--status-open) — open
@@ -488,14 +487,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **Acceptance:** The claim appears on this page with its source, and the page is promoted or its draft status explained.
 - **Drafted by:** agent on 2026-11-26
 
-## Correct the Flux v2.2.0 drift-detection claim in the b1 recheck source page — status: open
-
-- **Id:** t-20261126-cbec
-- **What:** Repair [[sources/research-gap-b1-recheck-flux-k8s]]. The page lists the Flux v2.2.0 per-release drift-detection claim as not rechecked and unverified, while Flux ramp-up stated it as settled fact.
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/products/flux-ramp-up]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** The claim is rechecked and settled on the page, or the output carries the caveat.
-- **Drafted by:** agent on 2026-11-26
-
 ## Update the persistent-volume statements around the Flux source-controller artifacts — status: open
 
 - **Id:** t-20261126-e355
@@ -755,6 +746,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The figure is dated to its post and the attribution is sourced.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. VSHN's primary post, "Composition Functions in Production" (Crossplane blog, 13 December 2023), was ingested as [[sources/vshn-composition-functions-in-production]] (seq 104). The example page now dates the tenure figure ("as of December 2023, almost three years"), attributes the Swiss description to the author bio, and cites the post alongside the dossier.
+- **Done by:** agent on 2026-12-10
+
+## Correct the Flux v2.2.0 drift-detection claim in the b1 recheck source page — status: done (2026-12-10)
+
+- **Id:** t-20261126-cbec
+- **What:** Repair [[sources/research-gap-b1-recheck-flux-k8s]]. The page lists the Flux v2.2.0 per-release drift-detection claim as not rechecked and unverified, while Flux ramp-up stated it as settled fact.
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/products/flux-ramp-up]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** The claim is rechecked and settled on the page, or the output carries the caveat.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. The v2.2.0 release notes were read while ingesting [[sources/flux-release-history]] (seq 93). Per-release HelmRelease drift detection through `.spec.driftDetection.mode` shipped in v2.2.0. The notes do not say it had earlier been a controller-wide feature gate, so that wording was removed from the Flux reconciliation page, and the b1 recheck source page records the result.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped
