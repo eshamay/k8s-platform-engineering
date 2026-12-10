@@ -56,7 +56,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#remove-earlier-text-wording-from-the-kro-faq-versus-tuning-page-finding](#remove-earlier-text-wording-from-the-kro-faq-versus-tuning-page-finding--status-open) — open
 - [#remove-process-wording-from-the-kro-scale-evidence-finding](#remove-process-wording-from-the-kro-scale-evidence-finding--status-open) — open
 - [#update-or-supersede-the-scale-dossier-finding-that-tells-readers-to-recheck-digest-figures](#update-or-supersede-the-scale-dossier-finding-that-tells-readers-to-recheck-digest-figures--status-open) — open
-- [#state-the-function-kro-facts-directly-on-the-entity-page](#state-the-function-kro-facts-directly-on-the-entity-page--status-open) — open
 - [#remove-process-wording-from-the-research-landscape-page](#remove-process-wording-from-the-research-landscape-page--status-open) — open
 - [#define-finalizer-before-first-use-on-the-finalizers-concept-page](#define-finalizer-before-first-use-on-the-finalizers-concept-page--status-open) — open
 - [#repair-the-gitops-revert-loop-postmortem-absence-finding](#repair-the-gitops-revert-loop-postmortem-absence-finding--status-open) — open
@@ -431,14 +430,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **Acceptance:** The page is updated to the recheck result or marked superseded.
 - **Drafted by:** agent on 2026-11-26
 
-## State the function-kro facts directly on the entity page — status: open
-
-- **Id:** t-20261126-38ff
-- **What:** Repair [[entities/function-kro]]. The page narrates what the wiki also notes instead of stating the facts directly.
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-4-platform-abstractions]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** The page states the facts without narration.
-- **Drafted by:** agent on 2026-11-26
-
 ## Remove process wording from the research landscape page — status: open
 
 - **Id:** t-20261126-343d
@@ -756,6 +747,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The claim is rechecked and settled on the page, or the output carries the caveat.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. The v2.2.0 release notes were read while ingesting [[sources/flux-release-history]] (seq 93). Per-release HelmRelease drift detection through `.spec.driftDetection.mode` shipped in v2.2.0. The notes do not say it had earlier been a controller-wide feature gate, so that wording was removed from the Flux reconciliation page, and the b1 recheck source page records the result.
+- **Done by:** agent on 2026-12-10
+
+## State the function-kro facts directly on the entity page — status: done (2026-12-10)
+
+- **Id:** t-20261126-38ff
+- **What:** Repair [[entities/function-kro]]. The page narrates what the wiki also notes instead of stating the facts directly.
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-4-platform-abstractions]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** The page states the facts without narration.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. While ingesting [[sources/function-kro-engine]] (seq 97), the function-kro entity page was rewritten to state the parity facts directly from the code. It replaced the dossier-update section with a "Parity with kro" section.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped
