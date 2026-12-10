@@ -8,12 +8,12 @@
 Outputs teach principles, design and architecture. This script is the deterministic half of the
 content filter: it finds the product-specific detail the methodology forbids (versions, dates,
 issue and commit references, banned words, revision wording) and structural problems (heading,
-metadata header, unresolved wikilinks). Judgment calls (is this passage product trivia or a design
+metadata header, relative links that do not resolve, wikilinks in prose). Judgment calls (is this passage product trivia or a design
 point?) stay with the reviewers.
 
 ERROR findings fail the run. WARN findings (flags, release-stage words, stated defaults,
 numeric comparison tables, soft revision words) are listed and fail only with --warnings.
-Frontmatter, fenced code blocks, wikilink targets, the metadata header's Created and As of
+Frontmatter, fenced code blocks, link text that equals the link's slug, the metadata header's Created and As of
 dates, and any line carrying an HTML comment containing lint-ok (for a deliberate teaching
 example such as a semantic-versioning illustration) are not scanned. Years in prose are reported as an informational count.
 """
@@ -24,6 +24,8 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
 WIKILINK = re.compile(r"\[\[([^\[\]\n|#]+)(?:#[^\[\]\n|]*)?(?:\|[^\[\]\n]*)?\]\]")
+RELLINK = re.compile(r"(?<!!)\[([^\[\]\n]*)\]\(([^()\s]+)(?:\s+\"[^\"]*\")?\)")
+EXTERNAL = re.compile(r"^(?:[a-zA-Z][a-zA-Z0-9+.-]*:|//|#|/)")
 
 # (code, level, regex, message)
 RULES = [
@@ -85,8 +87,24 @@ def prose_lines(body, base):
         yield base + i, line
 
 
+def link_slug(target):
+    """The slug a relative link target names: no fragment, no leading ../ segments, no .md."""
+    t = target.split("#", 1)[0]
+    while t.startswith("../") or t.startswith("./"):
+        t = t[t.index("/") + 1:]
+    return t[:-3] if t.endswith(".md") else t
+
+
 def clean(line):
     line = WIKILINK.sub(" ", line)
+
+    def strip_link(m):
+        # a link whose text is its own slug is removed, as a wikilink is; other text is still read
+        if m.group(1) == link_slug(m.group(2)):
+            return " "
+        return "[" + m.group(1) + "]"
+
+    line = RELLINK.sub(strip_link, line)
     line = re.sub(r"\]\([^)]*\)", "]", line)
     return line
 
@@ -97,6 +115,7 @@ def lint_file(path):
     fm, body = split_frontmatter(text)
     base = fm.count("\n")
     rel = os.path.relpath(path, ROOT)
+    path_abs = os.path.abspath(path)
     if not fm or not re.search(r"^type:\s*output\s*$", fm, re.M):
         findings.append((rel, 1, "ERROR", "frontmatter", "missing frontmatter with type: output"))
     h1 = 0
@@ -119,11 +138,15 @@ def lint_file(path):
         if line.lstrip().startswith("|") and not re.match(r"^\s*\|[-| :]+\|\s*$", line):
             in_table_rows.append((ln, line))
         for w in WIKILINK.findall(line):
-            target = w.strip()
-            if target.endswith(".md"):
-                target = target[:-3]
-            if target and not os.path.isfile(os.path.join(ROOT, target + ".md")):
-                findings.append((rel, ln, "ERROR", "wikilink", "unresolved wikilink [[" + target + "]]"))
+            findings.append((rel, ln, "ERROR", "wikilink-in-outputs",
+                             "wikilink in prose (outputs keep relative links): [[" + w.strip() + "]]"))
+        for m in re.finditer(r"\]\(([^()\s]+)(?:\s+\"[^\"]*\")?\)", line):
+            target = m.group(1)
+            if EXTERNAL.match(target):
+                continue
+            path = target.split("#", 1)[0]
+            if path and not os.path.exists(os.path.normpath(os.path.join(os.path.dirname(path_abs), path))):
+                findings.append((rel, ln, "ERROR", "relative-link", "relative link does not resolve: " + target))
     if h1 != 1:
         findings.append((rel, 1, "ERROR", "h1", "expected exactly one H1, found " + str(h1)))
     for ln, line in header_lines:

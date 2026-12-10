@@ -102,7 +102,7 @@ Every figure follows one house style so the set reads as one.
 1. The three files live in `outputs/figures/`.
 2. In the document, directly after the driving paragraph, add the lead-in sentence, the image line `![alt](../figures/<slug>.svg)` and the caption line. The path is relative so GitHub's own markdown view of the document shows the figure too.
 3. No further registration is needed. The site build copies every embedded image into the published site under `assets/figures/` and links it with the site base address, and a shared style rule scales figures to the content width.
-4. Check: `python3 -I bin/lint_outputs.py <document>`, `python3 -I bin/gh_links.py --check`, `python3 bin/build_site.py --strict`, then a local Jekyll build to confirm each `<img>` points at an existing file. After a push, a figure's address under `/assets/figures/` should return 200 with an SVG content type.
+4. Check: `python3 -I bin/lint_outputs.py <document>` (it reports a relative link that does not resolve), `python3 bin/build_site.py --strict`, then a local Jekyll build to confirm each `<img>` points at an existing file. After a push, a figure's address under `/assets/figures/` should return 200 with an SVG content type.
 
 ## 9. Process and workflows
 

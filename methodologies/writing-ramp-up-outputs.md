@@ -16,7 +16,7 @@ tags: [outputs, method, prose, ramp-up]
 > **Status:** Active<br>
 > **Created:** 2026-11-27<br>
 > **As of:** 2026-11-27<br>
-> **Companions:** `workflows/write-ramp-up-output.js` runs this method; `bin/lint_outputs.py` checks the mechanical rules; `bin/gh_links.py` keeps wiki links clickable.
+> **Companions:** `workflows/write-ramp-up-output.js` runs this method; `bin/lint_outputs.py` checks the mechanical rules; outputs store relative Markdown links to other pages, which are clickable on github.com and on the Pages site.
 
 ## 1. Purpose and audience
 
@@ -63,7 +63,7 @@ When material you want to cut carries a principle the reader needs, say the prin
 
 ## 5. Evidence handling
 
-Every factual claim comes from a wiki page, and the wiki page comes from a source. Cite with wikilinks to the pages that support the paragraph, as `[[findings/some-page]]`; outputs keep wikilinks because the Pages build resolves them. Open the page before citing it and make sure it says what the sentence says. Prefer pages with `status: active`; check pages marked `contradicted` or `superseded` and cite the successor or the correction instead. When two pages conflict and the conflict is about design, state the disagreement. When it is about a number or a version, leave the number out.
+Every factual claim comes from a wiki page, and the wiki page comes from a source. Cite with relative Markdown links to the pages that support the paragraph, as `[findings/some-page](../findings/some-page.md)` from `outputs/<slug>.md` and `../../` from a group folder; outputs keep relative links because they are clickable on github.com and on the Pages site. Open the page before citing it and make sure it says what the sentence says. Prefer pages with `status: active`; check pages marked `contradicted` or `superseded` and cite the successor or the correction instead. When two pages conflict and the conflict is about design, state the disagreement. When it is about a number or a version, leave the number out.
 
 A sentence that needs a citation to be believable and has none is a claim to remove or to source before it ships.
 
@@ -78,7 +78,7 @@ A document has one H1, a metadata header, and 9 to 13 numbered H2 sections follo
 5. **Failure modes rooted in the design.** What goes wrong and which design property causes it; how different stacks address it.
 6. **How different stacks make the choice differently.** A comparison of design and trade-offs across the tools the wiki covers, never of values.
 7. **Design principles to carry forward.** The distilled guidance a platform builder takes away.
-8. **Further reading.** Wikilinks to the pages relied on, grouped by kind (concepts, entities, comparisons, decisions, findings, examples).
+8. **Further reading.** Relative links to the pages relied on, grouped by kind (concepts, entities, comparisons, decisions, findings, examples).
 
 Do not add a "getting started" or "remaining unknowns" section: the first teaches configuration, the second talks about the research. If a step-by-step orientation helps, write it as a narrative section about how to approach the subject in practice, stated as design guidance.
 
@@ -124,7 +124,7 @@ A figure is a diagram that shows topology or design, never versions or values. E
 ## 9. Definition of done
 
 - `python3 -I bin/lint_outputs.py outputs/<group>/<slug>.md` reports no errors, and each warning has been read and judged.
-- Every wikilink resolves; every cited page says what the sentence says.
+- Every relative link resolves; every cited page says what the sentence says.
 - Each section teaches a principle and explains why; none is a list of facts.
 - A Kubernetes-fluent reader with no prior knowledge of the subject could follow it from the first section to the last without outside material.
 - No version, date, flag, default, stage, issue or commit appears, outside incident-story years.
