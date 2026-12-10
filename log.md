@@ -985,3 +985,12 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - replaces: "as the wiki's finding puts it" was dropped; the claim and its citation stay
 - replaces: "The sources do not state" became "Flux's documentation does not state", a statement about a named source
 - replaces: "is the wiki's inference" became "is an inference that no Flux document states", with the same citation
+
+## [2026-12-10] summarize | outputs: part-5-platform-architecture-principles-and-operating-at-scale: settle apply caveat, reword evidence caveats
+- file: outputs/k8s-platform-rampup/part-5-platform-architecture-principles-and-operating-at-scale.md
+- todos: t-20261126-efed (Edits 1-9), t-20261210-909f (no edits)
+- changes: replaced the stale Config Connector and helm-controller apply caveat with the settled behavior; reworded evidence caveats from research narration ("turned up", "searches returned") to statements about public evidence
+- replaces: "Config Connector's apply behavior was not found, and the helm-controller's handling ... was not settled" became the documented behavior of both, citing the Config Connector finding and Part 2
+- replaces: the Airbnb webhook talk "contents are not described here" became a statement that only a video exists and no written account can be cited
+- replaces: "turned up", "surfaced" and "a search ... found" wording became "is known" or "are" statements about public evidence
+- replaces: "Several searches returned nothing, so each absence is weak evidence" became "Each of these absences is weak evidence and not proof that nothing exists"
