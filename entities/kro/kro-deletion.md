@@ -3,7 +3,7 @@ title: "kro (kube-resource-orchestrator): Deletion and ownership"
 type: entity
 status: active
 created: 2026-11-25
-updated: 2026-11-26
+updated: 2026-12-10
 facet_of: "[[entities/kro]]"
 sources:
   - id: research-gap-m2-ownership-gc
@@ -21,6 +21,9 @@ sources:
   - id: research-gap-o4-config-connector-ack
     hash: c0d708f1d445
     ingested: 2026-11-26
+  - id: kro-krep-004
+    hash: 52120e2d21a0
+    ingested: 2026-12-10
 ---
 
 # kro (kube-resource-orchestrator): Deletion and ownership
@@ -31,7 +34,9 @@ kro keeps the instance finalizer until all managed resources are gone, finds the
 
 ## Ownership of child resources
 
-Correction 2026-11-26: the earlier "not covered" statement is superseded. The v0.10.0 docs and source say kro does not set owner references on instance children by default, because owner references delete without ordering and a namespaced owner cannot own a cluster-scoped child. It stamps labels (`kro.run/owned`, instance identity labels, `app.kubernetes.io/managed-by: kro`, `applyset.kubernetes.io/part-of`) and tracks children in an ApplySet inventory. It does set an RGD owner reference on the generated CRD and on GraphRevision objects. The alpha annotation `kro.run/deletion-policy: Orphaned`, behind the `DeletionPolicy` gate, releases a resource by stripping kro's labels, and a later instance can adopt it. KREP-004 and KREP-014 were not read. [[sources/research-gap-m2-ownership-gc]] See [[findings/kro-sets-no-owner-references-on-instance-children-and-tracks-them-with-labels-and-an-applyset-inventory]], [[findings/kro-deletion-policy-orphaned-releases-a-resource-by-stripping-kro-labels-but-leaves-template-owner-references-in-place]], [[examples/kro-moves-a-resource-between-graphs-by-orphaning-it-and-letting-a-later-instance-adopt-it]], and [[decisions/give-kro-children-manual-owner-references-or-leave-them-to-applyset-labels]].
+Correction 2026-11-26: the earlier "not covered" statement is superseded. The v0.10.0 docs and source say kro does not set owner references on instance children by default, because owner references delete without ordering and a namespaced owner cannot own a cluster-scoped child. It stamps labels (`kro.run/owned`, instance identity labels, `app.kubernetes.io/managed-by: kro`, `applyset.kubernetes.io/part-of`) and tracks children in an ApplySet inventory. It does set an RGD owner reference on the generated CRD and on GraphRevision objects. The alpha annotation `kro.run/deletion-policy: Orphaned`, behind the `DeletionPolicy` gate, releases a resource by stripping kro's labels, and a later instance can adopt it. [[sources/research-gap-m2-ownership-gc]] See [[findings/kro-sets-no-owner-references-on-instance-children-and-tracks-them-with-labels-and-an-applyset-inventory]], [[findings/kro-deletion-policy-orphaned-releases-a-resource-by-stripping-kro-labels-but-leaves-template-owner-references-in-place]], [[examples/kro-moves-a-resource-between-graphs-by-orphaning-it-and-letting-a-later-instance-adopt-it]], and [[decisions/give-kro-children-manual-owner-references-or-leave-them-to-applyset-labels]].
+
+Proposal, not shipped: KREP-004 (kubernetes-sigs/kro pull request 763, closed unmerged by the stale-PR bot on 2026-10-17) proposed a controller owner reference from the RGD on the generated CRD so that garbage collection removes the CRD with the RGD, a ValidatingAdmissionPolicy denying RGD deletion unless the RGD is annotated `kro.run/allow-delete: "true"`, and a narrower `allowCRDDeletion` flag meaning whether kro itself may delete CRDs. The v0.10.0 Helm chart has the `allowCRDDeletion` value (default false) but no admission policy template. KREP-014 was not read. [[sources/kro-krep-004]] See [[findings/kro-krep-004-proposed-garbage-collection-of-the-generated-crd-and-an-admission-policy-guarding-rgd-deletion-but-the-pull-request-was-closed-unmerged]].
 
 ## Wrapping ACK objects and the deletion-policy annotation (o3 dossier)
 

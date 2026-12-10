@@ -359,3 +359,13 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - fact conflicts: none
 - gaps drafted: 1 (Crossplane real-time compositions default and stage); evidence noted on g-20261125-3c0f, g-20261125-014e, g-20261125-a18b
 - rationale: the page was unreadable by scrape; the master copy confirms poll and sync defaults and adds the watch-versus-poll split, real-time compositions, the RBAC manager and ClusterRoles, and opt-in leader election.
+
+## [2026-12-10] ingest | kro KREP-004: RGD ownership and deletion protection (closed unmerged proposal)
+- source: https://github.com/kubernetes-sigs/kro/pull/763 (KREP-004 proposal file, closed unmerged)
+- raw: raw/kro-krep-004 (sha256: 52120e2d21a0)
+- pages touched: findings/kro-sets-no-owner-references-on-instance-children-and-tracks-them-with-labels-and-an-applyset-inventory, entities/kro/kro-deletion, comparisons/how-tools-garbage-collect-owner-references-inventory-and-finalizers, findings/mechanics-and-accuracy-pass-gap-dispositions
+- new pages: sources/kro-krep-004, findings/kro-krep-004-proposed-garbage-collection-of-the-generated-crd-and-an-admission-policy-guarding-rgd-deletion-but-the-pull-request-was-closed-unmerged
+- contradictions raised: 0
+- fact conflicts: none
+- gaps drafted: 1 (release that added the RGD owner reference on the CRD, released allowCRDDeletion semantics)
+- rationale: unmerged proposal recorded as a design statement; pull request metadata and the v0.10.0 Helm chart checked read-only to state what is and is not in a release

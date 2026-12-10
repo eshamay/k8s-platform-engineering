@@ -3,11 +3,14 @@ title: "kro sets no owner references on instance children and tracks them with l
 type: finding
 status: active
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-10
 sources:
   - id: research-gap-m2-ownership-gc
     hash: 62aafaded9c0
     ingested: 2026-11-26
+  - id: kro-krep-004
+    hash: 52120e2d21a0
+    ingested: 2026-12-10
 aliases: []
 tags: [kro, owner-references, labels, applyset, garbage-collection, deletion]
 ---
@@ -32,7 +35,7 @@ A tool that follows owner references to draw a hierarchy, or that relies on garb
 
 ## Not settled
 
-KREP-004 (owner references and deletion policy for RGD and CRD lifecycle) is listed as draft in the v1 roadmap and was not read. KREP-014 is a broader instance lifecycle field under design and was not read. [[sources/research-gap-m2-ownership-gc]]
+KREP-004 (owner references and deletion policy for RGD and CRD lifecycle) was listed as draft in the v1 roadmap. Its proposal file has since been read from kubernetes-sigs/kro pull request 763: it proposes a controller owner reference from the RGD on the generated CRD, a ValidatingAdmissionPolicy that denies RGD deletion without the `kro.run/allow-delete: "true"` annotation, and a narrower `allowCRDDeletion` flag. The pull request was closed unmerged by the stale-PR bot on 2026-10-17, so it is a design statement and not shipped behavior. See [[findings/kro-krep-004-proposed-garbage-collection-of-the-generated-crd-and-an-admission-policy-guarding-rgd-deletion-but-the-pull-request-was-closed-unmerged]] and [[sources/kro-krep-004]]. KREP-014 is a broader instance lifecycle field under design and was not read. [[sources/research-gap-m2-ownership-gc]]
 
 ## Related
 

@@ -3,7 +3,7 @@ title: Mechanics and accuracy pass gap dispositions
 type: overview
 status: active
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-10
 frozen: 2026-12-07
 sources:
   - id: research-gap-b1-unverified-claims
@@ -39,6 +39,9 @@ sources:
   - id: research-gap-m7-operators-idempotency
     hash: 6c986668a6dc
     ingested: 2026-11-26
+  - id: kro-krep-004
+    hash: 52120e2d21a0
+    ingested: 2026-12-10
 aliases: []
 tags: [triage, gaps, mechanics-and-accuracy-pass, batch-1]
 ---
@@ -56,7 +59,7 @@ This page triages the 43 mechanics gaps (clusters m1 to m7) that the mechanics-a
 | Resolution of Crossplane issue 7801 on credential protection | m1-finalizers | partial | [[findings/crossplane-protects-providerconfigs-while-managed-resources-terminate-but-the-credentials-secret-behind-them-is-still-unprotected]], [[examples/crossplane-issue-7801-asks-how-to-protect-provider-credentials-during-namespace-deletion-and-is-open-with-no-maintainer-reply]] | The issue is still open with no maintainer reply, so the answer is "unresolved upstream", though related ProviderConfig protection (runtime PR 1113) merged and the Secret stays out of scope. |
 | How ACK, Config Connector, and kro name and remove their finalizers | m1-finalizers | partial | [[findings/ack-config-connector-and-kro-each-name-their-finalizers-differently-and-remove-them-only-after-cleanup]], [[findings/config-connector-has-a-second-deletion-defender-finalizer-and-removes-both-finalizers-with-an-abandon-setting-when-its-crd-is-uninstalled]] | All three naming schemes and removal points are read, with the rendered ACK string per service, where Config Connector adds deletion-defender, and its direct controllers still open. |
 | Cluster API issue 1514 on blocking deletion with a finalizer or annotation | m1-finalizers | resolved-candidate | [[examples/cluster-api-issue-1514-was-closed-in-april-2020-in-favor-of-a-proposal-that-chose-annotation-hooks]], [[findings/cluster-api-chose-annotation-hooks-over-finalizers-for-machine-deletion-because-a-misbehaving-controller-could-remove-finalizers]] | The issue closed in April 2020 and the implemented proposal chose annotation hooks, with the book page on the hooks unread. |
-| How kro sets ownership and labels on child resources | m2-ownership-gc | resolved-candidate | [[findings/kro-sets-no-owner-references-on-instance-children-and-tracks-them-with-labels-and-an-applyset-inventory]], [[comparisons/how-tools-garbage-collect-owner-references-inventory-and-finalizers]] | kro sets no owner references on instance children and uses labels plus an ApplySet inventory; KREP-004 and KREP-014 were not read. |
+| How kro sets ownership and labels on child resources | m2-ownership-gc | resolved-candidate | [[findings/kro-sets-no-owner-references-on-instance-children-and-tracks-them-with-labels-and-an-applyset-inventory]], [[comparisons/how-tools-garbage-collect-owner-references-inventory-and-finalizers]] | kro sets no owner references on instance children and uses labels plus an ApplySet inventory; KREP-004 has since been read and is an unmerged proposal ([[sources/kro-krep-004]]); KREP-014 was not read. |
 | Argo CD PrunePropagationPolicy and resource tracking methods | m2-ownership-gc | resolved-candidate | [[findings/argo-cd-tracks-resources-by-annotation-by-default-and-label-mode-truncates-and-collides-with-other-tools]], [[decisions/choose-an-argo-cd-resource-tracking-method-annotation-annotation-plus-label-or-label]] | Prune policy values, the foreground fallback, and the three tracking methods are read from docs on master, with the interaction with owner-reference child discovery unstated anywhere. |
 | What happens when blockOwnerDeletion is set without finalizers permission | m2-ownership-gc | partial | [[findings/blockownerdeletion-needs-permission-on-the-owner-and-the-failure-mode-is-disputed]] | With the admission plugin enabled the write is rejected as Forbidden and where it is off nothing is checked, but a blog's silent-drop claim could not be located and managed-distribution defaults were not read. |
 | KEPs on cross-namespace ownership and garbage collector performance | m2-ownership-gc | partial | [[findings/no-kep-covers-cross-namespace-ownership-or-garbage-collector-performance-and-the-nearest-proposals-are-5080-and-2336]], [[examples/kubernetes-issues-65200-and-94631-asked-for-defined-cross-namespace-owner-reference-behavior-and-both-are-closed]] | No dedicated KEP exists in the enhancements tree (a negative search) and the nearest are KEP-5080 and KEP-2336, while conference talks and the finalizers blog were not reachable. |
@@ -150,7 +153,7 @@ These sources could not be read by the tools in this pass. Saving the page or a 
 | m2-ownership-gc | OneUptime controller-author blog (URL unknown) | web_search returned no results for any query, so the page could not be located |
 | m2-ownership-gc | Kubernetes finalizers blog (URL not supplied) | not re-read; web_search empty |
 | m2-ownership-gc | Conference talks on GC or cross-namespace ownership | web_search returned empty results |
-| m2-ownership-gc | kro KREP-004 and KREP-014 documents | not read; only roadmap and docs mentions |
+| m2-ownership-gc | kro KREP-004 and KREP-014 documents | KREP-004 now read, see [[sources/kro-krep-004]] (closed unmerged proposal); KREP-014 not read |
 | m2-ownership-gc | https://github.com/crossplane/crossplane-runtime/issues/1150 | only the start of the body was read |
 | m4-ssa-conflict-policy | https://cloud.google.com/config-connector/docs/concepts/ways-to-install | web_scrape returned empty content; no other Config Connector docs page on field managers or SSA was found. |
 | m5-informers-caches | https://docs.crossplane.io/latest/guides/performance/ | web_scrape returned an empty body; the URL was a guess and the docs repo has no such file |

@@ -87,6 +87,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 - [#which-cve-the-kcp-speaker-said-the-kcp-side-discovered](#which-cve-the-kcp-speaker-said-the-kcp-side-discovered--status-open) — open, unassigned
 - [#crossplane-backup-and-disaster-recovery-guidance-including-velero-and-external-name-after-a-restore](#crossplane-backup-and-disaster-recovery-guidance-including-velero-and-external-name-after-a-restore--status-open) — open, unassigned
 - [#crossplane-real-time-compositions-default-and-stage](#crossplane-real-time-compositions-default-and-stage--status-open) — open, unassigned
+- [#release-that-added-the-kro-rgd-owner-reference-on-the-generated-crd-and-released-allowcrddeletion-semantics](#release-that-added-the-kro-rgd-owner-reference-on-the-generated-crd-and-released-allowcrddeletion-semantics--status-open) — open, unassigned
 
 ---
 
@@ -1191,6 +1192,16 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 - **Owner:** unassigned
 - **Drafted by:** agent on 2026-12-10
 - **Tags:** crossplane, compositions, feature-flags
+
+## Release that added the kro RGD owner reference on the generated CRD, and released allowCRDDeletion semantics — status: open
+
+- **Id:** g-20261210-7c2c
+- **Question:** Which kro release first set the RGD owner reference on the generated CRD, and does the released controller treat `allowCRDDeletion` as KREP-004 proposed (kro does not itself delete CRDs when false) or does it still delete CRDs on RGD removal when true?
+- **Why it matters:** The wiki records that kro stamps an RGD owner reference on the CRD, and the v0.10.0 chart has `allowCRDDeletion: false`, but no admission policy guards RGD deletion. Whether deleting an RGD cascades to the CRD and its custom resources in a released kro decides how dangerous an RGD delete is.
+- **How to close:** Read `pkg/controller/resourcegraphdefinition/controller.go` and `controller_cleanup.go` at v0.10.0 and the pull request that added the owner reference, and test an RGD delete on a kind cluster.
+- **Owner:** unassigned
+- **Drafted by:** agent on 2026-12-10
+- **Tags:** kro, owner-references, deletion
 
 ## Closed gaps
 
