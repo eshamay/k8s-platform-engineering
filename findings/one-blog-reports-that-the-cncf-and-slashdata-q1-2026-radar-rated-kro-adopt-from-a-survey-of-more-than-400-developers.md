@@ -3,11 +3,14 @@ title: One blog reports that the CNCF and SlashData Q1 2026 radar rated kro Adop
 type: finding
 status: draft
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-10
 sources:
   - id: bex-co-kro-radar-post
     hash: 748c0bc7495e
     ingested: 2026-11-26
+  - id: resource-composition-with-kro
+    hash: 1d5781610376
+    ingested: 2026-12-10
 aliases: []
 tags: [kro, cncf, slashdata, technology-radar, adoption, secondary-source]
 ---
@@ -26,6 +29,12 @@ The post by Dora Noda at bex.co says the CNCF and SlashData Q1 2026 Platform Eng
 If the post's account is accurate, it is evidence of developer sentiment about the pattern of composing Kubernetes resources into one custom API. The post itself says the rating does not mean a specific kro release is battle-tested, and kro's own API remains `v1alpha1`. It names no company that runs kro in production, gives no scale figure, and reports no incident, so it adds nothing to the evidence gap recorded in [[findings/kro-scale-evidence-is-two-open-issues-and-a-closed-unmerged-pull-request-with-no-benchmark-and-no-named-production-adopter]].
 
 The word CNCF in the headline refers to the survey's sponsor. The post separately describes kro as a Kubernetes SIGs subproject under SIG Cloud Provider, so the radar is not a statement that kro is a CNCF project, see [[entities/kro]].
+
+## Details from the kro and ACK pages that sit beside the radar claim
+
+Two details are often read together with the radar placement, and neither is evidence for it. AWS offers kro as a managed capability of Amazon EKS. Its documentation says kro is "fully managed by AWS", so customers do not install, maintain, or scale kro controllers, and it names ACK and Argo CD as integrations with other EKS managed capabilities. The page names no kro version, no scale limit, and no production adopter, see [[entities/kro/kro-releases-and-adoption]], [[findings/the-amazon-eks-kro-overview-lists-resourcegraphdefinition-as-the-only-primary-resource-type-and-names-no-kro-version]], and [[sources/resource-composition-with-kro]].
+
+The bex.co post that carries the radar claim also holds a build-versus-compose evaluation. bex.co, a Cluster API platform company, weighs a kro ResourceGraphDefinition against a hand-rolled operator for a tenant-facing app API. It lists the `v1alpha1` API, kro's inability to create clusters, and the missing model for per-tenant TLS and custom domains as the gaps, and it does not say that bex runs kro. See [[examples/bex-co-weighs-a-kro-resourcegraphdefinition-against-a-hand-rolled-operator-for-a-cluster-api-paas-on-hetzner]] and [[sources/bex-co-kro-radar-post]].
 
 ## Next step
 

@@ -783,3 +783,8 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - pages: examples/the-eks-kro-capability-composes-ack-s3-buckets-with-deployments-and-config-maps
 - rationale: Say what the AWS overview page states about the ACK and Argo CD integrations and that it gives no further detail.
 - replaces: the sentence naming the two integrations without saying what the Argo CD one does; the original sentence is kept and extended
+
+## [2026-12-10] repair | Promote or corroborate the kro radar-rating finding and add the EKS and bex.co details
+- todo: t-20261126-8130 (left open, partly done)
+- pages: findings/one-blog-reports-that-the-cncf-and-slashdata-q1-2026-radar-rated-kro-adopt-from-a-survey-of-more-than-400-developers
+- rationale: Add the EKS managed-kro and bex.co details beside the radar claim; corroborating the radar rating still needs an independent source.

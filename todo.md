@@ -279,6 +279,7 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-3-controller-and-operator-mechanics]] against the wiki, and the outputs draw on these pages.
 - **Acceptance:** The page cites the EKS and bex.co details it supports, or the output cites the entity pages directly.
 - **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: partly done. The EKS managed-kro and bex.co build-versus-compose details were added to [[findings/one-blog-reports-that-the-cncf-and-slashdata-q1-2026-radar-rated-kro-adopt-from-a-survey-of-more-than-400-developers]] with links to [[entities/kro/kro-releases-and-adoption]] and the bex.co example. Left open: the radar finding still has one source, so corroborating the radar rating needs the radar itself or an independent report of it.
 
 ## Remove evolution wording from the Radius and Score sandbox finding — status: open
 
