@@ -24,6 +24,9 @@ sources:
   - id: crossplane-pods-guide
     hash: acc73d5ef3c1
     ingested: 2026-12-10
+  - id: crossplane-package-revision-types
+    hash: 7badf81a84d8
+    ingested: 2026-12-10
 ---
 
 # Crossplane: Packages and scale
@@ -58,3 +61,8 @@ Packages: only one revision of a Provider or Configuration is Active, `revisionA
 Scaling: v2.5.0 (2026-11-24) adds an alpha garbage collector for unused CompositionRevisions with `spec.unusedRevisionHistoryLimit` defaulting to 1, see [[examples/crossplane-v2-5-0-released-2026-11-24-with-alpha-compositionrevision-garbage-collection-and-an-upgrade-ownership-fix]]. Correction note: the docs Pods guide still calls `--max-reconcile-rate` a per-second rate while v2.1.0 renamed it `--max-concurrent-reconciles`, a worker pool size, and no numeric capacity limit or independent benchmark was found. The release that changed the XR circuit breaker default from 50 burst (v2.1.0 notes) to 100 (v2.5.0 source) was not traced.
 
 Status: `function-kro` approximates kro built-in conditions from one run and sets only declared status paths on the desired XR, see [[findings/function-kro-approximates-kro-built-in-conditions-from-one-run-and-writes-only-declared-status-paths-to-the-desired-xr]]. v2.5.0 reserves `status.crossplane` on modern XRs. [[sources/research-gap-o8-crossplane-residuals]]
+## Package and revision API types
+
+The Go types for packages put the upgrade policy on the package and the activation state on the revision. A package has `revisionActivationPolicy` (Automatic or Manual, default Automatic), `revisionHistoryLimit` (default 1, 0 disables), `packagePullPolicy` (default IfNotPresent), `ignoreCrossplaneConstraints` and `skipDependencyResolution` (both default false). Each revision has `desiredState` (Active or Inactive) and a `revision` number that its comment links to garbage collection under the parent's history limit. Functions embed the same package and revision specs, so these fields exist on them too.
+
+The package status shows upgrade progress: `currentRevision` names the newest revision "whether it has been activated or not", and `currentIdentifier` records the source last used and decides whether `IfNotPresent` checks for an update. A revision's status carries dependency counts (found, installed, invalid), owned-object references, capabilities, and `resolvedImage`, which differs from `spec.image` when an image config rewrites the path. See [[findings/crossplane-package-types-put-activation-and-history-policy-on-the-package-and-desired-state-and-revision-number-on-the-revision]]. [[sources/crossplane-package-revision-types]]

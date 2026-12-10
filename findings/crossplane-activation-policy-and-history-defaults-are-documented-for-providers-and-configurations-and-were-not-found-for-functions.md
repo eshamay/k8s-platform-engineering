@@ -3,11 +3,14 @@ title: "Crossplane activation policy and history defaults are documented for Pro
 type: finding
 status: active
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-10
 sources:
   - id: research-gap-o8-crossplane-residuals
     hash: 35c6f2fb6101
     ingested: 2026-11-26
+  - id: crossplane-package-revision-types
+    hash: 7badf81a84d8
+    ingested: 2026-12-10
 aliases: []
 tags: [crossplane, packages, revision, activation-policy, history-limit, functions]
 ---
@@ -23,6 +26,10 @@ A keyword scan of `packages/functions.md` for `revisionActivationPolicy`, Automa
 ## Why it matters
 
 The policy decides whether a pinned package can be upgraded without review, and it is the lever the wiki's staged-rollout advice depends on. Applying Provider guidance to Functions is an inference. The related claim that a function upgrade reaches every composition revision is in [[findings/upgrading-a-crossplane-function-changes-every-composition-revision-that-uses-functionref-including-manual-pins]].
+
+## Update from the package types
+
+The Go types add what the docs scan could not. `FunctionSpec` embeds the shared package spec and `FunctionRevisionSpec` embeds the shared revision spec, so a Function has `revisionActivationPolicy` (Automatic or Manual, default Automatic) and `revisionHistoryLimit` (default 1, 0 disables) with the same field comments and defaults as a Provider or Configuration. The docs page for Functions simply does not mention them. The types state no Function-specific behavior, so whether the controller treats Function revisions differently is still unread. The field-level detail is in [[findings/crossplane-package-types-put-activation-and-history-policy-on-the-package-and-desired-state-and-revision-number-on-the-revision]]. [[sources/crossplane-package-revision-types]]
 
 ## Related
 

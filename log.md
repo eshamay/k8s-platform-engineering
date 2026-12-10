@@ -493,3 +493,13 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - gaps drafted: none (note added to g-20261125-767b)
 - rationale: the code shows which kro features run inside the function and where the executor differs; the entity page now states them directly
 - replaces: entity section "Update from the o5 dossier" reworded as "Parity with kro"
+
+## [2026-12-10] ingest | Crossplane package API types: revision_types.go and package_types.go
+- source: https://github.com/crossplane/crossplane/blob/main/apis/pkg/v1/revision_types.go and package_types.go (commit 179431d8eb1c), plus function_types.go read via gh api
+- raw: raw/crossplane-package-revision-types (sha256: 7badf81a84d8)
+- pages touched: findings/crossplane-activation-policy-and-history-defaults-are-documented-for-providers-and-configurations-and-were-not-found-for-functions, findings/provider-upgrades-leave-old-revisions-and-block-automatic-downgrades, entities/crossplane/crossplane-packages-and-scale, findings/other-tool-coverage-pass-gap-dispositions
+- new pages: sources/crossplane-package-revision-types, findings/crossplane-package-types-put-activation-and-history-policy-on-the-package-and-desired-state-and-revision-number-on-the-revision
+- contradictions raised: 0
+- fact conflicts: none
+- gaps drafted: 0 (evidence noted on g-20261125-b74e)
+- rationale: todo t-20261126-22b9 asked for the renamed package revision type files; the types settle that Functions share the revisionActivationPolicy and revisionHistoryLimit fields, and the dispositions rows for both halves of the todo were updated.

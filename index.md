@@ -198,6 +198,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[sources/argo-cd-sync-phases-waves-and-hooks]] — hook phases, hook-delete-policy, sync waves, wave delay, and failure behavior, read in full (draft)
 - [[sources/argo-cd-applicationset-generators]] — Argo CD ApplicationSet overview and Generators overview: generators, templating, and multi-cluster fan-out (draft)
 - [[sources/function-kro-engine]] — function-kro README, fn.go, engine.go and executor source at commit e31601535601 (draft)
+- [[sources/crossplane-package-revision-types]] — package and revision spec and status fields, defaults and doc comments at commit 179431d8eb1c (draft)
 
 ## Examples
 
@@ -1035,6 +1036,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[findings/a-failing-argo-cd-predelete-or-postdelete-hook-blocks-application-deletion-with-a-deletionerror]] — deletion hooks and their failure modes (draft)
 - [[findings/an-applicationset-turns-fleet-membership-into-generator-data-and-the-generated-applications-are-ordinary-applications]] — fleet membership as generator data, output is ordinary Applications (draft)
 - [[findings/function-kro-replaces-kro-s-apply-step-with-an-executor-that-emits-crossplane-desired-state]] — which kro features run inside function-kro and which change, with code locators (draft)
+- [[findings/crossplane-package-types-put-activation-and-history-policy-on-the-package-and-desired-state-and-revision-number-on-the-revision]] — activation and history policy on the package, desired state and revision number on the revision; Functions share the specs (draft)
 
 ## Methodologies
 

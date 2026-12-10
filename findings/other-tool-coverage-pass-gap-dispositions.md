@@ -42,6 +42,9 @@ sources:
   - id: argo-cd-applicationset-generators
     hash: 57d011ce3892
     ingested: 2026-12-10
+  - id: crossplane-package-revision-types
+    hash: 7badf81a84d8
+    ingested: 2026-12-10
 aliases: []
 tags: [triage, gap-dispositions, other-tool-coverage-pass, research-dossier]
 ---
@@ -143,8 +146,8 @@ Save the page or a transcript into `raw/` and re-run ingest for the cluster list
 | o6-platform-landscape | https://medium.com/@maclarensg_50191/choosing-between-terraform-opentofu-and-crossplane-3fdbacbefc68 | web_scrape returned an empty body (Medium) |
 | o6-platform-landscape | https://medium.com/@michamarszaek/navigating-config-connector-challenges-a-guide-to-overcoming-pitfalls-a63777ae7ed1 | web_scrape returned an empty body (Medium) |
 | o7-krm-functions | https://docs.crossplane.io/latest/concepts/composition-functions/ | web_scrape returned an empty body; substituted the docs repo content read via gh |
-| o8-crossplane-residuals | https://github.com/crossplane-contrib/function-kro/blob/main/engine.go | GitHub contents API returned 404 |
-| o8-crossplane-residuals | https://github.com/crossplane/crossplane/blob/main/apis/pkg/v1/revision.go | GitHub contents API returned 404 |
+| o8-crossplane-residuals | https://github.com/crossplane-contrib/function-kro/blob/main/engine.go | GitHub contents API returned 404 at the path first tried. Resolved: `engine.go` and the related `README.md`, `fn.go` and executor files were fetched and ingested, see [[sources/function-kro-engine]] |
+| o8-crossplane-residuals | https://github.com/crossplane/crossplane/blob/main/apis/pkg/v1/revision.go | GitHub contents API returned 404 because the file was renamed. Resolved: the types now live in `apis/pkg/v1/revision_types.go` and `package_types.go`, which were fetched and ingested, see [[sources/crossplane-package-revision-types]]. The types give the Function package the same `revisionActivationPolicy` and `revisionHistoryLimit` fields, but no controller source was read |
 | o8-crossplane-residuals | https://github.com/suzuki0430/kro-crossplane-eks-idp-lab | Third-party repo found by search; not read |
 
 ## 4. What changed and what is still missing
