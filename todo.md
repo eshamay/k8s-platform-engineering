@@ -75,7 +75,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#remove-pass-wording-from-the-flux-image-automation-kinds-finding](#remove-pass-wording-from-the-flux-image-automation-kinds-finding--status-open) — open
 - [#remove-accumulation-wording-from-the-flux-composite-tracking-finding](#remove-accumulation-wording-from-the-flux-composite-tracking-finding--status-open) — open
 - [#describe-the-reddit-outage-example-without-reference-to-a-superseded-index-page](#describe-the-reddit-outage-example-without-reference-to-a-superseded-index-page--status-open) — open
-- [#date-the-vshn-figures-on-the-vshn-appcat-example](#date-the-vshn-figures-on-the-vshn-appcat-example--status-open) — open
 - [#remove-the-corrects-earlier-statements-section-wording-from-the-crossplane-entity](#remove-the-corrects-earlier-statements-section-wording-from-the-crossplane-entity--status-open) — open
 - [#decide-whether-to-restore-the-flux-five-minute-origin-speculation-in-part-2](#decide-whether-to-restore-the-flux-five-minute-origin-speculation-in-part-2--status-open) — open
 - [#replace-the-unreproducible-flux-adopter-count-in-the-part-1-output](#replace-the-unreproducible-flux-adopter-count-in-the-part-1-output--status-open) — open
@@ -585,14 +584,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **Acceptance:** The page names its primary and secondary sources and drops the sourcing history.
 - **Drafted by:** agent on 2026-11-26
 
-## Date the VSHN figures on the VSHN AppCat example — status: open
-
-- **Id:** t-20261126-2af5
-- **What:** Repair [[examples/vshn-appcat-sells-self-service-databases-queues-and-object-storage-through-composition-functions]]. The page states the Swiss attribution and the roughly-three-years figure as present facts, though the figure is from VSHN's December 2023 post. The page's own source is only the research-composition dossier.
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/products/crossplane-ramp-up]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** The figure is dated to its post and the attribution is sourced.
-- **Drafted by:** agent on 2026-11-26
-
 ## Remove the corrects-earlier-statements section wording from the Crossplane entity — status: open
 
 - **Id:** t-20261126-3456
@@ -754,6 +745,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The status is confirmed against the issue page or labeled as secondary.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. Issue 3037 is in crossplane/crossplane, not Upjet, and was ingested as [[sources/crossplane-issue-3037]] (seq 103). The issue page shows `state_reason: not_planned`, set by github-actions[bot] on 2024-05-14 after the issue went stale, so the label reflects a stale-bot close and not a maintainer decision. The example page and the ambiguous-create finding now say this.
+- **Done by:** agent on 2026-12-10
+
+## Date the VSHN figures on the VSHN AppCat example — status: done (2026-12-10)
+
+- **Id:** t-20261126-2af5
+- **What:** Repair [[examples/vshn-appcat-sells-self-service-databases-queues-and-object-storage-through-composition-functions]]. The page states the Swiss attribution and the roughly-three-years figure as present facts, though the figure is from VSHN's December 2023 post. The page's own source is only the research-composition dossier.
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/products/crossplane-ramp-up]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** The figure is dated to its post and the attribution is sourced.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. VSHN's primary post, "Composition Functions in Production" (Crossplane blog, 13 December 2023), was ingested as [[sources/vshn-composition-functions-in-production]] (seq 104). The example page now dates the tenure figure ("as of December 2023, almost three years"), attributes the Swiss description to the author bio, and cites the post alongside the dossier.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped
