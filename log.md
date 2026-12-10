@@ -805,3 +805,13 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - todo: t-20261126-417d
 - pages: findings/kro-sets-no-owner-references-on-instance-children-and-tracks-them-with-labels-and-an-applyset-inventory
 - rationale: Cite the kro FAQ advice for Argo CD users through its source page and link the worked example.
+
+## [2026-12-10] repair | Consolidate the stale-cache finding
+- todo: t-20261126-f6ab
+- pages: findings/stale-cache-and-double-action
+- rationale: Fold the stacked correction and update sections into the body so the finding reads as one consistent account.
+- replaces: Caveat's "Correction note, 2026-11-26" wording, replaced by a plain statement of where the guide lives.
+- replaces: the v1.36 section's generic-summary correction note and its "no release is confirmed to ship it" sentence; the release claim now lives in the cache-backed client section, which follows the v0.25.0 release notes.
+- replaces: "Correction 2026-11-26:" lead-in in the cache-backed client section, with a note that the v0.25.0 and PR 3473 dates are unreconciled.
+- replaces: the "Update from the Flux and Kubernetes recheck" section, its StatefulSet counter and MonitorInformerStaleness facts now sit in the v1.36 section.
+- replaces: the "Update from the o9 dossier" section, its HPA gate and absent monitor facts now sit in the v1.36 section.
