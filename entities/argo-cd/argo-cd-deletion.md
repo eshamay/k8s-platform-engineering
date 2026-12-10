@@ -3,7 +3,7 @@ title: "Argo CD: Deletion and finalizers"
 type: entity
 status: active
 created: 2026-11-25
-updated: 2026-11-26
+updated: 2026-12-10
 facet_of: "[[entities/argo-cd]]"
 sources:
   - id: medium-config-connector-pitfalls
@@ -21,6 +21,9 @@ sources:
   - id: research-pitfalls-and-case-studies
     hash: 9407913c2448
     ingested: 2026-11-25
+  - id: argo-cd-sync-phases-waves-and-hooks
+    hash: 543bc858d66b
+    ingested: 2026-12-10
 ---
 
 # Argo CD: Deletion and finalizers
@@ -36,6 +39,10 @@ Argo CD cascades an Application delete to its managed resources only when the Ap
 ## Guard rails against destructive syncs in the pitfalls dossier
 
 The pitfalls dossier catalogues Argo CD's sync options against accidental damage: `Prune=false` and `Prune=confirm`, `Delete=false` and `Delete=confirm` (confirmation recommended for Namespaces), a `PrunePropagationPolicy` that is foreground by default, `PruneLast`, `FailOnSharedResource`, and `ApplyOutOfSyncOnly`. `Replace=true` and `Force=true` can recreate resources and cause outages. With `ServerSideApply=true` Argo CD runs `--force-conflicts` and moves client-side apply managers to `argocd-controller`, and `RespectIgnoreDifferences` makes `ignoreDifferences` apply at sync time. See [[findings/argo-cd-replace-and-force-sync-options-can-recreate-resources-and-cause-outages]], [[findings/unintended-deletion-through-prune]], [[comparisons/flux-ignore-rules-versus-argo-cd-ignoredifferences-and-force-conflicts-for-drift-fights]], and [[sources/research-pitfalls-and-case-studies]]. URL: https://argo-cd.readthedocs.io/en/stable/user-guide/sync-options/.
+
+## PreDelete and PostDelete hooks
+
+Two hook phases belong to Application deletion. `PreDelete` hooks run before any Application resource is deleted, and Argo CD waits for them to be `Healthy`. They run only when the whole Application is deleted, not during a sync even with pruning. `PostDelete` hooks run after all resources are gone, and the guide dates them to v2.10. A failing `PreDelete` hook blocks the deletion with a `DeletionError` condition, and a failing `PostDelete` hook leaves the Application CR in place with the same condition. Fixing the hook in Git, or deleting the hook resource by hand, lets the deletion finish. Pruning during a sync reverses the wave order, so higher waves are pruned first, and a failed prune stops the lower waves. [[sources/argo-cd-sync-phases-waves-and-hooks]] See [[findings/a-failing-argo-cd-predelete-or-postdelete-hook-blocks-application-deletion-with-a-deletionerror]]. The ordering claim bears on the discrepancy in the next section.
 
 ## Discrepancy on deletion ordering (practitioner post)
 

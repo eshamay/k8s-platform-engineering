@@ -3,11 +3,14 @@ title: Argo CD self-heal runs a partial sync that skips hooks according to one a
 type: finding
 status: active
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-10
 sources:
   - id: research-gap-g1-gitops-drift-incidents
     hash: 0a1a75f3cab5
     ingested: 2026-11-26
+  - id: argo-cd-sync-phases-waves-and-hooks
+    hash: 543bc858d66b
+    ingested: 2026-12-10
 aliases: []
 tags: [pitfall, argo-cd, self-heal, hooks, migration, sync-window]
 ---
@@ -29,6 +32,7 @@ The author offers two: make the migration a managed resource with a sync wave an
 ## Why it matters
 
 [[entities/argo-cd]] documents that hooks run on every sync. The incident suggests that self-heal does not always count as a sync for that purpose, so a migration written as a hook is not guaranteed to run. This is a correction to the unqualified wording on the entity page, which now carries a note.
+The Argo CD user guide now read in full says "Hooks do not run during a selective sync operation" and that hooks run on every sync, but it does not say whether a self-heal counts as a selective sync, so it neither confirms nor refutes the author's mechanism. [[sources/argo-cd-sync-phases-waves-and-hooks]]
 
 ## Related
 

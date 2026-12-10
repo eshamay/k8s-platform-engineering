@@ -3,7 +3,7 @@ title: "Argo CD: Apply, health and status"
 type: entity
 status: active
 created: 2026-11-25
-updated: 2026-11-26
+updated: 2026-12-10
 facet_of: "[[entities/argo-cd]]"
 sources:
   - id: research-gap-m2-ownership-gc
@@ -39,6 +39,9 @@ sources:
   - id: research-gap-m6-admission-crds
     hash: 7cac38f11490
     ingested: 2026-11-26
+  - id: argo-cd-sync-phases-waves-and-hooks
+    hash: 543bc858d66b
+    ingested: 2026-12-10
 ---
 
 # Argo CD: Apply, health and status
@@ -46,6 +49,10 @@ sources:
 ## Missing CRDs and sync waves
 
 Argo CD users who hit "no matches for kind" when a Helm or GitOps deployment applies a custom resource before its CRD reach for sync waves and for skipping dry-run on missing resources. These Argo-specific details come from search-result titles only, because the pages could not be read, so treat them as unverified. How Argo CD's own resource tracking keys resources by GVK across API version changes was not established. [[sources/research-gvk-and-gvr]] See [[comparisons/missing-crd-handling-flux-versus-argo-cd]] and [[examples/servicemonitor-no-matches-for-kind-in-helm-and-argo-cd]].
+
+## Phases, hooks and wave timing
+
+The Argo CD user guide read in full describes phases, hooks and waves. A resource annotated `argocd.argoproj.io/hook` joins `PreSync`, `Sync`, `PostSync`, `SyncFail`, `PreDelete`, `PostDelete` or `Skip`, and `PreSync` and `PostSync` can contain only hooks. A sync sorts resources by phase, then wave (default 0, negative allowed), then kind, then name. Between waves Argo CD pauses 2 seconds by default (`ARGOCD_SYNC_WAVE_DELAY`) so other controllers can react and health is not judged against a stale object, and the next wave to apply is the first one with a resource that is out of sync or unhealthy. The guide confirms that an unhealthy resource in an early wave can keep the app from becoming healthy, and `SkipHealthCheck=true` lets later waves go on. Hooks do not run during a selective sync, and a hook that fails in `PreSync` stops the sync. Hook cleanup uses `hook-delete-policy` (`HookSucceeded`, `HookFailed`, `BeforeHookCreation`, which is assumed when unset), and the guide says to avoid `ttlSecondsAfterFinished` on hook Jobs. This resolves the earlier caveat that the sync-waves details were read only from summaries. [[sources/argo-cd-sync-phases-waves-and-hooks]] See [[findings/argo-cd-presync-hooks-run-before-the-same-application-s-secrets-and-on-every-sync-and-only-the-hook-resource-decides-success]], [[findings/an-argo-cd-hook-job-with-ttlsecondsafterfinished-can-vanish-before-argo-cd-reads-its-result]], [[examples/argo-cd-presync-hook-job-runs-a-database-migration-in-wave-minus-one]], [[examples/argo-cd-hook-skip-annotation-works-around-a-stuck-ingress-nginx-admission-job]], and [[comparisons/argo-cd-phases-and-waves-versus-flux-dependson-health-checks-and-wait]].
 
 ## Large CRDs and client-side apply
 

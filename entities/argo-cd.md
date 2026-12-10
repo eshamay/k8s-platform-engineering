@@ -3,7 +3,7 @@ title: Argo CD
 type: entity
 status: active
 created: 2026-11-25
-updated: 2026-11-26
+updated: 2026-12-10
 sources:
   - id: skyscanner-namespace-deletion-postmortem
     hash: 4930a0cb876a
@@ -11,6 +11,9 @@ sources:
   - id: research-universal-control-plane
     hash: 037575049a4c
     ingested: 2026-11-25
+  - id: argo-cd-sync-phases-waves-and-hooks
+    hash: 543bc858d66b
+    ingested: 2026-12-10
 aliases: [ArgoCD]
 tags: [tool, gitops]
 ---
@@ -21,7 +24,7 @@ Argo CD is a CNCF GitOps delivery tool, listed in the dossier alongside [[entiti
 
 ## Ordering model
 
-Argo CD orders a sync by phase (PreSync, Sync, PostSync), then by wave number, then by kind and name, and it advances to the next wave only when the current wave is healthy. If any resource in a wave fails, the whole sync stops and is marked failed. Flux expresses ordering differently, through `dependsOn` between objects. See [[comparisons/ordering-models-flux-argo-cd-kro-crossplane]].
+Argo CD orders a sync by phase, then by wave number, then by kind and name, and it moves to the next wave only when the current wave is synced and healthy. The phases are `PreSync`, `Sync` and `PostSync`, assigned with the `argocd.argoproj.io/hook` annotation, plus `SyncFail`, `PreDelete`, `PostDelete` and `Skip`. A wave is an integer in `argocd.argoproj.io/sync-wave`, lowest first, default 0, negative allowed, with a pause between waves of 2 seconds unless `ARGOCD_SYNC_WAVE_DELAY` changes it. A failed `PreSync` or `Sync` hook stops the sync and marks it failed, and pruning runs in reverse wave order. Flux expresses ordering differently, through `dependsOn` between objects. [[sources/argo-cd-sync-phases-waves-and-hooks]] See [[comparisons/argo-cd-phases-and-waves-versus-flux-dependson-health-checks-and-wait]], [[comparisons/ordering-models-flux-argo-cd-kro-crossplane]], and [[findings/argo-cd-presync-hooks-run-before-the-same-application-s-secrets-and-on-every-sync-and-only-the-hook-resource-decides-success]].
 
 ## Facets
 
@@ -34,5 +37,4 @@ Argo CD orders a sync by phase (PreSync, Sync, PostSync), then by wave number, t
 
 ## To research
 
-The dossier read the sync-waves page only through a summarizing fetch. Drift detection and self-heal behavior, application sets, and multi-cluster scale were not covered. See [[open-knowledge-gaps]].
-
+The sync-waves and hooks page has since been read in full, see [[sources/argo-cd-sync-phases-waves-and-hooks]]. Drift detection and self-heal behavior, application sets, and multi-cluster scale were not covered by the original dossier. See [[open-knowledge-gaps]].

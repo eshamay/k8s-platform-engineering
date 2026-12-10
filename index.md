@@ -195,6 +195,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[sources/flux-ocirepository-docs]] — Source: Flux source-controller OCIRepository v1 spec; digest polling, ref, layer selection, auth, Cosign and Notation verification (draft)
 - [[sources/flux-release-history]] — Flux release history: tag list for 218 releases, notes for minors v2.4.0 to v2.10.0, v2.2.0 drift-detection lookup (draft)
 - [[sources/flux-adopters]] — Flux adopters list from fluxcd/website: 244 self-reported name, URL and logo entries (127 Flux, 36 Flagger, 81 legacy), no use-case detail (draft)
+- [[sources/argo-cd-sync-phases-waves-and-hooks]] — hook phases, hook-delete-policy, sync waves, wave delay, and failure behavior, read in full (draft)
 
 ## Examples
 
@@ -496,6 +497,8 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[examples/a-configmap-with-a-finalizer-no-controller-handles-stays-in-deletion-until-kubectl-patch-removes-the-finalizer-list]] — a dead finalizer on a ConfigMap keeps a delete pending until a JSON patch clears it (draft)
 - [[examples/a-practitioner-ran-a-cronjob-that-removed-finalizers-from-config-connector-bigquery-tables-whose-dataset-was-deleted-first]] — a single practitioner's workaround for BigQuery tables stuck in DeleteFailed, secondary (draft)
 - [[examples/a-practitioner-prefers-a-yaml-abstracted-opentofu-framework-with-gitlab-merge-requests-over-crossplane-and-a-portal]] — one practitioner's OpenTofu and GitLab self-service setup chosen over Crossplane, secondary (draft)
+- [[examples/argo-cd-presync-hook-job-runs-a-database-migration-in-wave-minus-one]] — the guide's migration hook (draft)
+- [[examples/argo-cd-hook-skip-annotation-works-around-a-stuck-ingress-nginx-admission-job]] — Skip as a workaround (draft)
 
 ## Comparisons
 
@@ -555,6 +558,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[comparisons/informer-and-cache-choices-across-kro-config-connector-ack-and-cluster-api]] — cache scope, rate limits, and resync mechanism per tool (active)
 - [[comparisons/admission-webhooks-and-failure-policies-across-crossplane-kro-argo-cd-config-connector-ack-cluster-api-gatekeeper-and-kyverno]] — Admission webhooks and failure policies across Crossplane, kro, Argo CD, Config Connector, ACK, Cluster API, Gatekeeper, and Kyverno (active)
 - [[comparisons/operator-frameworks-by-self-description-kubebuilder-operator-sdk-java-operator-sdk-kopf-shell-operator-and-metacontroller]] — framework options by self-description, no ranking (active)
+- [[comparisons/argo-cd-phases-and-waves-versus-flux-dependson-health-checks-and-wait]] — ordering unit, gate, failure, and deletion order (draft)
 
 ## Decisions
 
@@ -1022,6 +1026,9 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[findings/an-ocirepository-follows-a-mutable-tag-by-resolved-digest-and-only-a-digest-reference-pins-the-artifact]] — OCIRepository change detection by digest and tag pinning (draft)
 - [[findings/ocirepository-signature-verification-reruns-on-a-key-or-policy-change-but-not-on-a-rotation-of-the-public-sigstore-trust-roots]] — verification triggers, trust root pinning, proxy limit (draft)
 - [[findings/flux-publishes-a-minor-release-every-three-to-five-months-and-removes-deprecated-apis-about-two-years-after-deprecating-them]] — Flux minor releases every 98 to 153 days; API removals in v2.7 to v2.9 (draft)
+- [[findings/argo-cd-presync-hooks-run-before-the-same-application-s-secrets-and-on-every-sync-and-only-the-hook-resource-decides-success]] — four documented hook drawbacks (draft)
+- [[findings/an-argo-cd-hook-job-with-ttlsecondsafterfinished-can-vanish-before-argo-cd-reads-its-result]] — two cleanup owners (draft)
+- [[findings/a-failing-argo-cd-predelete-or-postdelete-hook-blocks-application-deletion-with-a-deletionerror]] — deletion hooks and their failure modes (draft)
 
 ## Methodologies
 

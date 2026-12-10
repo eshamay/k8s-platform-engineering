@@ -36,6 +36,9 @@ sources:
   - id: flux-ocirepository-docs
     hash: c82ad7bd43e8
     ingested: 2026-12-10
+  - id: argo-cd-sync-phases-waves-and-hooks
+    hash: 543bc858d66b
+    ingested: 2026-12-10
 aliases: []
 tags: [triage, gap-dispositions, other-tool-coverage-pass, research-dossier]
 ---
@@ -129,7 +132,7 @@ Save the page or a transcript into `raw/` and re-run ingest for the cluster list
 |---|---|---|
 | o1-argocd-flux-gitops | https://github.com/fluxcd/website/blob/main/content/en/flux/components/source/ocirepositories.md | 404; docs live in controller repos. Fetched and ingested from fluxcd/source-controller `docs/spec/v1/ocirepositories.md`, see [[sources/flux-ocirepository-docs]] |
 | o1-argocd-flux-gitops | https://github.com/fluxcd/flux2 (CHANGELOG.md, docs/adopters.md, ADOPTERS.md) | 404 at those paths |
-| o1-argocd-flux-gitops | https://github.com/argoproj/argo-cd/blob/main/docs/user-guide/resource_hooks.md and docs/operator-manual/applicationset.md | 404 |
+| o1-argocd-flux-gitops | https://github.com/argoproj/argo-cd/blob/main/docs/user-guide/resource_hooks.md and docs/operator-manual/applicationset.md | 404. The hooks half is resolved: `resource_hooks.md` is now a stub that says the page moved to `docs/user-guide/sync-waves.md`, which holds the hooks text. Fetched and ingested from there, see [[sources/argo-cd-sync-phases-waves-and-hooks]]. The ApplicationSet half is still to fetch |
 | o1-argocd-flux-gitops | web_search query: Flux vs Argo CD comparison CNCF case study migrated adopter | web_search returned zero results |
 | o5-kro-ecosystem | https://www.youtube.com/watch?v=-GJgzn3pyvM | KubeCon/kcp talk videos not read; no transcript retrieved (kcp.io links the EU 2024 talk) |
 | o5-kro-ecosystem | https://docs.aws.amazon.com/eks/latest/userguide/kro.html | appeared in search with null content; not scraped this run |

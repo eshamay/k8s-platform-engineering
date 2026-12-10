@@ -3,7 +3,7 @@ title: Argo CD sync waves order CRDs, operators, and workloads
 type: example
 status: draft
 created: 2026-11-25
-updated: 2026-11-26
+updated: 2026-12-10
 sources:
   - id: medium-config-connector-pitfalls
     hash: c5b9825d753a
@@ -11,6 +11,9 @@ sources:
   - id: research-eventual-consistency-and-convergence
     hash: bb35eafbd239
     ingested: 2026-11-25
+  - id: argo-cd-sync-phases-waves-and-hooks
+    hash: 543bc858d66b
+    ingested: 2026-12-10
 aliases: []
 tags: [argo-cd, gitops, sync-waves, self-heal]
 ---
@@ -28,6 +31,7 @@ With automated sync and self-heal enabled, Argo CD notices that live state has d
 ## Waves and hooks
 
 Ordering is phase, then wave, then kind, then name. Each wave must become Healthy before the next one starts, with a short pause between waves so controllers can react. Hooks run on every sync and therefore must be idempotent, and a failed PreSync hook stops the whole sync and marks it failed. URL: https://argo-cd.readthedocs.io/en/stable/user-guide/sync-waves/.
+The full user guide adds that the pause between waves is 2 seconds by default and is set with `ARGOCD_SYNC_WAVE_DELAY`, that hook cleanup follows `hook-delete-policy`, and that hooks do not run during a selective sync. [[sources/argo-cd-sync-phases-waves-and-hooks]] See [[examples/argo-cd-presync-hook-job-runs-a-database-migration-in-wave-minus-one]].
 
 ## Lesson
 

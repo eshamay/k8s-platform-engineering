@@ -451,3 +451,24 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - gaps drafted: none (note added to g-20261125-feca)
 - rationale: closes t-20261126-8e1e evidence need; counts 127 Flux, 36 Flagger, 81 legacy entries (244) and states what a self-reported logo list does not show; replaces the unreproducible "more than 200 organizations" figure on the Flux pages with the 127-entry count and removes the correction note from the adopters section; todo added for the part-1 output paragraph
 - replaces: "Correction note" paragraph in flux-adoption; "more than 200 organizations" sentence in flux-architecture-and-scale
+
+## [2026-12-10] ingest | Argo CD user guide: Sync Phases and Waves (resource hooks)
+- source: https://github.com/argoproj/argo-cd/blob/master/docs/user-guide/sync-waves.md (with the stub docs/user-guide/resource_hooks.md), argoproj/argo-cd commit 7dd93473823a50d2b5bb4f6c133d355a441e246b
+- raw: raw/argo-cd-sync-phases-waves-and-hooks (sha256: 543bc858d66b)
+- pages touched: entities/argo-cd, entities/argo-cd/argo-cd-apply-and-health, entities/argo-cd/argo-cd-deletion, examples/argo-cd-sync-waves-order-crds-operators-and-workloads, comparisons/ordering-models-flux-argo-cd-kro-crossplane, findings/argo-cd-self-heal-runs-a-partial-sync-that-skips-hooks-according-to-one-author-so-a-migration-hook-can-be-missed, findings/other-tool-coverage-pass-gap-dispositions
+- new pages: sources/argo-cd-sync-phases-waves-and-hooks, comparisons/argo-cd-phases-and-waves-versus-flux-dependson-health-checks-and-wait, 3 findings (PreSync hook drawbacks, ttlSecondsAfterFinished, PreDelete and PostDelete failure), 2 examples (db-migrate hook, ingress-nginx Skip)
+- contradictions raised: none
+- fact conflicts: none
+- gaps drafted: argo-cd-self-heal-versus-selective-sync-for-hooks-and-the-predelete-hook-release
+- rationale: todo t-20261126-d04c, hooks half. resource_hooks.md is now a stub and the hooks text lives in sync-waves.md. The ApplicationSet half is still to fetch.
+
+## [2026-12-10] ingest | Argo CD user guide: Sync Phases and Waves (resource hooks), replaced text
+- source: https://github.com/argoproj/argo-cd/blob/master/docs/user-guide/sync-waves.md
+- raw: raw/argo-cd-sync-phases-waves-and-hooks (sha256: 543bc858d66b)
+- pages touched: entities/argo-cd
+- new pages: none
+- contradictions raised: none
+- fact conflicts: none
+- gaps drafted: none
+- rationale: addendum to the entry above for the rewrite check
+- replaces: entities/argo-cd.md "## Ordering model" (the old text named only PreSync, Sync and PostSync and said a failure in any wave stops the sync; the new text adds the other phases, the wave default and delay, and limits the failure rule to hooks, as the full guide states) and "## To research" (the old text said the sync-waves page was read only through a summarizing fetch; it has now been read in full)

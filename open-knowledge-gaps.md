@@ -89,6 +89,7 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 - [#crossplane-real-time-compositions-default-and-stage](#crossplane-real-time-compositions-default-and-stage--status-open) — open, unassigned
 - [#release-that-added-the-kro-rgd-owner-reference-on-the-generated-crd-and-released-allowcrddeletion-semantics](#release-that-added-the-kro-rgd-owner-reference-on-the-generated-crd-and-released-allowcrddeletion-semantics--status-open) — open, unassigned
 - [#finalizer-based-deletion-of-in-cluster-dependents-versus-owner-references](#finalizer-based-deletion-of-in-cluster-dependents-versus-owner-references--status-open) — open, unassigned
+- [#argo-cd-self-heal-versus-selective-sync-for-hooks-and-the-predelete-hook-release](#argo-cd-self-heal-versus-selective-sync-for-hooks-and-the-predelete-hook-release--status-open) — open, unassigned
 
 ---
 
@@ -1218,6 +1219,16 @@ This file tracks unresolved questions about Kubernetes platform engineering.
 - **Owner:** unassigned
 - **Drafted by:** agent on 2026-12-10
 - **Tags:** finalizers, owner-references, controllers
+
+## Argo CD self-heal versus selective sync for hooks, and the PreDelete hook release — status: open
+
+- **Id:** g-20261210-8675
+- **Question:** Does an Argo CD self-heal sync count as a selective sync, so that hooks do not run, and in which release did `PreDelete` hooks arrive?
+- **Why it matters:** The user guide says "Hooks do not run during a selective sync operation" and that hooks run on every sync, and one author says self-heal skipped a migration hook. Whether the two statements describe the same case decides if a migration written as a hook is safe under self-heal. The guide dates `PostDelete` hooks to v2.10 and gives no release for `PreDelete`.
+- **How to close:** Read the Argo CD sync controller source or the auto-sync and selective-sync docs for the code path self-heal takes, and the release notes or the commit that added the `PreDelete` hook type.
+- **Owner:** unassigned
+- **Drafted by:** agent on 2026-12-10
+- **Tags:** argo-cd, hooks, self-heal
 
 ## Closed gaps
 
