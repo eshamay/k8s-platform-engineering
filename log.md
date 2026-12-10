@@ -743,3 +743,12 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - pages: findings/the-crossplane-xrd-docs-list-legacycluster-beside-v2-scopes-although-it-exists-only-on-the-v1-xrd-api
 - rationale: Point the Mitigations section at the 404 finding, since the v1 claims page lives only at a versioned path.
 - replaces: Mitigations paragraph reworded to add one sentence citing the 404 finding; nothing dropped.
+
+## [2026-12-10] repair | Repair the concurrency and cache memory controls comparison
+- todo: t-20261126-d5dd
+- pages: comparisons/concurrency-and-cache-memory-controls-across-flux-argo-cd-and-crossplane
+- rationale: Rewrite the Crossplane worker-concurrency and external-load cells from v2.5.0 source, replace the page-history warning blocks with the real docs-versus-source note, and return the page to active.
+- replaces: Worker concurrency cell saying --max-reconcile-rate bounds MaxConcurrentReconciles; v2.5.0 source makes it an alias of --max-concurrent-reconciles, a worker pool of 100.
+- replaces: External load control cell calling --max-reconcile-rate a per-second cap, replaced by the XR circuit breaker and the worker pool explanation.
+- replaces: Reading the table claim that Crossplane's reconcile rate is its cloud call rate, the correction-note pointer and "the dossier" wording.
+- replaces: Two "This page said" warning blocks recording the page's own history, resolved by the cell rewrites; the Flux cache and sharding evidence paragraph is kept as plain prose.

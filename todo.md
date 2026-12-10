@@ -37,7 +37,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#narrow-or-archive-the-single-blog-radius-finding](#narrow-or-archive-the-single-blog-radius-finding--status-open) — open
 - [#consolidate-the-forced-finalizer-removal-finding](#consolidate-the-forced-finalizer-removal-finding--status-open) — open
 - [#consolidate-the-propagation-modes-comparison-and-settle-the-kubectl-cascade-version](#consolidate-the-propagation-modes-comparison-and-settle-the-kubectl-cascade-version--status-open) — open
-- [#repair-the-concurrency-and-cache-memory-controls-comparison](#repair-the-concurrency-and-cache-memory-controls-comparison--status-open) — open
 - [#settle-the-updatefailure-versus-updatefailed-naming-in-the-config-connector-ready-example](#settle-the-updatefailure-versus-updatefailed-naming-in-the-config-connector-ready-example--status-open) — open
 - [#fix-the-missing-pull-request-number-and-process-wording-on-the-argo-cd-polling-finding](#fix-the-missing-pull-request-number-and-process-wording-on-the-argo-cd-polling-finding--status-open) — open
 - [#consolidate-and-promote-the-config-connector-dependency-graph-finding](#consolidate-and-promote-the-config-connector-dependency-graph-finding--status-open) — open
@@ -260,14 +259,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **What:** Repair [[comparisons/background-foreground-and-orphan-propagation-modes]]. The page ends with a Correction note saying a blog is now read in full, which narrates wiki history, and the earlier paragraph it corrects is still present. The version in which kubectl --cascade began accepting string values is not established.
 - **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-2-krm-and-api-machinery]], [[outputs/k8s-platform-rampup/part-3-controller-and-operator-mechanics]] against the wiki, and the outputs draw on these pages.
 - **Acceptance:** The correction is folded into the body and the kubectl version is stated or marked unknown.
-- **Drafted by:** agent on 2026-11-26
-
-## Repair the concurrency and cache memory controls comparison — status: open
-
-- **Id:** t-20261126-d5dd
-- **What:** Repair [[comparisons/concurrency-and-cache-memory-controls-across-flux-argo-cd-and-crossplane]]. The page is marked contradicted because its Crossplane cells still call --max-reconcile-rate a per-second cap, which v2.5.0 source contradicts (a worker-pool alias with default 100). The finding on the worker-pool alias is correct.
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-3-controller-and-operator-mechanics]], [[outputs/k8s-platform-rampup/part-5-platform-architecture-principles-and-operating-at-scale]], [[outputs/products/crossplane-ramp-up]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** The Crossplane cells match v2.5.0 source and the status returns to active.
 - **Drafted by:** agent on 2026-11-26
 
 ## Settle the UpdateFailure versus UpdateFailed naming in the Config Connector Ready example — status: open
@@ -773,6 +764,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The page cites the 404 finding and drops the draft and later-read wording.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. [[findings/the-crossplane-xrd-docs-list-legacycluster-beside-v2-scopes-although-it-exists-only-on-the-v1-xrd-api]] already carried no draft or unchecked-redirect wording; its Mitigations now cite [[findings/the-old-crossplane-latest-concepts-urls-return-404-and-the-docs-redirect-rules-only-cover-end-of-life-versions]].
+- **Done by:** agent on 2026-12-10
+
+## Repair the concurrency and cache memory controls comparison — status: done (2026-12-10)
+
+- **Id:** t-20261126-d5dd
+- **What:** Repair [[comparisons/concurrency-and-cache-memory-controls-across-flux-argo-cd-and-crossplane]]. The page is marked contradicted because its Crossplane cells still call --max-reconcile-rate a per-second cap, which v2.5.0 source contradicts (a worker-pool alias with default 100). The finding on the worker-pool alias is correct.
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-3-controller-and-operator-mechanics]], [[outputs/k8s-platform-rampup/part-5-platform-architecture-principles-and-operating-at-scale]], [[outputs/products/crossplane-ramp-up]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** The Crossplane cells match v2.5.0 source and the status returns to active.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. [[comparisons/concurrency-and-cache-memory-controls-across-flux-argo-cd-and-crossplane]] now states the Crossplane worker concurrency and external-load cells from v2.5.0 source (worker pool size 100, XR circuit breaker), notes the remaining docs-versus-source disagreement, and returns to active.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped
