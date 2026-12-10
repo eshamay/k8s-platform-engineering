@@ -39,7 +39,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#narrow-or-archive-the-single-blog-radius-finding](#narrow-or-archive-the-single-blog-radius-finding--status-open) — open
 - [#consolidate-the-forced-finalizer-removal-finding](#consolidate-the-forced-finalizer-removal-finding--status-open) — open
 - [#consolidate-the-propagation-modes-comparison-and-settle-the-kubectl-cascade-version](#consolidate-the-propagation-modes-comparison-and-settle-the-kubectl-cascade-version--status-open) — open
-- [#remove-correction-narration-and-the-unreproducible-adopter-count-from-the-flux-entity](#remove-correction-narration-and-the-unreproducible-adopter-count-from-the-flux-entity--status-open) — open
 - [#remove-update-narration-from-the-flux-concepts-five-minute-finding](#remove-update-narration-from-the-flux-concepts-five-minute-finding--status-open) — open
 - [#repair-the-concurrency-and-cache-memory-controls-comparison](#repair-the-concurrency-and-cache-memory-controls-comparison--status-open) — open
 - [#settle-the-updatefailure-versus-updatefailed-naming-in-the-config-connector-ready-example](#settle-the-updatefailure-versus-updatefailed-naming-in-the-config-connector-ready-example--status-open) — open
@@ -291,14 +290,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **What:** Repair [[comparisons/background-foreground-and-orphan-propagation-modes]]. The page ends with a Correction note saying a blog is now read in full, which narrates wiki history, and the earlier paragraph it corrects is still present. The version in which kubectl --cascade began accepting string values is not established.
 - **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-2-krm-and-api-machinery]], [[outputs/k8s-platform-rampup/part-3-controller-and-operator-mechanics]] against the wiki, and the outputs draw on these pages.
 - **Acceptance:** The correction is folded into the body and the kubectl version is stated or marked unknown.
-- **Drafted by:** agent on 2026-11-26
-
-## Remove correction narration and the unreproducible adopter count from the Flux entity — status: open
-
-- **Id:** t-20261126-0434
-- **What:** Repair [[entities/flux]]. The page contains a Correction note, 2026-11-26 about a replaced sentence on Flux's default interval. It also keeps the unreproducible more than 200 organizations adopter figure beside the 127-entry data file count, and uses verified language for an inference.
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-2-krm-and-api-machinery]], [[outputs/products/flux-ramp-up]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** The page states the interval and adopter facts directly with the 127-entry count and its source.
 - **Drafted by:** agent on 2026-11-26
 
 ## Remove update narration from the Flux concepts five-minute finding — status: open
@@ -758,6 +749,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The section states the jitter facts without narration and the attribution is removed or labeled unverified.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. Removed the narration and the unverified folklore attribution from [[findings/flux-controllers-jitter-reconcile-intervals-by-plus-or-minus-5-percent-by-default]]; the jitter facts and the code-comment example stay. Part 2 of t-20261126-1b50 is untouched.
+- **Done by:** agent on 2026-12-10
+
+## Remove correction narration and the unreproducible adopter count from the Flux entity — status: done (2026-12-10)
+
+- **Id:** t-20261126-0434
+- **What:** Repair [[entities/flux]]. The page contains a Correction note, 2026-11-26 about a replaced sentence on Flux's default interval. It also keeps the unreproducible more than 200 organizations adopter figure beside the 127-entry data file count, and uses verified language for an inference.
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-2-krm-and-api-machinery]], [[outputs/products/flux-ramp-up]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** The page states the interval and adopter facts directly with the 127-entry count and its source.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. The adopter half was fixed at seq 94 in [[entities/flux/flux-adoption]]. Removed the correction narration and the stale "jitter value was not read" statement from [[entities/flux/flux-reconciliation]], and stated the interval and jitter facts directly. Housekeeping for the orchestrator: [[entities/flux/flux-architecture-and-scale]] still says "see the correction note at the end of this page" for the five-minute wording, and [[entities/flux/flux-deletion]] has "(correction recorded 2026-11-26)"; neither is in this todo.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped

@@ -633,3 +633,11 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - rationale: Removed earlier-page narration and the unverified folklore attribution; jitter facts and the code-comment example stay.
 - replaces: "The earlier wiki pages said ... was not read" narration, restated as plain facts without the history.
 - replaces: "That example may feed the five-minute folklore ... unverified" speculation, replaced by a pointer to the finding on the origin of the five-minute wording.
+
+## [2026-12-10] repair | Remove correction narration and the unreproducible adopter count from the Flux entity
+- todo: t-20261126-0434
+- pages: entities/flux/flux-reconciliation
+- rationale: Removed correction narration and the stale "jitter value was not read" statements; facts restated directly.
+- replaces: "Correction 2026-11-26:" prefix and "2026-11-26 verification settles" opener, fact kept as plain statements.
+- replaces: "jitter whose value was not read", now states the 5 percent symmetric default with a link to the jitter finding.
+- replaces: "Correction note ... replaced in place above ... is now answered ... confirmed ... was not rechecked and stays unverified", rewritten as present-tense statements; the v2.2.0 sentence now follows the verified release notes already cited in the Helm drift section.
