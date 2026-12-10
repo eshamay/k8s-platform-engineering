@@ -896,3 +896,6 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - rationale: Remove the reading date and the "confirms" and "still" process wording; the facts are unchanged.
 - replaces: "read 2026-11-26" reading date in the Observation URL parenthetical (process narration).
 - replaces: "the finding confirms" and "still lists" in the second section, now direct statements.
+
+## [2026-12-10] todo | dropped | t-20261126-3bdd
+2026-12-10: dropped. [[findings/cluster-api-v1-15-0-final-was-not-released-on-2026-11-26-so-every-v1-15-statement-is-a-release-candidate-claim]] is superseded by [[findings/cluster-api-v1-15-0-shipped-on-2026-12-08-with-clustertopology-at-beta-and-the-mhc-short-circuit-still-off-by-default]] and is frozen, so its revision wording is left as the record.
