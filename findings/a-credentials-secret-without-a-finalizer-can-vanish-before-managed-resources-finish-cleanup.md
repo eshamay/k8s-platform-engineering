@@ -3,7 +3,7 @@ title: "A credentials Secret without a finalizer can vanish before managed resou
 type: finding
 status: active
 created: 2026-11-25
-updated: 2026-11-26
+updated: 2026-12-10
 sources:
   - id: research-gap-m2-ownership-gc
     hash: 62aafaded9c0
@@ -14,6 +14,9 @@ sources:
   - id: research-finalizers
     hash: ca11dffc241e
     ingested: 2026-11-25
+  - id: crossplane-runtime-issue-1150
+    hash: 7b3ad0642913
+    ingested: 2026-12-10
 aliases: []
 tags: [pitfall, finalizers, crossplane, ordering, namespaces]
 ---
@@ -38,4 +41,4 @@ The issue is a proposal discussion, and it is still open on 2026-11-26 with no m
 
 ## Namespace deletion with the provider absent
 
-No Crossplane documentation or issue was found that describes a namespaced managed resource when its namespace is deleted while the provider is not running. A managed resource staying Terminating and holding the namespace open follows from the documented finalizer behavior, but it is an inference and unverified. The documented neighbor is the provider-running race above and [[examples/crossplane-runtime-issue-1150-reports-a-rejected-providerconfigusage-create-in-a-terminating-namespace-blocking-managed-resource-deletion-for-hours]]. The v2.5 uninstall guide says resources created by Crossplane "aren't deleted if Crossplane isn't uninstalled in order". [[sources/research-gap-m2-ownership-gc]]
+No Crossplane documentation or issue was found that describes a namespaced managed resource when its namespace is deleted while the provider is not running. A managed resource staying Terminating and holding the namespace open follows from the documented finalizer behavior, but it is an inference and unverified. The documented neighbor is the provider-running race above and [[examples/crossplane-runtime-issue-1150-reports-a-rejected-providerconfigusage-create-in-a-terminating-namespace-blocking-managed-resource-deletion-for-hours]], where the provider is running but its usage-tracking create is refused by the terminating namespace, so the managed resource never reaches its delete step. Commenters on that issue report the same hang with AWS and Kubernetes providers and clear it by stripping finalizers by hand. [[sources/crossplane-runtime-issue-1150]] The v2.5 uninstall guide says resources created by Crossplane "aren't deleted if Crossplane isn't uninstalled in order". [[sources/research-gap-m2-ownership-gc]]

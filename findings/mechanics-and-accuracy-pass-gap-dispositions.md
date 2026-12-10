@@ -51,6 +51,9 @@ sources:
   - id: config-connector-managing-deleting-resources
     hash: 6f882062213d
     ingested: 2026-12-10
+  - id: crossplane-runtime-issue-1150
+    hash: 7b3ad0642913
+    ingested: 2026-12-10
 aliases: []
 tags: [triage, gaps, mechanics-and-accuracy-pass, batch-1]
 ---
@@ -163,7 +166,7 @@ These sources could not be read by the tools in this pass. Saving the page or a 
 | m2-ownership-gc | Kubernetes finalizers blog (URL not supplied) | not re-read; web_search empty |
 | m2-ownership-gc | Conference talks on GC or cross-namespace ownership | web_search returned empty results |
 | m2-ownership-gc | kro KREP-004 and KREP-014 documents | KREP-004 now read, see [[sources/kro-krep-004]] (closed unmerged proposal); KREP-014 now read, see [[sources/kro-krep-014]] (closed unmerged proposal) |
-| m2-ownership-gc | https://github.com/crossplane/crossplane-runtime/issues/1150 | only the start of the body was read |
+| m2-ownership-gc | https://github.com/crossplane/crossplane-runtime/issues/1150 | now read in full, see [[sources/crossplane-runtime-issue-1150]]: body, three comments and timeline. The issue is open with no maintainer comment. It adds the six-step root cause, reports of the same hang on AWS and Kubernetes providers, and a comment that pull request 1113 removes the usual trigger but not the case where the usage object never existed. It does not describe the provider-absent case, so the m2 question stays open |
 | m4-ssa-conflict-policy | https://cloud.google.com/config-connector/docs/concepts/ways-to-install | web_scrape returned empty content for this guessed URL, which returns 404. The real page, `concepts/installation-types`, is now read, see [[sources/config-connector-installation-types]]. It covers install types, identity and namespaced versus cluster mode, and it does not mention field managers or server-side apply, so it does not answer the m4 question. No Config Connector docs page on field managers or SSA has been found. |
 | m5-informers-caches | https://docs.crossplane.io/latest/guides/performance/ | web_scrape returned an empty body; the URL was a guess and the docs repo has no such file |
 | m6-admission-crds | https://raw.githubusercontent.com/kyverno/website/main/content/en/docs/high-availability/_index.md | Scrape returned empty content because the docs moved. The new path was read through the gh API. |

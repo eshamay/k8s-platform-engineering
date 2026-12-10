@@ -3,7 +3,7 @@ title: "Crossplane: Deletion and ownership"
 type: entity
 status: active
 created: 2026-11-25
-updated: 2026-11-26
+updated: 2026-12-10
 facet_of: "[[entities/crossplane]]"
 sources:
   - id: research-gap-m2-ownership-gc
@@ -24,6 +24,9 @@ sources:
   - id: research-pitfalls-and-case-studies
     hash: 9407913c2448
     ingested: 2026-11-25
+  - id: crossplane-runtime-issue-1150
+    hash: 7b3ad0642913
+    ingested: 2026-12-10
 ---
 
 # Crossplane: Deletion and ownership
@@ -46,4 +49,4 @@ The pitfalls dossier, reading the v1.20 managed resources page, records that `de
 
 ## Namespace deletion and the owner-reference cascade
 
-The v2.5 docs say a managed resource stays until the external resource is fully deleted, and that uninstalling out of order can leave cloud resources running. Namespace deletion with the provider absent is not documented; a managed resource staying Terminating and holding its namespace is an inference and is unverified. Two open reports describe the neighboring case with the provider running: [[examples/crossplane-issue-7801-asks-how-to-protect-provider-credentials-during-namespace-deletion-and-is-open-with-no-maintainer-reply]] and [[examples/crossplane-runtime-issue-1150-reports-a-rejected-providerconfigusage-create-in-a-terminating-namespace-blocking-managed-resource-deletion-for-hours]]. How `managementPolicies` interact with the cascade is not stated in the docs. [[sources/research-gap-m2-ownership-gc]]
+The v2.5 docs say a managed resource stays until the external resource is fully deleted, and that uninstalling out of order can leave cloud resources running. Namespace deletion with the provider absent is not documented; a managed resource staying Terminating and holding its namespace is an inference and is unverified. Two open reports describe the neighboring case with the provider running: [[examples/crossplane-issue-7801-asks-how-to-protect-provider-credentials-during-namespace-deletion-and-is-open-with-no-maintainer-reply]] and [[examples/crossplane-runtime-issue-1150-reports-a-rejected-providerconfigusage-create-in-a-terminating-namespace-blocking-managed-resource-deletion-for-hours]]. In the second, the managed reconciler calls `Connect()` before its deleted check, and a refused `ProviderConfigUsage` create in the terminating namespace returns the reconcile before `Delete()` and finalizer removal run; the issue is open and pull request 1113 may only narrow it. [[sources/crossplane-runtime-issue-1150]] How `managementPolicies` interact with the cascade is not stated in the docs. [[sources/research-gap-m2-ownership-gc]]

@@ -400,3 +400,13 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - fact conflicts: none
 - gaps drafted: none
 - rationale: first full read of the page earlier dossiers cited through a summarizing fetch; the todo's guessed URL returns 404
+
+## [2026-12-10] ingest | crossplane-runtime issue 1150: Connect() before the WasDeleted check (full thread)
+- source: crossplane-runtime issue 1150, full thread (https://github.com/crossplane/crossplane-runtime/issues/1150)
+- raw: raw/crossplane-runtime-issue-1150 (sha256: 7b3ad0642913)
+- pages touched: examples/crossplane-runtime-issue-1150-reports-a-rejected-providerconfigusage-create-in-a-terminating-namespace-blocking-managed-resource-deletion-for-hours, findings/crossplane-protects-providerconfigs-while-managed-resources-terminate-but-the-credentials-secret-behind-them-is-still-unprotected, findings/a-credentials-secret-without-a-finalizer-can-vanish-before-managed-resources-finish-cleanup, entities/crossplane/crossplane-deletion, findings/mechanics-and-accuracy-pass-gap-dispositions
+- new pages: sources/crossplane-runtime-issue-1150
+- contradictions raised: none
+- fact conflicts: none
+- gaps drafted: none (note added to g-20261125-c996)
+- rationale: todo t-20261126-e191 asked for the full thread behind a source the mechanics pass read only in part. The example page was rewritten from the full thread and the 1113 interaction was added.

@@ -190,6 +190,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[sources/kro-krep-014]] — Source: kro KREP-014 resource lifecycles, unmerged proposal in closed pull request 1091 (draft)
 - [[sources/config-connector-installation-types]] — Config Connector docs page on choosing manual, Config Controller, or GKE add-on install, with identity and namespaced versus cluster mode (draft)
 - [[sources/config-connector-managing-deleting-resources]] — Config Connector docs: Managing and deleting resources; acquisition by name or ID, resourceID restrictions, abandon annotation (draft)
+- [[sources/crossplane-runtime-issue-1150]] — crossplane-runtime issue 1150 full thread: Connect() before the deleted check, refused usage create in a terminating namespace, 1113 interaction (draft)
 
 ## Examples
 
@@ -421,7 +422,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[examples/cluster-api-issue-1514-was-closed-in-april-2020-in-favor-of-a-proposal-that-chose-annotation-hooks]] — finalizer, dependency list, CRD, or annotation debate and its outcome (active)
 - [[examples/kro-moves-a-resource-between-graphs-by-orphaning-it-and-letting-a-later-instance-adopt-it]] — orphan then adopt across ResourceGraphDefinitions (active)
 - [[examples/cluster-api-machineset-adopts-machines-that-have-no-controller-reference]] — MachineSet adoption and the owner-reference guidelines (active)
-- [[examples/crossplane-runtime-issue-1150-reports-a-rejected-providerconfigusage-create-in-a-terminating-namespace-blocking-managed-resource-deletion-for-hours]] — open issue on namespace deletion with a rejected usage create (active)
+- [[examples/crossplane-runtime-issue-1150-reports-a-rejected-providerconfigusage-create-in-a-terminating-namespace-blocking-managed-resource-deletion-for-hours]] — open issue, six-step root cause, same hang on Azure, AWS and Kubernetes providers, relation to pull request 1113 (active)
 - [[examples/kubernetes-issues-65200-and-94631-asked-for-defined-cross-namespace-owner-reference-behavior-and-both-are-closed]] — closed issues behind the v1.20 cross-namespace rule (active)
 - [[examples/cli-utils-issue-167-a-kstatus-maintainer-said-stalled-is-not-named-failed-because-slow-and-doomed-are-hard-to-tell-apart]] — the 2020-05-12 maintainer comment on Stalled naming (active)
 - [[examples/flux-stamps-the-current-generation-on-every-condition-and-also-keeps-a-top-level-observedgeneration]] — the both-placements practice and mixed polarity (active)
