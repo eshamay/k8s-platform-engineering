@@ -868,3 +868,10 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - rationale: Replace the two research-process phrases with statements of what the evidence is.
 - replaces: Status phrase "and no experiment was run", dropped as research-process wording.
 - replaces: Options sentence "SECONDARY-ONLY, because the body of the sync-options section was not read", now states that the claim rests on the secondary blog alone and what the cited page covers.
+
+## [2026-12-10] repair | Fix the missing pull request number and process wording on the Argo CD polling finding
+- todo: t-20261126-a7b9
+- pages: findings/argo-cd-changed-its-default-polling-from-a-flat-180-seconds-to-120-seconds-plus-60-seconds-of-jitter-in-v3-0-and-some-docs-still-say-three-minutes
+- rationale: Fold the correction into the Observation table and What was not found, and remove revision wording.
+- replaces: Observation sentence that said v2.0.0 to v2.4.0 were not sampled; the v2.1.0 to v2.4.0 readings now sit in the table.
+- replaces: The Correction section's revision narration; its facts now sit in Observation and What was not found, and the section is a short Further reading pointer.
