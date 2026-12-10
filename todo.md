@@ -51,7 +51,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#repair-the-gitops-revert-loop-postmortem-absence-finding](#repair-the-gitops-revert-loop-postmortem-absence-finding--status-open) — open
 - [#finish-the-retry-and-backoff-comparison](#finish-the-retry-and-backoff-comparison--status-open) — open
 - [#cite-the-source-of-the-faq-advice-for-argo-cd-users-on-the-kro-owner-reference-finding](#cite-the-source-of-the-faq-advice-for-argo-cd-users-on-the-kro-owner-reference-finding--status-open) — open
-- [#move-the-argo-cd-integration-claim-into-the-eks-kro-overview-finding](#move-the-argo-cd-integration-claim-into-the-eks-kro-overview-finding--status-open) — open
 - [#remove-history-wording-from-the-force-conflicts-strip-or-adopt-decision](#remove-history-wording-from-the-force-conflicts-strip-or-adopt-decision--status-open) — open
 - [#remove-self-referential-phrasing-from-the-skyscanner-outage-example](#remove-self-referential-phrasing-from-the-skyscanner-outage-example--status-open) — open
 - [#describe-the-reddit-outage-example-without-reference-to-a-superseded-index-page](#describe-the-reddit-outage-example-without-reference-to-a-superseded-index-page--status-open) — open
@@ -368,14 +367,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **What:** Repair [[findings/kro-sets-no-owner-references-on-instance-children-and-tracks-them-with-labels-and-an-applyset-inventory]]. The page does not say where the FAQ advice for Argo CD users comes from. That detail rests on a linked example page only.
 - **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-5-platform-architecture-principles-and-operating-at-scale]] against the wiki, and the outputs draw on these pages.
 - **Acceptance:** The page cites the FAQ directly or states the advice with the example page as its source.
-- **Drafted by:** agent on 2026-11-26
-
-## Move the Argo CD integration claim into the EKS kro overview finding — status: open
-
-- **Id:** t-20261126-0cf7
-- **What:** Repair [[findings/the-amazon-eks-kro-overview-lists-resourcegraphdefinition-as-the-only-primary-resource-type-and-names-no-kro-version]]. The page is draft. The claim that AWS names ACK and Argo CD as integrations is in the linked example, not on this page itself.
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-5-platform-architecture-principles-and-operating-at-scale]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** The claim appears on this page with its source, and the page is promoted or its draft status explained.
 - **Drafted by:** agent on 2026-11-26
 
 ## Remove history wording from the force-conflicts, strip or adopt decision — status: open
@@ -777,6 +768,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** Both pages state the same closure reason, or the difference is explained on one of them.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. [[findings/immature-abstractions-in-the-control-plane-ecosystem]] now states the same closure reason as [[entities/kro/kro-controller]] (closed as completed as a duplicate of issue 323) and explains why the history stays unconfirmed. The kro entity needed no change because its subpage already carried the reason.
+- **Done by:** agent on 2026-12-10
+
+## Move the Argo CD integration claim into the EKS kro overview finding — status: done (2026-12-10)
+
+- **Id:** t-20261126-0cf7
+- **What:** Repair [[findings/the-amazon-eks-kro-overview-lists-resourcegraphdefinition-as-the-only-primary-resource-type-and-names-no-kro-version]]. The page is draft. The claim that AWS names ACK and Argo CD as integrations is in the linked example, not on this page itself.
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-5-platform-architecture-principles-and-operating-at-scale]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** The claim appears on this page with its source, and the page is promoted or its draft status explained.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. [[findings/the-amazon-eks-kro-overview-lists-resourcegraphdefinition-as-the-only-primary-resource-type-and-names-no-kro-version]] now states the ACK and Argo CD integration claim with its source and explains that it stays draft because it has a single vendor source.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped

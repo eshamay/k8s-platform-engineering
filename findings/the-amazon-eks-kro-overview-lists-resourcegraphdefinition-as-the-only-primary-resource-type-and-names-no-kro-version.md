@@ -16,7 +16,7 @@ tags: [kro, eks, aws, managed-kro, graph-api, version, vendor-docs]
 
 ## Observation
 
-The Amazon EKS overview page for kro says that kro "supports a single primary resource type", the ResourceGraphDefinition, and it never mentions the alpha `Graph` kind, a kro release number, or a feature gate. Its example uses `kro.run/v1alpha1`. [[sources/resource-composition-with-kro]]
+The Amazon EKS overview page for kro says that kro "supports a single primary resource type", the ResourceGraphDefinition, and it never mentions the alpha `Graph` kind, a kro release number, or a feature gate. Its example uses `kro.run/v1alpha1`. The page also names two integrations with other EKS managed capabilities: ACK, which composes AWS resources inside an RGD, and Argo CD, which the page says manages the deployment of kro custom resources across multiple clusters. It gives no further detail on either integration. [[sources/resource-composition-with-kro]]
 
 ## Why it matters
 
@@ -24,4 +24,4 @@ The wiki records that kro v0.10.0 ships an alpha `Graph` kind that is off by def
 
 ## Limits of this finding
 
-The statement is about what the overview page says. A longer AWS page or the capability's API reference may name a version, and this ingest did not read one. The page is vendor documentation, so the "fully managed" claim is AWS's description of its own service. Whether the managed offering changes the scaling behavior of kro's shared queue is not addressed, see [[findings/kro-s-single-shared-queue-can-starve-resources-and-a-maintainer-proposed-weighted-queues]].
+The statement is about what the overview page says. A longer AWS page or the capability's API reference may name a version, and this ingest did not read one. The page is vendor documentation, so the "fully managed" claim and the Argo CD multi-cluster statement are AWS's description of its own service. The finding stays draft because it rests on this one vendor page and no second source. Whether the managed offering changes the scaling behavior of kro's shared queue is not addressed, see [[findings/kro-s-single-shared-queue-can-starve-resources-and-a-maintainer-proposed-weighted-queues]].

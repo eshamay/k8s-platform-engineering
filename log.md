@@ -772,3 +772,8 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - todo: t-20261126-aef5
 - pages: findings/immature-abstractions-in-the-control-plane-ecosystem
 - rationale: State the same closure reason (duplicate of issue 323, with fixing commits) as the kro entity subpage and source page.
+
+## [2026-12-10] repair | Move the Argo CD integration claim into the EKS kro overview finding
+- todo: t-20261126-0cf7
+- pages: findings/the-amazon-eks-kro-overview-lists-resourcegraphdefinition-as-the-only-primary-resource-type-and-names-no-kro-version
+- rationale: Put the ACK and Argo CD integration claim, with its single vendor source, on the finding.
