@@ -662,3 +662,13 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - rationale: Removed history wording about earlier pages and research-process phrasing; behavior and evidence scope kept.
 - replaces: "This corrects a reading in earlier pages that ..." rewritten as a direct statement of the bounded wait.
 - replaces: "were read, on 2026-11-26" and "was not read" research-process phrasing in Evidence limits, rewritten as scope statements.
+
+## [2026-12-10] repair | Remove verification wording from the helm-controller override-manager finding
+- todo: t-20261126-c60e
+- pages: findings/helm-controller-has-had-a-repeatable-override-manager-flag-since-v1-5-0-and-it-is-unrelated-to-helm-v4-server-side-apply
+- rationale: Folded both Update sections into the body and removed verification wording; the flag, version, Helm v4 relation and ordering facts are stated directly.
+- replaces: "The wiki should therefore not describe the flag as a consequence of Helm 4", replaced by the fact plus the v1.5.0 release context.
+- replaces: "is now confirmed ... no longer community-only claims" verification wording and the "What this settles" heading, now "Version and relation to the kustomize-controller flags".
+- replaces: "did not test ... not read in this pass" text and the "What it does not settle" heading, answered by the m4 dossier; now "Ordering relative to the dry-run". The line that the dossier read only the changelog and main.go is dropped as research-process wording.
+- replaces: "Update from the Flux and Kubernetes recheck" section; its facts are in Observation and the ordering section.
+- replaces: "Update from the m4 dossier" section; its facts are in the ordering section.
