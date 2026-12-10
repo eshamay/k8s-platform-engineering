@@ -1,5 +1,5 @@
 ---
-title: The pitfalls dossier rests on index summaries, an older Crossplane version, and few primary incident reports
+title: The pitfalls dossier draws on index summaries and an older Crossplane version, and primary-source pages cover most of its named incidents
 type: finding
 status: active
 created: 2026-11-25
@@ -29,44 +29,42 @@ sources:
   - id: research-gap-g1-other-tool-pitfalls
     hash: a942f0ae1b1b
     ingested: 2026-11-26
-aliases: []
+aliases: ["The pitfalls dossier rests on index summaries, an older Crossplane version, and few primary incident reports"]
 tags: [source-quality, evidence, postmortems, crossplane, caveat]
 ---
 
-# The pitfalls dossier rests on index summaries, an older Crossplane version, and few primary incident reports
+# The pitfalls dossier draws on index summaries and an older Crossplane version, and primary-source pages cover most of its named incidents
 
 ## Observation
 
-Only three first-party postmortems were read in full: Zalando, Grafana, and loveholidays. The Skyscanner, Reddit, Spotify, Jetstack, Monzo, and Airbnb cases appear only as k8s.af index summaries, because the scraper returned empty pages or the reports were not fetched. The Crossplane documentation page is v1.20 while the latest was v2.5, and issue 5283 on `deletionPolicy` was still open with an unknown outcome. The official Kubernetes finalizers and server-side apply pages were too large to read. The failure index is mostly 2017 to 2021 and its source repository was archived in 2020, and the Flux blog is the only 2026 primary source. [[sources/research-pitfalls-and-case-studies]] URLs: https://k8s.af/ and https://github.com/hjacobs/kubernetes-failure-stories
+The dossier read three first-party postmortems in full: Zalando, Grafana, and loveholidays. The Monzo and Airbnb cases appear only as k8s.af index summaries, because the scraper returned empty pages or the reports were not fetched, and the Airbnb talk is unread. The Skyscanner, Reddit, Spotify and Jetstack cases are covered by primary-source pages, and primary pages also cover the OpenAI and Neon outages, see the sections below. The Crossplane documentation page behind the dossier is v1.20 while the latest was v2.5, and issue 5283 to deprecate `deletionPolicy` is open. The official Kubernetes finalizers and server-side apply pages were too large to read. The failure index is mostly 2017 to 2021 stories, and its Codeberg copy lists 78 entries with the newest dated 2023 (Reddit). The claim that its source repository was archived in 2020 was not checked. [[sources/research-pitfalls-and-case-studies]] URLs: https://k8s.af/ and https://github.com/hjacobs/kubernetes-failure-stories
 
-Correction, 2026-11-26: the Jetstack case was read in full in a later dossier, so it is no longer index-only. The k8s.af index was also checked on its Codeberg copy, which lists 78 entries with the newest dated 2023 (Reddit), so the statement that the index is mostly 2017 to 2021 is incomplete. The claim that the repository was archived in 2020 was not rechecked. The Airbnb talk is still unread. See [[sources/research-gap-g1-outage-postmortems]] and [[examples/jetstack-s-2019-gke-master-upgrade-stalled-on-an-unresponsive-opa-validating-webhook]].
+The primary pages are [[examples/jetstack-s-2019-gke-master-upgrade-stalled-on-an-unresponsive-opa-validating-webhook]], [[examples/an-openai-outage-shows-many-api-clients-can-overload-the-control-plane]] and [[examples/neon-s-may-2025-delayed-start-incidents-exhausted-subnet-ips-after-a-slow-control-plane-database-query]], plus the Skyscanner, Reddit and Spotify pages below. [[sources/research-gap-g1-outage-postmortems]]
 
 ## Why it matters
 
-Claims about deletion cascades and webhook outages in the unread cases are second-hand, and current-version Crossplane behavior may differ. Other pages should treat these cases as leads and not as established evidence. See [[findings/admission-webhook-outages-are-a-recurring-failure-class]] and [[findings/older-observeonly-and-deletionpolicy-advice-needs-translation-to-managementpolicies]].
+Claims about deletion cascades and webhook outages in the cases that remain index-only (Monzo and Airbnb) are second-hand, and current-version Crossplane behavior may differ from the v1.20 documentation the dossier read. Other pages should treat those cases as leads and not as established evidence. See [[findings/admission-webhook-outages-are-a-recurring-failure-class]] and [[findings/older-observeonly-and-deletionpolicy-advice-needs-translation-to-managementpolicies]].
 
 ## Related
 
 [[open-knowledge-gaps]], [[concepts/pitfalls-and-case-studies]]
 
-## Update from the GitOps incidents dossier
+## GitOps incidents
 
-The 2026-11-26 GitOps dossier adds reporter-level incident evidence but still no named-organization postmortem, and the Skyscanner 2021 GitOps outage remains known only from the k8s.af index. See [[findings/no-named-organization-postmortem-was-found-for-a-gitops-revert-loop-a-gitops-outage-or-controller-retry-amplification]] and [[sources/research-gap-g1-gitops-drift-incidents]].
+The GitOps incidents dossier adds reporter-level incident evidence. Skyscanner's 2021 GitOps outage is documented by a first-party post, see [[examples/skyscanner-s-2021-global-outage-an-incorrect-template-change-was-reconciled-by-argo-cd-into-deleting-478-services]]. The other GitOps incidents found are anonymous reports, and no named-organization postmortem exists for a GitOps revert loop or for controller retry amplification, see [[findings/no-named-organization-postmortem-was-found-for-a-gitops-revert-loop-a-gitops-outage-or-controller-retry-amplification]] and [[sources/research-gap-g1-gitops-drift-incidents]].
 
-## Update from the named-incident dossier
+## Other tools
 
-The 2026-11-26 named-incident pass tried to read the Skyscanner, Reddit, Spotify, and Jetstack primaries. Only Jetstack could be read. Reddit is now known from a secondary retelling that matches the index on the Calico and label mechanism, and Skyscanner and Spotify remain index-only because the scraper returned empty pages and some fetch routes were blocked. See [[sources/research-gap-g1-named-incident-reports]] and [[examples/reddit-s-march-2023-pi-day-outage-is-known-only-from-the-k8s-af-index-and-a-secondary-retelling]].
+The issue trackers and release notes for kro, Config Connector, ACK, and Cluster API were read, and no named-organization postmortems were found. See [[findings/no-named-organization-postmortem-was-found-for-kro-config-connector-ack-or-cluster-api]]. [[sources/research-gap-g1-other-tool-pitfalls]]
 
-Correction, 2026-11-26: the claim that nothing was read for kro, Config Connector, ACK, or Cluster API is superseded. A later dossier read their issue trackers and release notes, with no named-organization postmortems found. See [[findings/no-named-organization-postmortem-was-found-for-kro-config-connector-ack-or-cluster-api]]. [[sources/research-gap-g1-other-tool-pitfalls]]
+## Skyscanner
 
-## Update from the Skyscanner primary post
+The Skyscanner 2021 GitOps outage is documented by the primary post, summarized in [[sources/skyscanner-namespace-deletion-postmortem]] and [[examples/skyscanner-s-2021-global-outage-an-incorrect-template-change-was-reconciled-by-argo-cd-into-deleting-478-services]].
 
-The Skyscanner 2021 GitOps outage is no longer known only from the k8s.af index. The primary post was read in full on 2026-11-26 and is summarized in [[sources/skyscanner-namespace-deletion-postmortem]] and [[examples/skyscanner-s-2021-global-outage-an-incorrect-template-change-was-reconciled-by-argo-cd-into-deleting-478-services]]. The earlier statement that the Skyscanner case remains index-only is superseded by this update.
+## Reddit
 
-## Update from the Reddit primary post
+The Reddit Pi-Day outage is documented by the primary post, see [[sources/reddit-pi-day-outage-postmortem]] and [[examples/reddit-s-march-2023-pi-day-outage-a-kubernetes-1-24-upgrade-removed-the-master-node-label-that-calico-route-reflectors-selected]].
 
-The Reddit Pi-Day outage is no longer known only from a secondary retelling. The primary post was read in full on 2026-11-26, see [[sources/reddit-pi-day-outage-postmortem]] and [[examples/reddit-s-march-2023-pi-day-outage-a-kubernetes-1-24-upgrade-removed-the-master-node-label-that-calico-route-reflectors-selected]]. Earlier statements here that Reddit rests on a secondary retelling are superseded.
+## Spotify
 
-## Update from the Spotify primary talk
-
-The Spotify cluster-deletion incidents are no longer known only from the k8s.af index. The speaker's talk was read in full from a user-supplied transcript and slide deck on 2026-11-26, see [[sources/spotify-kubecon-2019-gke-cluster-deletion-transcript]] and [[examples/spotify-deleted-one-production-gke-cluster-by-console-click-and-two-more-through-terraform-with-no-end-user-impact]]. With Skyscanner and Reddit, all four named incident reports from the targeted pass are now read from primary sources. Earlier statements here that Spotify is index-only are superseded.
+The Spotify cluster-deletion incidents are documented by the speaker's talk, read from a user-supplied transcript and slide deck, see [[sources/spotify-kubecon-2019-gke-cluster-deletion-transcript]] and [[examples/spotify-deleted-one-production-gke-cluster-by-console-click-and-two-more-through-terraform-with-no-end-user-impact]]. With Skyscanner, Reddit and Jetstack, the four named incident reports rest on primary sources. [[sources/research-gap-g1-named-incident-reports]]

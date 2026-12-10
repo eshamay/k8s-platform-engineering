@@ -930,3 +930,14 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - replaces: "How the wiki treats them" pointer to a follow-up read in the gaps file, dropped because the follow-up is done; section renamed "Status of pages built on the dossier".
 - replaces: "Recheck result (2026-11-26)" statements "The caveat above is therefore historical" and "only ... were read closely", which the KEP-1040 section settles; heading date removed.
 - replaces: "KEP-1040 residual (2026-11-26)" "Update 2026-11-26", "now read" and "in this pass" wording; section renamed "KEP-1040 README read in full".
+
+## [2026-12-10] repair | Update the pitfalls dossier finding that predates the primary incident pages
+- todo: t-20261126-5767
+- pages: findings/the-pitfalls-dossier-rests-on-index-summaries-an-older-crossplane-version-and-few-primary-incident-reports
+- rationale: Bring the page in line with the primary incident pages already ingested; update sections became topical sections; retitled with the old title kept as an alias and the slug kept.
+- replaces: Title and H1 saying primary incident reports are few, now saying primary-source pages cover most named incidents.
+- replaces: Observation claims that Skyscanner, Reddit, Spotify and Jetstack appear only as index summaries and that the Flux blog is the only 2026 primary source; the Correction paragraph is folded into the main text.
+- replaces: Why it matters "the unread cases", now only the Monzo and Airbnb cases.
+- replaces: GitOps update text saying the Skyscanner outage remains known only from the k8s.af index, which the Skyscanner section contradicts.
+- replaces: Named-incident update account of the targeted pass reading only Jetstack, the Reddit secondary retelling and the kro/Config Connector/ACK/Cluster API "superseded" correction; keeps the finding that those trackers were read and no named postmortems exist.
+- replaces: Skyscanner, Reddit and Spotify update text ("no longer known only from", read dates, "superseded" sentences), now statements that each is documented by a primary source.

@@ -804,7 +804,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[findings/the-kubernetes-api-conventions-recommended-abnormal-true-then-positive-polarity-and-since-june-2020-recommend-neither]] — the 2017, 2020-02, and 2020-06 revisions of the polarity advice (active)
 - [[findings/config-connector-shipped-updatefailed-with-a-single-ready-condition-and-the-first-field-path-message-and-operation-id-reason-are-not-in-code]] — design versus shipped reasons and messages at v1.162.0 (active)
 - [[findings/argo-cd-replace-and-force-sync-options-can-recreate-resources-and-cause-outages]] — destructive sync options (draft)
-- [[findings/the-pitfalls-dossier-rests-on-index-summaries-an-older-crossplane-version-and-few-primary-incident-reports]] — evidence caveats (active)
+- [[findings/the-pitfalls-dossier-rests-on-index-summaries-an-older-crossplane-version-and-few-primary-incident-reports]] — evidence caveats: index summaries and an older Crossplane version, with primary pages covering most named incidents (active)
 - [[findings/upjet-and-crossplane-runtime-source-still-reports-reconcilesuccess-while-an-async-operation-runs]] — async Synced pitfall unfixed in current source (active)
 - [[findings/the-crossplane-xrd-docs-list-legacycluster-beside-v2-scopes-although-it-exists-only-on-the-v1-xrd-api]] — LegacyCluster is a v1 XRD scope only (active)
 - [[findings/pluto-and-kubent-ship-no-crossplane-rules-so-deprecated-crossplane-gvks-pass-unflagged]] — scanners need custom Crossplane entries (active)

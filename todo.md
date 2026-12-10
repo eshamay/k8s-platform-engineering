@@ -28,7 +28,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#review-the-radius-single-blog-finding-that-the-other-tool-pass-marked-contradicted](#review-the-radius-single-blog-finding-that-the-other-tool-pass-marked-contradicted--status-open) — open
 - [#add-the-speaker-s-account-of-kcp-workspaces-to-the-part-1-kcp-passage](#add-the-speakers-account-of-kcp-workspaces-to-the-part-1-kcp-passage--status-open) — open
 
-- [#update-the-pitfalls-dossier-finding-that-predates-the-primary-incident-pages](#update-the-pitfalls-dossier-finding-that-predates-the-primary-incident-pages--status-open) — open
 - [#narrow-or-archive-the-single-blog-radius-finding](#narrow-or-archive-the-single-blog-radius-finding--status-open) — open
 - [#promote-or-corroborate-the-kro-radar-rating-finding-and-add-the-eks-and-bex-co-details](#promote-or-corroborate-the-kro-radar-rating-finding-and-add-the-eks-and-bexco-details--status-open) — open
 - [#repair-the-gitops-revert-loop-postmortem-absence-finding](#repair-the-gitops-revert-loop-postmortem-absence-finding--status-open) — open
@@ -163,14 +162,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **What:** In `outputs/k8s-platform-rampup/part-1-core-architectural-principles.md`, the paragraph beginning "At the far edge of the idea is a project like kcp" could add that a KubeCon speaker describes a workspace as a Kubernetes API without nodes, created in about a second, and say plainly that the figure is an unmeasured spoken estimate. Outputs are not edited by ingest.
 - **Why:** The passage predates the ingest of the KubeCon kcp talk transcript. The addition is optional because the speaker's description agrees with the passage.
 - **Acceptance:** Passage revised through `sticki-summarize` or by hand, citing [[examples/a-kcp-speaker-says-a-workspace-takes-about-a-second-to-create-where-a-managed-cluster-takes-half-an-hour-to-an-hour]] and [[entities/kcp]].
-- **Drafted by:** agent on 2026-11-26
-
-## Update the pitfalls dossier finding that predates the primary incident pages — status: open
-
-- **Id:** t-20261126-5767
-- **What:** Repair [[findings/the-pitfalls-dossier-rests-on-index-summaries-an-older-crossplane-version-and-few-primary-incident-reports]]. The page says Skyscanner, Reddit, Spotify and Jetstack appear only as k8s.af index summaries and that the Flux blog is the only 2026 primary source. The wiki now holds primary-source pages for Skyscanner, Reddit, Spotify, Jetstack, Neon and OpenAI, so the page is stale.
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-1-core-architectural-principles]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** The page is updated to match the primary-source pages, or marked superseded with a successor.
 - **Drafted by:** agent on 2026-11-26
 
 ## Narrow or archive the single-blog Radius finding — status: open
@@ -789,6 +780,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The page is updated to the recheck result or marked superseded.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. [[findings/the-scale-dossier-relies-on-model-digests-for-most-numbers-so-limits-need-rechecking]] is updated in place to the recheck result: the digest-derived figures matched raw text, three wordings differ from the digest, and only figures the recheck does not name keep the digest caveat. The slug is kept and the old title is an alias.
+- **Done by:** agent on 2026-12-10
+
+## Update the pitfalls dossier finding that predates the primary incident pages — status: done (2026-12-10)
+
+- **Id:** t-20261126-5767
+- **What:** Repair [[findings/the-pitfalls-dossier-rests-on-index-summaries-an-older-crossplane-version-and-few-primary-incident-reports]]. The page says Skyscanner, Reddit, Spotify and Jetstack appear only as k8s.af index summaries and that the Flux blog is the only 2026 primary source. The wiki now holds primary-source pages for Skyscanner, Reddit, Spotify, Jetstack, Neon and OpenAI, so the page is stale.
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-1-core-architectural-principles]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** The page is updated to match the primary-source pages, or marked superseded with a successor.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. [[findings/the-pitfalls-dossier-rests-on-index-summaries-an-older-crossplane-version-and-few-primary-incident-reports]] now says the Skyscanner, Reddit, Spotify and Jetstack cases (and the OpenAI and Neon outages) are covered by primary-source pages and that only Monzo and Airbnb remain index-only; the update sections became topical sections and the title was retitled with the old title kept as an alias.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped
