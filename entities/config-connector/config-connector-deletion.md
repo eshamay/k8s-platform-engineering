@@ -3,7 +3,7 @@ title: "Config Connector: Deletion and acquisition"
 type: entity
 status: active
 created: 2026-11-25
-updated: 2026-11-26
+updated: 2026-12-10
 facet_of: "[[entities/config-connector]]"
 sources:
   - id: research-idempotency
@@ -24,6 +24,9 @@ sources:
   - id: research-gap-o4-config-connector-ack
     hash: c0d708f1d445
     ingested: 2026-11-26
+  - id: config-connector-installation-types
+    hash: a5e3cf36b072
+    ingested: 2026-12-10
 ---
 
 # Config Connector: Deletion and acquisition
@@ -51,3 +54,4 @@ The dossier adds two dated Config Connector reports. Issue 14236 (2026-10-21, v1
 ## Install modes, deletion policy, and known issues (o4 dossier)
 
 The 2026-11-26 o4 dossier replaces the earlier "dossier did not confirm namespaced versus cluster mode details or deletion policies" statements in this page. Namespaced mode is the default in the operator CRD and Google's recommendation, it needs one `ConfigConnectorContext` per namespace, and cluster mode takes exactly one of `googleServiceAccount` or `credentialSecretName`, see [[findings/config-connector-namespaced-mode-is-the-crd-default-and-needs-one-configconnectorcontext-per-namespace-while-cluster-mode-takes-exactly-one-credential]]. The deletion policy has two constants in source, `delete` and `abandon`, and only `abandon` changes the path, with the Terraform-based controller path unverified, see [[findings/config-connector-deletion-policy-has-two-source-values-and-only-abandon-changes-the-delete-path-and-the-terraform-based-controller-path-is-unverified]]. A Google design document describes a child stuck on `DependencyNotFound` after its parent was deleted first, and no read documentation describes ordered teardown, see [[findings/a-config-connector-design-document-says-a-child-whose-parent-was-deleted-first-sticks-on-dependencynotfound-and-no-read-documentation-describes-ordered-teardown]]. Known issues for versions 1.132.0 to 1.134.1 are in [[findings/config-connector-known-issues-record-a-webhook-tls-race-before-1-134-1-and-direct-reconciler-regressions-in-1-132-0-and-1-134-0]], and the GKE add-on lag is in [[findings/the-gke-config-connector-add-on-can-lag-the-latest-release-by-12-months-or-more-and-google-discourages-it-for-production]]. Open issues 534, 479, and 2894 are reporter claims, see [[examples/config-connector-issue-534-deleting-a-bigquerydataset-before-its-tables-left-both-in-failure-and-the-issue-has-been-open-since-2021]], [[examples/config-connector-issue-479-a-containernodepool-delete-stuck-after-a-quota-error-on-kcc-1-46-0]], and [[examples/config-connector-issue-2894-a-reporter-says-kcc-lacks-terraform-s-dependency-graph-and-owner-reference-cleanup-left-ghost-tag-bindings]]. Direct comparison with Crossplane: [[findings/no-neutral-comparison-of-config-connector-and-crossplane-was-found-so-the-evidence-is-two-vendor-positions]]. [[sources/research-gap-o4-config-connector-ack]]
+Google's installation-types page, read in full, lists three install types: manual with the operator, Config Controller (hosted, bundled with Config Sync, custom workloads restricted), and the GKE add-on (GKE Standard only). Only the manual type chooses between namespaced and cluster mode and lets the installer pick the version and upgrade timing. The page does not describe controller-manager pods per mode. See [[findings/config-connector-has-three-installation-types-and-they-differ-in-who-picks-the-version-whether-custom-workloads-can-share-the-cluster-and-which-clusters-qualify]] and [[findings/config-connector-identity-uses-workload-identity-federation-on-gke-and-an-imported-service-account-key-elsewhere]]. [[sources/config-connector-installation-types]]

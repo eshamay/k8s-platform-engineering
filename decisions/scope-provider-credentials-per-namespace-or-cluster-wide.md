@@ -3,7 +3,7 @@ title: "Scope provider credentials per namespace or cluster-wide"
 type: decision
 status: draft
 created: 2026-11-25
-updated: 2026-11-26
+updated: 2026-12-10
 sources:
   - id: research-provider
     hash: 7e43edcd71be
@@ -11,6 +11,9 @@ sources:
   - id: research-gap-o4-config-connector-ack
     hash: c0d708f1d445
     ingested: 2026-11-26
+  - id: config-connector-installation-types
+    hash: a5e3cf36b072
+    ingested: 2026-12-10
 aliases: []
 tags: [decision, credentials, multi-tenancy, provider, crossplane, ack, config-connector]
 ---
@@ -42,3 +45,4 @@ Applying manifests only from a trusted repository through GitOps narrows who can
 ## Update from the o4 dossier
 
 For Config Connector the CRD default is namespaced mode, and cluster mode requires exactly one credential, see [[findings/config-connector-namespaced-mode-is-the-crd-default-and-needs-one-configconnectorcontext-per-namespace-while-cluster-mode-takes-exactly-one-credential]]. The option's evidence was previously a best-practices summary, and it now rests on Google's installation-types page and the operator source. No recommendation is added. [[sources/research-gap-o4-config-connector-ack]]
+Google's installation-types page, read in full, says a manual install chooses between a single cluster-wide service account and one service account per namespace, and favors namespaced mode for better permission isolation. On GKE the service account is reached through Workload Identity Federation, and on other clusters through an imported service account key, see [[findings/config-connector-identity-uses-workload-identity-federation-on-gke-and-an-imported-service-account-key-elsewhere]]. [[sources/config-connector-installation-types]]

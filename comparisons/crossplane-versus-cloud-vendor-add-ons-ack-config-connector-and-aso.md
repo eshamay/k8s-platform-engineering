@@ -3,7 +3,7 @@ title: "Crossplane versus cloud-vendor add-ons: ACK, Config Connector, and ASO"
 type: comparison
 status: active
 created: 2026-11-25
-updated: 2026-11-26
+updated: 2026-12-10
 sources:
   - id: medium-config-connector-pitfalls
     hash: c5b9825d753a
@@ -17,6 +17,9 @@ sources:
   - id: research-gap-o6-platform-landscape
     hash: caa824f6fb9e
     ingested: 2026-11-26
+  - id: config-connector-installation-types
+    hash: a5e3cf36b072
+    ingested: 2026-12-10
 aliases: []
 tags: [comparison, crossplane, ack, config-connector, azure-service-operator, provider]
 ---
@@ -42,6 +45,7 @@ Both camps follow the same controller pattern, see [[concepts/provider]], and sh
 ## Update from the o4 dossier
 
 The table above compares features from Crossplane's and the vendors' own pages. The o4 dossier searched for a neutral Config Connector versus Crossplane comparison and found none: the evidence is a Crossplane maintainer's 2021 post and 2020 to 2022 issue comments, an unanswered 2024 question, and a Google 2023 blog that compares Config Connector with Terraform, see [[findings/no-neutral-comparison-of-config-connector-and-crossplane-was-found-so-the-evidence-is-two-vendor-positions]]. Additional first-party contrasts: Config Connector's mean re-enqueue is 10 minutes against Crossplane's 1 minute runtime poll, the Config Connector add-on can lag releases by 12 months or more ([[findings/the-gke-config-connector-add-on-can-lag-the-latest-release-by-12-months-or-more-and-google-discourages-it-for-production]]), and Crossplane's cluster-scoped managed resources in the 2021 post are dated for v2. The option set is in [[decisions/use-config-connector-directly-wrap-it-in-crossplane-through-the-kubernetes-provider-or-use-a-crossplane-gcp-provider]]. [[sources/research-gap-o4-config-connector-ack]]
+The vendor add-on choice has its own sub-choice for Config Connector. Google lists manual operator install, hosted Config Controller, and the GKE add-on, and they differ in who picks the version, whether custom workloads may share the cluster, and whether Autopilot clusters qualify, see [[findings/config-connector-has-three-installation-types-and-they-differ-in-who-picks-the-version-whether-custom-workloads-can-share-the-cluster-and-which-clusters-qualify]]. Within a manual install the tenancy choice is one service account for the cluster or one per namespace, and on non-GKE clusters the identity is an imported service account key, see [[findings/config-connector-identity-uses-workload-identity-federation-on-gke-and-an-imported-service-account-key-elsewhere]]. [[sources/config-connector-installation-types]]
 
 ## Neutral evidence check (o6 dossier)
 

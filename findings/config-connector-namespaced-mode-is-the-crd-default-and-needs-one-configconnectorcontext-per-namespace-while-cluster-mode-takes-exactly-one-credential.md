@@ -3,11 +3,14 @@ title: "Config Connector namespaced mode is the CRD default and needs one Config
 type: finding
 status: active
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-10
 sources:
   - id: research-gap-o4-config-connector-ack
     hash: c0d708f1d445
     ingested: 2026-11-26
+  - id: config-connector-installation-types
+    hash: a5e3cf36b072
+    ingested: 2026-12-10
 aliases: []
 tags: [config-connector, installation-modes, namespaced, cluster-mode, identity]
 ---
@@ -27,6 +30,8 @@ Namespace annotations such as `cnrm.cloud.google.com/project-id` pick the target
 ## What remains unsettled
 
 The dossier did not read the manual-install or IAM pages, so it does not say whether the namespace annotation behavior or the number of controller pods differs between the two modes. A concrete scenario of one cluster serving several team projects is in [[examples/config-connector-namespaced-mode-maps-namespaces-to-projects-and-service-accounts]].
+
+The full installation-types page, read on 2026-12-10, does not settle this: it names the two modes and the service account split but says nothing about controller pod counts or namespace annotations. See [[sources/config-connector-installation-types]].
 
 ## Why it matters
 

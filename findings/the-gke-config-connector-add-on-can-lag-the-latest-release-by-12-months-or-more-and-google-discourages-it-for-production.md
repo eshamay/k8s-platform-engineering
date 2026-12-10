@@ -3,11 +3,14 @@ title: "The GKE Config Connector add-on can lag the latest release by 12 months 
 type: finding
 status: active
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-10
 sources:
   - id: research-gap-o4-config-connector-ack
     hash: c0d708f1d445
     ingested: 2026-11-26
+  - id: config-connector-installation-types
+    hash: a5e3cf36b072
+    ingested: 2026-12-10
 aliases: []
 tags: [config-connector, gke-add-on, version-lag, cost, installation]
 ---
@@ -23,6 +26,8 @@ Config Connector itself has no price: the pricing page says "You will incur cost
 ## Why it matters
 
 Lag matters because fixes land on the release line: the known-issues page lists version-specific regressions, see [[findings/config-connector-known-issues-record-a-webhook-tls-race-before-1-134-1-and-direct-reconciler-regressions-in-1-132-0-and-1-134-0]]. The cost of ownership statement is the only one the dossier found for Config Connector, and it found none for Crossplane, see [[findings/no-neutral-comparison-of-config-connector-and-crossplane-was-found-so-the-evidence-is-two-vendor-positions]]. The blog compares Config Connector with Terraform and Cloud Build and does not name Crossplane.
+
+The full installation-types page, read on 2026-12-10, confirms the lag statement and adds that the add-on is tied to the cluster's GKE minor version and is not available on Autopilot clusters. The three types compared side by side are in [[findings/config-connector-has-three-installation-types-and-they-differ-in-who-picks-the-version-whether-custom-workloads-can-share-the-cluster-and-which-clusters-qualify]]. [[sources/config-connector-installation-types]]
 
 ## Related
 

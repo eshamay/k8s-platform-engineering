@@ -380,3 +380,13 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - gaps drafted: none
 - rationale: Read the closed KREP-014 proposal (todo t-20261126-e191) and replaced every "KREP-014 not read" line. Marked as an unmerged proposal throughout and compared with the released alpha deletionPolicy from PR 1445.
 - replaces: "KREP-014 was not read" / "not read" wording on four pages
+
+## [2026-12-10] ingest | Config Connector docs: Choosing an installation type
+- source: Config Connector docs, Choosing an installation type, https://docs.cloud.google.com/config-connector/docs/concepts/installation-types
+- raw: raw/config-connector-installation-types (sha256: a5e3cf36b072)
+- pages touched: entities/config-connector/config-connector-deletion, comparisons/crossplane-versus-cloud-vendor-add-ons-ack-config-connector-and-aso, decisions/scope-provider-credentials-per-namespace-or-cluster-wide, findings/the-gke-config-connector-add-on-can-lag-the-latest-release-by-12-months-or-more-and-google-discourages-it-for-production, findings/config-connector-namespaced-mode-is-the-crd-default-and-needs-one-configconnectorcontext-per-namespace-while-cluster-mode-takes-exactly-one-credential, findings/mechanics-and-accuracy-pass-gap-dispositions
+- new pages: sources/config-connector-installation-types, two findings on installation types and identity
+- contradictions raised: 0
+- fact conflicts: none
+- gaps drafted: 0 (note added to g-20261125-3042: the page does not cover field managers or server-side apply)
+- rationale: the guessed ways-to-install URL is 404; the real page was read in full. It covers install types and identity, not the m4 server-side apply question.

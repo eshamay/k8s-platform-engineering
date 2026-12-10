@@ -188,6 +188,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[sources/crossplane-pods-guide]] — Crossplane docs Pods guide: two pods, watch versus poll, sync interval, RBAC manager ClusterRoles, leader election, 2026-12-10 (draft)
 - [[sources/kro-krep-004]] — Source: kro KREP-004 RGD ownership and deletion protection, unmerged proposal in closed pull request 763 (draft)
 - [[sources/kro-krep-014]] — Source: kro KREP-014 resource lifecycles, unmerged proposal in closed pull request 1091 (draft)
+- [[sources/config-connector-installation-types]] — Config Connector docs page on choosing manual, Config Controller, or GKE add-on install, with identity and namespaced versus cluster mode (draft)
 
 ## Examples
 
@@ -1009,6 +1010,8 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[findings/the-crossplane-admin-and-edit-clusterroles-grant-full-access-to-every-secret-in-the-cluster]] — RBAC manager roles and Secret access (draft)
 - [[findings/kro-krep-004-proposed-garbage-collection-of-the-generated-crd-and-an-admission-policy-guarding-rgd-deletion-but-the-pull-request-was-closed-unmerged]] — KREP-004 proposal: RGD owner reference on the CRD and an admission policy against RGD deletion, closed unmerged (draft)
 - [[findings/kro-krep-014-proposed-a-cel-lifecycle-field-for-retain-and-migration-but-the-pull-request-was-closed-unmerged-and-released-kro-uses-a-deletion-policy]] — KREP-014 proposal: CEL lifecycle field with policy().withRetain(), closed unmerged, versus the released deletionPolicy (draft)
+- [[findings/config-connector-has-three-installation-types-and-they-differ-in-who-picks-the-version-whether-custom-workloads-can-share-the-cluster-and-which-clusters-qualify]] — manual, Config Controller, and add-on compared on version control, workload limits, and cluster type (draft)
+- [[findings/config-connector-identity-uses-workload-identity-federation-on-gke-and-an-imported-service-account-key-elsewhere]] — GKE identity through Workload Identity Federation, other clusters through an imported key (draft)
 
 ## Methodologies
 
