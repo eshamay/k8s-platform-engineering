@@ -583,3 +583,6 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 
 ## [2026-12-10] todo | done | t-20261126-51e6
 - marked done; outcome recorded
+
+## [2026-12-10] todo | done | t-20261126-8e1e
+- marked done; outcome recorded
