@@ -777,3 +777,9 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - todo: t-20261126-0cf7
 - pages: findings/the-amazon-eks-kro-overview-lists-resourcegraphdefinition-as-the-only-primary-resource-type-and-names-no-kro-version
 - rationale: Put the ACK and Argo CD integration claim, with its single vendor source, on the finding.
+
+## [2026-12-10] repair | Add the Argo CD integration detail to the EKS kro capability example
+- todo: t-20261126-0c37
+- pages: examples/the-eks-kro-capability-composes-ack-s3-buckets-with-deployments-and-config-maps
+- rationale: Say what the AWS overview page states about the ACK and Argo CD integrations and that it gives no further detail.
+- replaces: the sentence naming the two integrations without saying what the Argo CD one does; the original sentence is kept and extended

@@ -31,7 +31,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#update-the-pitfalls-dossier-finding-that-predates-the-primary-incident-pages](#update-the-pitfalls-dossier-finding-that-predates-the-primary-incident-pages--status-open) — open
 - [#consolidate-the-stale-cache-finding](#consolidate-the-stale-cache-finding--status-open) — open
 - [#reconcile-the-kep-5647-flag-layout-finding-with-its-correction-note](#reconcile-the-kep-5647-flag-layout-finding-with-its-correction-note--status-open) — open
-- [#add-the-argo-cd-integration-detail-to-the-eks-kro-capability-example](#add-the-argo-cd-integration-detail-to-the-eks-kro-capability-example--status-open) — open
 - [#remove-research-process-wording-from-the-universal-control-plane-concept-and-the-evidence-dispositions-finding](#remove-research-process-wording-from-the-universal-control-plane-concept-and-the-evidence-dispositions-finding--status-open) — open
 - [#narrow-or-archive-the-single-blog-radius-finding](#narrow-or-archive-the-single-blog-radius-finding--status-open) — open
 - [#consolidate-the-forced-finalizer-removal-finding](#consolidate-the-forced-finalizer-removal-finding--status-open) — open
@@ -207,14 +206,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **What:** Repair [[findings/kep-5647-lists-a-different-gate-shape-from-the-shipped-code-and-monitorinformerstaleness-is-not-found-in-kubernetes-source]]. The body says whether MonitorInformerStaleness and BookmarkFunc exist at v1.36.0 is unverified, and a later correction note says they are confirmed absent. The opening text does not match the correction.
 - **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-1-core-architectural-principles]] against the wiki, and the outputs draw on these pages.
 - **Acceptance:** The opening text states the confirmed result.
-- **Drafted by:** agent on 2026-11-26
-
-## Add the Argo CD integration detail to the EKS kro capability example — status: open
-
-- **Id:** t-20261126-0c37
-- **What:** Repair [[examples/the-eks-kro-capability-composes-ack-s3-buckets-with-deployments-and-config-maps]]. The page says the overview names Argo CD as an integration with another managed capability but gives no detail on what the Argo CD integration does. A multi-cluster claim in one review issue could not be confirmed.
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-1-core-architectural-principles]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** The page records what the AWS documentation says about the Argo CD integration, or states that it says nothing further.
 - **Drafted by:** agent on 2026-11-26
 
 ## Remove research-process wording from the universal-control-plane concept and the evidence dispositions finding — status: open
@@ -778,6 +769,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The claim appears on this page with its source, and the page is promoted or its draft status explained.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. [[findings/the-amazon-eks-kro-overview-lists-resourcegraphdefinition-as-the-only-primary-resource-type-and-names-no-kro-version]] now states the ACK and Argo CD integration claim with its source and explains that it stays draft because it has a single vendor source.
+- **Done by:** agent on 2026-12-10
+
+## Add the Argo CD integration detail to the EKS kro capability example — status: done (2026-12-10)
+
+- **Id:** t-20261126-0c37
+- **What:** Repair [[examples/the-eks-kro-capability-composes-ack-s3-buckets-with-deployments-and-config-maps]]. The page says the overview names Argo CD as an integration with another managed capability but gives no detail on what the Argo CD integration does. A multi-cluster claim in one review issue could not be confirmed.
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-1-core-architectural-principles]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** The page records what the AWS documentation says about the Argo CD integration, or states that it says nothing further.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. [[examples/the-eks-kro-capability-composes-ack-s3-buckets-with-deployments-and-config-maps]] now records what the AWS overview says about the Argo CD integration (deployment of kro custom resources across multiple clusters) and states that the page gives nothing further. The claim itself is recorded with its source on the finding named in t-20261126-0cf7.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped
