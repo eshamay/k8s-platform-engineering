@@ -737,3 +737,9 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 ## [2026-12-10] todo | done | t-20261126-aae4
 - todo: t-20261126-aae4
 - outcome: closed with no page edits; the wording was on entities/crossplane/crossplane-compositions, repaired by t-20261126-3456.
+
+## [2026-12-10] repair | Reconcile the LegacyCluster XRD scope finding with the 404 finding
+- todo: t-20261126-b2e8
+- pages: findings/the-crossplane-xrd-docs-list-legacycluster-beside-v2-scopes-although-it-exists-only-on-the-v1-xrd-api
+- rationale: Point the Mitigations section at the 404 finding, since the v1 claims page lives only at a versioned path.
+- replaces: Mitigations paragraph reworded to add one sentence citing the 404 finding; nothing dropped.

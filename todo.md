@@ -45,7 +45,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#promote-or-corroborate-the-kro-radar-rating-finding-and-add-the-eks-and-bex-co-details](#promote-or-corroborate-the-kro-radar-rating-finding-and-add-the-eks-and-bexco-details--status-open) — open
 - [#remove-evolution-wording-from-the-radius-and-score-sandbox-finding](#remove-evolution-wording-from-the-radius-and-score-sandbox-finding--status-open) — open
 - [#remove-revision-wording-from-the-cluster-api-v1-15-release-candidate-finding](#remove-revision-wording-from-the-cluster-api-v115-release-candidate-finding--status-open) — open
-- [#reconcile-the-legacycluster-xrd-scope-finding-with-the-404-finding](#reconcile-the-legacycluster-xrd-scope-finding-with-the-404-finding--status-open) — open
 - [#remove-earlier-text-wording-from-the-kro-faq-versus-tuning-page-finding](#remove-earlier-text-wording-from-the-kro-faq-versus-tuning-page-finding--status-open) — open
 - [#remove-process-wording-from-the-kro-scale-evidence-finding](#remove-process-wording-from-the-kro-scale-evidence-finding--status-open) — open
 - [#update-or-supersede-the-scale-dossier-finding-that-tells-readers-to-recheck-digest-figures](#update-or-supersede-the-scale-dossier-finding-that-tells-readers-to-recheck-digest-figures--status-open) — open
@@ -325,14 +324,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **What:** Repair [[findings/cluster-api-v1-15-0-final-was-not-released-on-2026-11-26-so-every-v1-15-statement-is-a-release-candidate-claim]]. The page contains date of this revision and a further check phrasing instead of stating dated facts.
 - **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-4-platform-abstractions]] against the wiki, and the outputs draw on these pages.
 - **Acceptance:** The page states dated facts without revision wording.
-- **Drafted by:** agent on 2026-11-26
-
-## Reconcile the LegacyCluster XRD scope finding with the 404 finding — status: open
-
-- **Id:** t-20261126-b2e8
-- **What:** Repair [[findings/the-crossplane-xrd-docs-list-legacycluster-beside-v2-scopes-although-it-exists-only-on-the-v1-xrd-api]]. The page says the scope answer is firmer than earlier drafts and that the wiki did not check old URL redirects, while the 404 finding for the old latest concepts URLs holds the answer. The two pages are inconsistent. The Crossplane ramp-up review also could not recheck it in full.
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-4-platform-abstractions]], [[outputs/products/crossplane-ramp-up]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** The page cites the 404 finding and drops the draft and later-read wording.
 - **Drafted by:** agent on 2026-11-26
 
 ## Remove earlier-text wording from the kro FAQ versus tuning page finding — status: open
@@ -772,6 +763,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The page states the current management policy and deletionPolicy facts.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. [[findings/crossplane-v2-5-docs-and-source-disagree-on-stage-labels-condition-status-and-group-suffixes]] carries no history wording about management policies or deletionPolicy. The history wording was in [[entities/crossplane/crossplane-compositions]], repaired under t-20261126-3456, which now states the current facts.
+- **Done by:** agent on 2026-12-10
+
+## Reconcile the LegacyCluster XRD scope finding with the 404 finding — status: done (2026-12-10)
+
+- **Id:** t-20261126-b2e8
+- **What:** Repair [[findings/the-crossplane-xrd-docs-list-legacycluster-beside-v2-scopes-although-it-exists-only-on-the-v1-xrd-api]]. The page says the scope answer is firmer than earlier drafts and that the wiki did not check old URL redirects, while the 404 finding for the old latest concepts URLs holds the answer. The two pages are inconsistent. The Crossplane ramp-up review also could not recheck it in full.
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-4-platform-abstractions]], [[outputs/products/crossplane-ramp-up]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** The page cites the 404 finding and drops the draft and later-read wording.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. [[findings/the-crossplane-xrd-docs-list-legacycluster-beside-v2-scopes-although-it-exists-only-on-the-v1-xrd-api]] already carried no draft or unchecked-redirect wording; its Mitigations now cite [[findings/the-old-crossplane-latest-concepts-urls-return-404-and-the-docs-redirect-rules-only-cover-end-of-life-versions]].
 - **Done by:** agent on 2026-12-10
 
 ## Dropped
