@@ -34,7 +34,7 @@ Choose intervals per resource class, use event-triggered reconciles for latency,
 
 ## Caveat
 
-Default values are as stated on the pages and may change by version. The Crossplane poll interval is now confirmed at 1 minute in core and runtime and 10 minutes in Upjet providers, see [[findings/crossplane-poll-interval-defaults-differ-by-layer-with-one-minute-in-core-and-runtime-and-ten-minutes-in-upjet-providers]].
+Default values are as stated on the pages and may change by version. The Crossplane poll interval is 1 minute in core and runtime and 10 minutes in Upjet providers, see [[findings/crossplane-poll-interval-defaults-differ-by-layer-with-one-minute-in-core-and-runtime-and-ten-minutes-in-upjet-providers]].
 
 ## Related
 
@@ -42,4 +42,4 @@ Default values are as stated on the pages and may change by version. The Crosspl
 
 ## Cloud API cost
 
-The ACK drift-recovery page ties its 10-hour default directly to AWS API cost and throttling, and exposes per-kind overrides. kro uses the same figure with a shared rate-limited queue. Argo CD's short refresh is cheaper because it reads the Kubernetes API and Git. [[sources/research-self-healing-and-drift-detection]] See [[examples/ack-resync-period-tuning-for-stateful-resources]].
+The ACK drift-recovery page ties its 10-hour default directly to AWS API cost and throttling, and exposes per-kind overrides. After each successful reconcile ACK requeues the resource after that period, so every pass is a real re-read of the AWS resource and costs cloud API calls. kro's default resync period is also ten hours, but it is a different mechanism: on the reading of kro's source, the interval is the resync argument of the informer kro builds for each resource type, which replays cached state to the handlers and does not call the cloud API, so it adds no cloud API cost. Argo CD's short refresh is cheaper because it reads the Kubernetes API and Git. [[sources/research-self-healing-and-drift-detection]] See [[findings/the-word-resync-names-three-different-mechanisms-in-client-go-kro-and-ack]] and [[examples/ack-resync-period-tuning-for-stateful-resources]].

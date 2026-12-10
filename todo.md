@@ -53,7 +53,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#finish-the-retry-and-backoff-comparison](#finish-the-retry-and-backoff-comparison--status-open) — open
 - [#cite-the-source-of-the-faq-advice-for-argo-cd-users-on-the-kro-owner-reference-finding](#cite-the-source-of-the-faq-advice-for-argo-cd-users-on-the-kro-owner-reference-finding--status-open) — open
 - [#move-the-argo-cd-integration-claim-into-the-eks-kro-overview-finding](#move-the-argo-cd-integration-claim-into-the-eks-kro-overview-finding--status-open) — open
-- [#separate-the-ack-and-kro-ten-hour-figures-on-the-cost-of-constant-reconciliation-page](#separate-the-ack-and-kro-ten-hour-figures-on-the-cost-of-constant-reconciliation-page--status-open) — open
 - [#remove-history-wording-from-the-force-conflicts-strip-or-adopt-decision](#remove-history-wording-from-the-force-conflicts-strip-or-adopt-decision--status-open) — open
 - [#remove-self-referential-phrasing-from-the-skyscanner-outage-example](#remove-self-referential-phrasing-from-the-skyscanner-outage-example--status-open) — open
 - [#describe-the-reddit-outage-example-without-reference-to-a-superseded-index-page](#describe-the-reddit-outage-example-without-reference-to-a-superseded-index-page--status-open) — open
@@ -387,14 +386,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **What:** Repair [[findings/the-amazon-eks-kro-overview-lists-resourcegraphdefinition-as-the-only-primary-resource-type-and-names-no-kro-version]]. The page is draft. The claim that AWS names ACK and Argo CD as integrations is in the linked example, not on this page itself.
 - **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-5-platform-architecture-principles-and-operating-at-scale]] against the wiki, and the outputs draw on these pages.
 - **Acceptance:** The claim appears on this page with its source, and the page is promoted or its draft status explained.
-- **Drafted by:** agent on 2026-11-26
-
-## Separate the ACK and kro ten-hour figures on the cost-of-constant-reconciliation page — status: open
-
-- **Id:** t-20261126-83e6
-- **What:** Repair [[findings/cost-of-constant-reconciliation]]. The page says kro uses the same ten-hour figure as ACK. The resync-mechanisms finding shows these are different mechanisms, a cache replay versus a real cloud re-read, so the page is misleading on its own.
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/products/flux-ramp-up]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** The page distinguishes the two mechanisms and links the resync finding.
 - **Drafted by:** agent on 2026-11-26
 
 ## Remove history wording from the force-conflicts, strip or adopt decision — status: open
@@ -774,6 +765,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The Crossplane cells match v2.5.0 source and the status returns to active.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. [[comparisons/concurrency-and-cache-memory-controls-across-flux-argo-cd-and-crossplane]] now states the Crossplane worker concurrency and external-load cells from v2.5.0 source (worker pool size 100, XR circuit breaker), notes the remaining docs-versus-source disagreement, and returns to active.
+- **Done by:** agent on 2026-12-10
+
+## Separate the ACK and kro ten-hour figures on the cost-of-constant-reconciliation page — status: done (2026-12-10)
+
+- **Id:** t-20261126-83e6
+- **What:** Repair [[findings/cost-of-constant-reconciliation]]. The page says kro uses the same ten-hour figure as ACK. The resync-mechanisms finding shows these are different mechanisms, a cache replay versus a real cloud re-read, so the page is misleading on its own.
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/products/flux-ramp-up]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** The page distinguishes the two mechanisms and links the resync finding.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. [[findings/cost-of-constant-reconciliation]] now separates ACK's ten-hour requeue, a real AWS re-read, from kro's ten-hour resync, a cache replay, and links [[findings/the-word-resync-names-three-different-mechanisms-in-client-go-kro-and-ack]].
 - **Done by:** agent on 2026-12-10
 
 ## Dropped

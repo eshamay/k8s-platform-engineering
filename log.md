@@ -752,3 +752,10 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - replaces: External load control cell calling --max-reconcile-rate a per-second cap, replaced by the XR circuit breaker and the worker pool explanation.
 - replaces: Reading the table claim that Crossplane's reconcile rate is its cloud call rate, the correction-note pointer and "the dossier" wording.
 - replaces: Two "This page said" warning blocks recording the page's own history, resolved by the cell rewrites; the Flux cache and sharding evidence paragraph is kept as plain prose.
+
+## [2026-12-10] repair | Separate the ACK and kro ten-hour figures on the cost-of-constant-reconciliation page
+- todo: t-20261126-83e6
+- pages: findings/cost-of-constant-reconciliation
+- rationale: Separate ACK's ten-hour requeue (a real AWS re-read) from kro's ten-hour informer resync (a cache replay) and drop "now confirmed" history wording.
+- replaces: "kro uses the same figure with a shared rate-limited queue", which equated two different mechanisms; replaced by the per-mechanism explanation, with kro's mechanism marked as the reading of its source.
+- replaces: "now confirmed at" in the Caveat, restated as a plain fact.
