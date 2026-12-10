@@ -75,7 +75,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#remove-pass-wording-from-the-flux-image-automation-kinds-finding](#remove-pass-wording-from-the-flux-image-automation-kinds-finding--status-open) — open
 - [#remove-accumulation-wording-from-the-flux-composite-tracking-finding](#remove-accumulation-wording-from-the-flux-composite-tracking-finding--status-open) — open
 - [#describe-the-reddit-outage-example-without-reference-to-a-superseded-index-page](#describe-the-reddit-outage-example-without-reference-to-a-superseded-index-page--status-open) — open
-- [#corroborate-the-closed-as-not-planned-status-of-upjet-issue-3037](#corroborate-the-closed-as-not-planned-status-of-upjet-issue-3037--status-open) — open
 - [#date-the-vshn-figures-on-the-vshn-appcat-example](#date-the-vshn-figures-on-the-vshn-appcat-example--status-open) — open
 - [#remove-the-corrects-earlier-statements-section-wording-from-the-crossplane-entity](#remove-the-corrects-earlier-statements-section-wording-from-the-crossplane-entity--status-open) — open
 - [#decide-whether-to-restore-the-flux-five-minute-origin-speculation-in-part-2](#decide-whether-to-restore-the-flux-five-minute-origin-speculation-in-part-2--status-open) — open
@@ -586,14 +585,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **Acceptance:** The page names its primary and secondary sources and drops the sourcing history.
 - **Drafted by:** agent on 2026-11-26
 
-## Corroborate the closed-as-not-planned status of Upjet issue 3037 — status: open
-
-- **Id:** t-20261126-19d1
-- **What:** Repair [[examples/provider-restart-blocks-a-crossplane-resource-on-external-create-pending]]. The closed-as-not-planned status of issue 3037 comes from a single secondary summary and is not restated by the issue page. Wiki pages disagree on whether the wording is established.
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/products/crossplane-ramp-up]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** The status is confirmed against the issue page or labeled as secondary.
-- **Drafted by:** agent on 2026-11-26
-
 ## Date the VSHN figures on the VSHN AppCat example — status: open
 
 - **Id:** t-20261126-2af5
@@ -753,6 +744,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** Both pages state the v0.17.0 pairing and carry no revision wording.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. The v0.17.0 release and the files at its tag were ingested as [[sources/tofu-controller-v0-17-0-release]] (seq 102). The finding no longer refers to the earlier wiki note. The entity now states the v0.17.0 pairing: an OpenTofu 1.12.1 runner by default, `source-controller/api` v1.10.1 in go.mod, and no file stating a supported Flux release. Three other pages still carry the 0.16 pairing and are covered by a follow-up todo.
+- **Done by:** agent on 2026-12-10
+
+## Corroborate the closed-as-not-planned status of Upjet issue 3037 — status: done (2026-12-10)
+
+- **Id:** t-20261126-19d1
+- **What:** Repair [[examples/provider-restart-blocks-a-crossplane-resource-on-external-create-pending]]. The closed-as-not-planned status of issue 3037 comes from a single secondary summary and is not restated by the issue page. Wiki pages disagree on whether the wording is established.
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/products/crossplane-ramp-up]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** The status is confirmed against the issue page or labeled as secondary.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. Issue 3037 is in crossplane/crossplane, not Upjet, and was ingested as [[sources/crossplane-issue-3037]] (seq 103). The issue page shows `state_reason: not_planned`, set by github-actions[bot] on 2024-05-14 after the issue went stale, so the label reflects a stale-bot close and not a maintainer decision. The example page and the ambiguous-create finding now say this.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped
