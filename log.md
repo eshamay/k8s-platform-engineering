@@ -950,3 +950,9 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - replaces: The Contradictions block, resolved by the narrowed title and Observation.
 - replaces: Leads section statement that the Skyscanner primary page returned empty and is SECONDARY-ONLY; section renamed "Unread leads" and the Airbnb, archive-age and johal.in statements are unchanged.
 - replaces: "The 2026-11-26 operator dossier" and "it is recorded in" narration, and the heading "Update from the operator loop dossier" (now "Operator loop evidence"); "the earlier control-plane postmortems" is now "the control-plane postmortems".
+
+## [2026-12-10] repair | Remove self-referential phrasing from the Skyscanner outage example
+- todo: t-20261126-e4c6
+- pages: examples/skyscanner-s-2021-global-outage-an-incorrect-template-change-was-reconciled-by-argo-cd-into-deleting-478-services
+- rationale: Remove the wiki self-reference in the last section and cite the source summary; wording only, no new claims.
+- replaces: "The wiki therefore records the deletion as the documented behavior and does not claim a specific Argo CD misconfiguration", now stated directly with the source citation.
