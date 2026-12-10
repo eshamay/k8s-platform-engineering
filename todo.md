@@ -42,7 +42,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#promote-or-corroborate-the-kro-radar-rating-finding-and-add-the-eks-and-bex-co-details](#promote-or-corroborate-the-kro-radar-rating-finding-and-add-the-eks-and-bexco-details--status-open) — open
 - [#remove-evolution-wording-from-the-radius-and-score-sandbox-finding](#remove-evolution-wording-from-the-radius-and-score-sandbox-finding--status-open) — open
 - [#remove-revision-wording-from-the-cluster-api-v1-15-release-candidate-finding](#remove-revision-wording-from-the-cluster-api-v115-release-candidate-finding--status-open) — open
-- [#remove-process-wording-from-the-kro-scale-evidence-finding](#remove-process-wording-from-the-kro-scale-evidence-finding--status-open) — open
 - [#update-or-supersede-the-scale-dossier-finding-that-tells-readers-to-recheck-digest-figures](#update-or-supersede-the-scale-dossier-finding-that-tells-readers-to-recheck-digest-figures--status-open) — open
 - [#remove-process-wording-from-the-research-landscape-page](#remove-process-wording-from-the-research-landscape-page--status-open) — open
 - [#define-finalizer-before-first-use-on-the-finalizers-concept-page](#define-finalizer-before-first-use-on-the-finalizers-concept-page--status-open) — open
@@ -294,14 +293,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **What:** Repair [[findings/cluster-api-v1-15-0-final-was-not-released-on-2026-11-26-so-every-v1-15-statement-is-a-release-candidate-claim]]. The page contains date of this revision and a further check phrasing instead of stating dated facts.
 - **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-4-platform-abstractions]] against the wiki, and the outputs draw on these pages.
 - **Acceptance:** The page states dated facts without revision wording.
-- **Drafted by:** agent on 2026-11-26
-
-## Remove process wording from the kro scale evidence finding — status: open
-
-- **Id:** t-20261126-8c55
-- **What:** Repair [[findings/kro-scale-evidence-is-two-open-issues-and-a-closed-unmerged-pull-request-with-no-benchmark-and-no-named-production-adopter]]. The page uses the wiki's check and earlier text process language.
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-4-platform-abstractions]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** The page states the evidence and its dates without process wording.
 - **Drafted by:** agent on 2026-11-26
 
 ## Update or supersede the scale dossier finding that tells readers to recheck digest figures — status: open
@@ -781,6 +772,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The page describes the conflict between the two documentation pages without revision wording.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. [[findings/the-kro-docs-faq-says-a-dedicated-controller-per-rgd-while-the-tuning-page-and-source-describe-one-shared-queue]] already describes the conflict between the FAQ and the tuning page without revision wording, so no edit was needed.
+- **Done by:** agent on 2026-12-10
+
+## Remove process wording from the kro scale evidence finding — status: done (2026-12-10)
+
+- **Id:** t-20261126-8c55
+- **What:** Repair [[findings/kro-scale-evidence-is-two-open-issues-and-a-closed-unmerged-pull-request-with-no-benchmark-and-no-named-production-adopter]]. The page uses the wiki's check and earlier text process language.
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-4-platform-abstractions]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** The page states the evidence and its dates without process wording.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. [[findings/kro-scale-evidence-is-two-open-issues-and-a-closed-unmerged-pull-request-with-no-benchmark-and-no-named-production-adopter]] now states the evidence and its dates without the dossier, "this pass", and "now read" wording.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped

@@ -792,3 +792,11 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 ## [2026-12-10] todo | done | t-20261126-de40
 - todo: t-20261126-de40
 - rationale: The finding already describes the FAQ versus tuning-page conflict without revision wording; closed with no page edit.
+
+## [2026-12-10] repair | Remove process wording from the kro scale evidence finding
+- todo: t-20261126-8c55
+- pages: findings/kro-scale-evidence-is-two-open-issues-and-a-closed-unmerged-pull-request-with-no-benchmark-and-no-named-production-adopter
+- rationale: Remove dossier, "this pass" and "now read" process wording; keep the evidence and its dates.
+- replaces: "The dossier read ... and found" in Observation, as process narration; now "As of 2026-11-26, ... contain no ..."
+- replaces: "were not read in this pass" in Secondary evidence, as process narration and out of date since both pages have source pages
+- replaces: "is now read in full" and "stands" in the bex.co section, as process wording
