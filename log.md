@@ -544,3 +544,14 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - gaps drafted: none
 - rationale: continuation of the entry above, recording the reworded unit.
 - replaces: entities/cluster-api.md section "Release status and recheck on 2026-11-26" said v1.15.0 final does not exist and named v1.14.4 as the newest stable release. The new text says v1.15.0 was published on 2026-12-08 and keeps the rc.0, `main` and tag agreement on the MachineHealthCheck fields and the Beta `ClusterTopology` gate. Reason: v1.15.0 shipped.
+
+## [2026-12-10] ingest | tofu-controller v0.17.0 release
+- source: tofu-controller v0.17.0 release (https://github.com/flux-iac/tofu-controller/releases/tag/v0.17.0), plus read-only lookups of CHANGELOG.md, go.mod, runner.Dockerfile, runner-base.Dockerfile, Makefile and README.md at the tag
+- raw: raw/tofu-controller-v0-17-0-release (sha256: af7080c3e9dd5cd1769008f1c4f043941afab73e72d81c1134077fb50baea2b8)
+- pages touched: entities/tofu-controller, findings/tofu-controller-is-community-maintained-under-flux-iac-and-v0-17-0-removed-the-v1alpha1-api, examples/tofu-controller-v0-17-0-removed-the-v1alpha1-api-on-2026-11-16
+- new pages: sources/tofu-controller-v0-17-0-release
+- contradictions raised: 0
+- fact conflicts: none
+- gaps drafted: none
+- rationale: repair for t-20261126-c701. The runner bundles OpenTofu 1.12.1 by default and no file at the tag states a Flux pairing. A follow-up todo covers three other pages that still name the 0.16 pairing.
+- replaces: the 0.16 pairing statement and the correction note in entities/tofu-controller; the earlier-note sentence in the finding

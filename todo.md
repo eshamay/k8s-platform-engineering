@@ -92,6 +92,7 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#decide-whether-to-restore-the-flux-five-minute-origin-speculation-in-part-2](#decide-whether-to-restore-the-flux-five-minute-origin-speculation-in-part-2--status-open) — open
 - [#replace-the-unreproducible-flux-adopter-count-in-the-part-1-output](#replace-the-unreproducible-flux-adopter-count-in-the-part-1-output--status-open) — open
 - [#confirm-cluster-api-outputs-paragraphs-carry-no-release-candidate-or-feature-gate-wording-after-v1150-shipped](#confirm-cluster-api-outputs-paragraphs-carry-no-release-candidate-or-feature-gate-wording-after-v1150-shipped--status-open) — open
+- [#update-the-terraform-157-pairing-in-the-finding-decision-and-comparison-pages](#update-the-terraform-157-pairing-in-the-finding-decision-and-comparison-pages--status-open) — open
 
 ## Open
 
@@ -729,6 +730,14 @@ Repair the paragraph in `outputs/k8s-platform-rampup/part-1-core-architectural-p
 - **What:** Cluster API v1.15.0 was published on 2026-12-08 ([[sources/cluster-api-v1-15-0-release]]), so the earlier release-candidate framing is repaired in the wiki pages ([[findings/cluster-api-v1-15-0-shipped-on-2026-12-08-with-clustertopology-at-beta-and-the-mhc-short-circuit-still-off-by-default]]). Review the outputs paragraphs that rest on those pages and confirm none carries "release candidate", "pre-release" or feature-gate wording. A search of `outputs/` for "release candidate", "pre-release", "ClusterTopology", "feature gate" and "v1.15" found no such wording on 2026-12-10, so this is a confirmation pass and probably needs no edit. Paragraphs to read: `outputs/k8s-platform-rampup/part-1-core-architectural-principles.md` lines 170, 258 and 390 (MachineHealthCheck and the short-circuit brake, confirmed at v1.15.0 and unchanged); `outputs/k8s-platform-rampup/part-3-controller-and-operator-mechanics.md` line 405 (the same brake); `outputs/k8s-platform-rampup/part-4-platform-abstractions.md` line 330 and `outputs/k8s-platform-rampup/part-5-platform-architecture-principles-and-operating-at-scale.md` line 411 (ClusterClass as the Cluster API abstraction, no maturity label stated).
 - **Why:** The two Cluster API recheck todos asked that outputs be corrected or confirmed against the final release. Outputs never carry versions, so the only possible edit is wording that implies a pre-release or an alpha gate. The sources lists in the output frontmatter still name the earlier dossiers, which is correct for what they cite.
 - **Acceptance:** Each listed paragraph is read and either left unchanged or reworded, and the result is noted here. Do not edit `outputs/` outside the sticki-summarize flow.
+- **Drafted by:** agent on 2026-12-10
+
+## Update the Terraform 1.5.7 pairing in the finding, decision and comparison pages — status: open
+
+- **Id:** t-20261210-a03b
+- **What:** Three pages still state that version 0.16 pairs with Terraform 1.5.7 and Flux 2.6.x: [[findings/terraform-in-cluster-controllers-keep-state-in-secrets-gate-apply-on-git-approval-and-couple-to-specific-versions]] (the sentence naming the pairing), [[decisions/run-existing-terraform-in-the-cluster-with-tofu-controller-or-terraform-operator-or-model-resources-natively-in-crossplane]] (Option 1 evidence) and [[comparisons/tofu-controller-versus-terraform-operator-as-terraform-in-cluster-controllers]] (the Version coupling row). Update each to say the 0.16 pairing comes from the project documentation page and that at v0.17.0 the runner bundles OpenTofu 1.12.1 with no stated Flux pairing, per [[sources/tofu-controller-v0-17-0-release]].
+- **Why:** [[entities/tofu-controller]] now carries the v0.17.0 pairing, and these pages would disagree with it. Outputs that draw on them may need the same check, but outputs are not edited by agents.
+- **Acceptance:** The three pages state the v0.17.0 pairing or point to the entity page for it.
 - **Drafted by:** agent on 2026-12-10
 
 ## Done

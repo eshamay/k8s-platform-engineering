@@ -3,11 +3,14 @@ title: "tofu-controller is community maintained under flux-iac, and v0.17.0 remo
 type: finding
 status: active
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-10
 sources:
   - id: research-gap-o6-platform-landscape
     hash: caa824f6fb9e
     ingested: 2026-11-26
+  - id: tofu-controller-v0-17-0-release
+    hash: af7080c3e9dd
+    ingested: 2026-12-10
 aliases: [tofu-controller maintenance status]
 tags: [tofu-controller, maintenance, weaveworks, terraform, releases]
 ---
@@ -20,7 +23,7 @@ tofu-controller lives at `flux-iac/tofu-controller` (Apache-2.0, 1,733 stars, no
 
 ## What it means
 
-The question left open after Weaveworks' wind-down is answered: the project is community maintained and actively released as of 2026-11-26. The v0.17.0 changelog lists a breaking change, removal of the v1alpha1 API, so only `v1alpha2` remains, see [[examples/tofu-controller-v0-17-0-removed-the-v1alpha1-api-on-2026-11-16]]. The earlier wiki note that version 0.16 pairs with Terraform 1.5.7 and Flux 2.6.x describes a release line that is now one minor version behind. [[sources/research-gap-o6-platform-landscape]]
+The project is community maintained and actively released as of 2026-11-26. The v0.17.0 changelog lists a breaking change, removal of the v1alpha1 API, so only `v1alpha2` remains, see [[examples/tofu-controller-v0-17-0-removed-the-v1alpha1-api-on-2026-11-16]]. At the v0.17.0 tag the runner image bundles OpenTofu 1.12.1 by default, the module requires Flux `source-controller/api` v1.10.1, and no file states which Flux release the controller pairs with, see [[sources/tofu-controller-v0-17-0-release]]. [[sources/research-gap-o6-platform-landscape]]
 
 ## Related
 

@@ -58,7 +58,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[entities/kubebuilder]] — controller framework and Reconcile tutorial (draft)
 - [[entities/controller-runtime]] — Go controller library and the level-based Reconciler contract (active)
 - [[entities/kube-rs]] — Rust controller library and single-replica availability guidance (draft)
-- [[entities/tofu-controller]] — Terraform and OpenTofu from Flux-style resources, detection-only model (active)
+- [[entities/tofu-controller]] — Terraform and OpenTofu from Flux-style resources, detection-only model, v0.17.0 pairing (active)
 - [[entities/client-go]] — Go client library with the discovery client and RESTMapper constructors (active)
 - [[entities/helm]] — package manager whose charts do not upgrade or delete CRDs (active)
 - [[entities/kstatus]] — generic status computation for conforming resources (active)
@@ -202,6 +202,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[sources/kro-crossplane-eks-idp-lab]] — third-party kro and Crossplane learning lab on EKS: README and manifests (draft)
 - [[sources/giantswarm-argocd-to-flux]] — Giant Swarm blog (2021-11-09): moved from Argo CD to Flux for multi-tenancy; Flux v2 overview (draft)
 - [[sources/cluster-api-v1-15-0-release]] — Cluster API v1.15.0 release notes (final, 2026-12-08): graduations, CEL health checks, KCP remediation changes (draft)
+- [[sources/tofu-controller-v0-17-0-release]] — tofu-controller v0.17.0 release: changelog, OpenTofu 1.12.1 runner default, no stated Flux pairing (draft)
 
 ## Examples
 
