@@ -349,3 +349,13 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 ## [2026-12-03] schema-change | correct three source hashes
 - The recorded sha256 prefixes of three research dossiers did not match their raw files: research-gap-m3-status-conditions 07099fedb0c8 -> 07099fedb0c0, research-declarative-vs-imperative 570767ba4094 -> 570767ba4095, research-gap-g3-reconcile-defaults b7be72012393 -> b7be7201239c.
 - Replaced in the source pages and in every page that copied them. Earlier log entries and events keep the old values.
+
+## [2026-12-10] ingest | Crossplane docs: Crossplane Pods guide
+- source: https://docs.crossplane.io/latest/guides/crossplane-pods/ (crossplane/docs master, `content/master/guides/pods.md` at f980fe4ab435, read through gh api). Closes the Pods guide entry of t-20261126-e191 (status unchanged).
+- raw: raw/crossplane-pods-guide (sha256: acc73d5ef3c1)
+- pages touched: entities/crossplane/crossplane-reconciliation, entities/crossplane/crossplane-packages-and-scale, comparisons/reconcile-cadence-and-off-switches-across-tools, findings/crossplane-poll-interval-defaults-differ-by-layer-with-one-minute-in-core-and-runtime-and-ten-minutes-in-upjet-providers, findings/the-crossplane-v2-5-docs-describe-max-reconcile-rate-as-a-rate-but-source-treats-it-as-a-worker-pool-size-alias, decisions/single-replica-versus-leader-election, findings/duplicate-work-from-replicas-without-leader-election, concepts/managed-resource
+- new pages: sources/crossplane-pods-guide, findings/crossplane-watches-managed-resources-for-spec-changes-and-deletion-but-polls-them-to-see-external-drift, findings/crossplane-real-time-compositions-watch-every-composed-resource-and-switch-off-poll-interval-for-composites, findings/the-crossplane-admin-and-edit-clusterroles-grant-full-access-to-every-secret-in-the-cluster
+- contradictions raised: 0 (the guide's default of 10 per second versus the source default of 100 workers was added to the existing docs-versus-source finding, which stays active)
+- fact conflicts: none
+- gaps drafted: 1 (Crossplane real-time compositions default and stage); evidence noted on g-20261125-3c0f, g-20261125-014e, g-20261125-a18b
+- rationale: the page was unreadable by scrape; the master copy confirms poll and sync defaults and adds the watch-versus-poll split, real-time compositions, the RBAC manager and ClusterRoles, and opt-in leader election.

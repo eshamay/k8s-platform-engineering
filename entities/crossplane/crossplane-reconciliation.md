@@ -3,7 +3,7 @@ title: "Crossplane: Reconciliation and drift"
 type: entity
 status: active
 created: 2026-11-25
-updated: 2026-11-26
+updated: 2026-12-10
 facet_of: "[[entities/crossplane]]"
 sources:
   - id: research-declarative-vs-imperative
@@ -39,6 +39,9 @@ sources:
   - id: research-gap-m7-operators-idempotency
     hash: 6c986668a6dc
     ingested: 2026-11-26
+  - id: crossplane-pods-guide
+    hash: acc73d5ef3c1
+    ingested: 2026-12-10
 ---
 
 # Crossplane: Reconciliation and drift
@@ -50,6 +53,8 @@ The Crossplane documentation says a Composition "composes individual resources t
 ## Reconcile cadence
 
 A provider re-reconciles each managed resource, compares `forProvider` to the external resource, and acts according to `managementPolicies` such as Observe, Update, and LateInitialize. A poll interval and a pause annotation control cadence, but the v2.5 Pods guide states a default polling rate of one minute and an hourly full re-check, with providers using their own flags, see [[entities/crossplane/crossplane-compositions#Update from the v2.5 verification pass (2026-11-26)|entities/crossplane/crossplane-compositions#update-from-the-v25-verification-pass-2026-11-26]]. [[sources/research-level-triggered-vs-edge-triggered]] See [[comparisons/reconcile-cadence-and-off-switches-across-tools]] and [[examples/cloud-console-changes-reverted-by-provider-controllers]].
+
+The master Pods guide splits the triggers. Managed resources are watched for spec changes and deletion but polled for changes in the external system, so the poll interval (one minute by default, `--poll-interval`, or the `crossplane.io/poll-interval` annotation per resource) is the latency for noticing external drift, and a separate sync interval (one hour by default, `--sync-interval`) re-checks every resource. The core pod reconciles only core components, including composites, while each provider reconciles its own managed resources and uses its own `--max-reconcile-rate`. With real-time compositions the poll interval is not used for composed resources. See [[findings/crossplane-watches-managed-resources-for-spec-changes-and-deletion-but-polls-them-to-see-external-drift]], [[findings/crossplane-real-time-compositions-watch-every-composed-resource-and-switch-off-poll-interval-for-composites]], and [[sources/crossplane-pods-guide]].
 
 ## Convergence behavior
 

@@ -3,7 +3,7 @@ title: "Crossplane poll interval defaults differ by layer, with one minute in co
 type: finding
 status: active
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-10
 sources:
   - id: research-gap-b1-recheck-kro-crossplane
     hash: ccee0efa5bdd
@@ -14,6 +14,9 @@ sources:
   - id: research-gap-b1-unverified-claims
     hash: f729a143be31
     ingested: 2026-11-26
+  - id: crossplane-pods-guide
+    hash: acc73d5ef3c1
+    ingested: 2026-12-10
 aliases: []
 tags: [pitfall, crossplane, upjet, poll-interval, defaults, drift, api-quota]
 ---
@@ -41,3 +44,5 @@ Correction note: a second verification pass of [[sources/research-gap-b1-unverif
 ## v2.5.0 core defaults (2026-11-26)
 
 The v2.5.0 `core.go` confirms a poll interval of 1 minute, a sync interval of 1 hour, and a minimum per-resource poll interval of 1 second. The v2.3.0 release notes say `crossplane.io/poll-interval` overrides the controller-level interval for a specific resource. [[sources/research-gap-b1-recheck-kro-crossplane]]
+
+Update 2026-12-10: the Pods guide, now read in full from the docs repository master branch, states the one-minute poll default for objects Kubernetes cannot watch, the `--poll-interval` flag, the `crossplane.io/poll-interval` annotation for one resource, and a one-hour default for `--sync-interval`. This matches the values read from source above, and it still gives no ten-minute figure for Upjet providers or any number for a provider's own flag. The guide also says managed resources are polled for external changes, and that with real-time compositions enabled the poll interval is not used for composed resources. See [[findings/crossplane-watches-managed-resources-for-spec-changes-and-deletion-but-polls-them-to-see-external-drift]] and [[sources/crossplane-pods-guide]].

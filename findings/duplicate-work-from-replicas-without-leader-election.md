@@ -3,11 +3,14 @@ title: Duplicate work from replicas without leader election
 type: finding
 status: draft
 created: 2026-11-25
-updated: 2026-11-25
+updated: 2026-12-10
 sources:
   - id: research-eventual-consistency-and-convergence
     hash: bb35eafbd239
     ingested: 2026-11-25
+  - id: crossplane-pods-guide
+    hash: acc73d5ef3c1
+    ingested: 2026-12-10
 aliases: []
 tags: [pitfall, leader-election, replicas, kube-rs]
 ---
@@ -25,6 +28,8 @@ Lease-based leader election prevents the duplication, and the guide recommends s
 ## Mitigations
 
 Use leader election for multi-replica controllers, release the lease on shutdown, and keep reconcilers idempotent so that overlap is harmless. See [[decisions/single-replica-versus-leader-election]], [[entities/kube-rs]], and [[concepts/idempotency]].
+
+Crossplane documents this as a support boundary and not only a risk: "Running multiple Crossplane pods without leader election is unsupported", because both pods "try to manage Crossplane resources". Enable it with `--leader-election`. [[sources/crossplane-pods-guide]]
 
 ## Related
 

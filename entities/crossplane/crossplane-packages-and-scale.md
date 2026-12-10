@@ -3,7 +3,7 @@ title: "Crossplane: Packages and scale"
 type: entity
 status: active
 created: 2026-11-25
-updated: 2026-11-26
+updated: 2026-12-10
 facet_of: "[[entities/crossplane]]"
 sources:
   - id: research-provider
@@ -21,6 +21,9 @@ sources:
   - id: research-gap-o8-crossplane-residuals
     hash: 35c6f2fb6101
     ingested: 2026-11-26
+  - id: crossplane-pods-guide
+    hash: acc73d5ef3c1
+    ingested: 2026-12-10
 ---
 
 # Crossplane: Packages and scale
@@ -28,6 +31,12 @@ sources:
 ## Providers as installable packages
 
 The Providers dossier adds the package view of Crossplane providers. A `Provider` object installs an OCI package, each upgrade creates a `ProviderRevision`, `ProviderConfig` and `ClusterProviderConfig` select credentials, and install policies control pull behavior and revision activation. Provider families answered the CRD scaling problem, see [[examples/crossplane-provider-families-let-operators-install-only-the-cloud-services-they-use]]. Removing a provider before its managed resources abandons them, see [[findings/removing-a-crossplane-provider-before-its-managed-resources-abandons-the-cloud-resources]]. Generated providers come from [[entities/upjet]]. A maintainer-authored positioning against the cloud add-ons is in [[comparisons/crossplane-versus-cloud-vendor-add-ons-ack-config-connector-and-aso]]. [[sources/research-provider]]
+
+## Crossplane pods and the RBAC manager (Pods guide)
+
+A base install is two pods in `crossplane-system`. The `crossplane` pod runs an init container, which installs the core CRDs (CompositeResourceDefinitions, Compositions, Configurations, Providers, Locks, DeploymentRuntimeConfigs), configures webhooks and installs supplied packages, and then a core container that enforces desired state, runs leader election and serves webhooks. The `crossplane-rbac-manager` pod waits in an init container for the `CompositeResourceDefinition` and `ProviderRevision` resources, then creates and binds roles for Provider ServiceAccounts, lets the `crossplane` ServiceAccount create managed resources, and creates ClusterRoles for Crossplane resources. It is on by default and is disabled with `rbacManager.deploy: false` or by deleting its deployment, at the price of defining permissions by hand. See [[findings/the-crossplane-admin-and-edit-clusterroles-grant-full-access-to-every-secret-in-the-cluster]].
+
+Running more than one Crossplane pod needs `--leader-election`, since multiple pods without it are unsupported. The guide says redundancy is not needed in most deployments because Kubernetes restarts failed pods. Editing the Deployment restarts the pod, and flags such as `--poll-interval`, `--sync-interval` and `--max-reconcile-rate` are set there or in Helm values. Reconcile rate and worker-pool wording: [[findings/the-crossplane-v2-5-docs-describe-max-reconcile-rate-as-a-rate-but-source-treats-it-as-a-worker-pool-size-alias]]. [[sources/crossplane-pods-guide]]
 
 ## Packaging and governance in the abstraction-models dossier
 

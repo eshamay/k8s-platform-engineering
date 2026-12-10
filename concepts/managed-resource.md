@@ -3,7 +3,7 @@ title: Managed Resource (MR)
 type: concept
 status: active
 created: 2026-11-25
-updated: 2026-11-26
+updated: 2026-12-10
 sources:
   - id: krm-platform-vocabulary
     hash: 731a6941f9db
@@ -20,6 +20,9 @@ sources:
   - id: research-gap-m7-operators-idempotency
     hash: 6c986668a6dc
     ingested: 2026-11-26
+  - id: crossplane-pods-guide
+    hash: acc73d5ef3c1
+    ingested: 2026-12-10
 aliases: [MR]
 tags: [abstraction, crossplane]
 ---
@@ -55,6 +58,8 @@ Deleting the Kubernetes object deletes the cloud resource by default in Crosspla
 ## Scale and operation
 
 Because each external resource type is its own CRD, multi-cloud provider sets imply thousands of CRDs, which strain API server discovery and OpenAPI computation. Crossplane v2 activates only needed types through ManagedResourceDefinitions and activation policies. Self-reported adopters run thousands to as many as 200,000 managed resources. See [[findings/one-crd-per-external-resource-type-overloads-api-server-discovery-and-openapi-computation]], [[examples/crossplane-managed-resource-activation-policies-install-only-the-resource-types-a-cluster-needs]], and [[examples/crossplane-adopters-report-managed-resource-counts-from-thousands-to-two-hundred-thousand]].
+
+Who reconciles a managed resource matters for tuning. The Crossplane core pod reconciles only core components, and each provider reconciles its own managed resources with its own `--max-reconcile-rate`, so a core flag does not change provider behavior. Managed resources are watched for spec changes and deletion and polled for external drift, see [[findings/crossplane-watches-managed-resources-for-spec-changes-and-deletion-but-polls-them-to-see-external-drift]]. [[sources/crossplane-pods-guide]]
 
 ## Related
 

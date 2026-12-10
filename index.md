@@ -185,6 +185,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[sources/kubernetes-finalizers-blog]] — official Kubernetes blog post of 2021 by Aaron Alpar of Kasten on finalizers, owner references, propagation policy, and forcing namespace finalization (draft)
 - [[sources/medium-config-connector-pitfalls]] — secondary Medium post by Michał Marszałek, 2023, on Config Connector dependency order, Argo CD sync waves, and a finalizer-clearing CronJob (draft)
 - [[sources/medium-terraform-opentofu-crossplane]] — secondary Medium opinion post by Gavin Yap, 2025, choosing Terraform or OpenTofu over Crossplane, by an author who has not used Crossplane extensively (draft)
+- [[sources/crossplane-pods-guide]] — Crossplane docs Pods guide: two pods, watch versus poll, sync interval, RBAC manager ClusterRoles, leader election, 2026-12-10 (draft)
 
 ## Examples
 
@@ -1001,6 +1002,9 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[findings/the-2021-kubernetes-finalizers-blog-says-kubectl-cannot-set-the-propagation-policy-while-its-own-example-uses-cascade-orphan]] — a dated statement in the blog that current documentation and the blog's own example contradict (draft)
 - [[findings/forcing-namespace-finalization-can-leave-orphan-objects-in-a-namespace-that-no-longer-exists-and-recreating-the-namespace-may-bring-them-back]] — the blog's warning and recovery step for forced namespace finalization (draft)
 - [[findings/one-practitioner-reports-a-terraform-plan-that-showed-an-update-while-the-apply-recreated-the-resource-and-lost-data]] — an anonymous anecdote that a plan can under-report a recreate when a provider is faulty (draft)
+- [[findings/crossplane-watches-managed-resources-for-spec-changes-and-deletion-but-polls-them-to-see-external-drift]] — watch for spec and deletion, poll for external drift (draft)
+- [[findings/crossplane-real-time-compositions-watch-every-composed-resource-and-switch-off-poll-interval-for-composites]] — watch per composed resource replaces polling (draft)
+- [[findings/the-crossplane-admin-and-edit-clusterroles-grant-full-access-to-every-secret-in-the-cluster]] — RBAC manager roles and Secret access (draft)
 
 ## Methodologies
 

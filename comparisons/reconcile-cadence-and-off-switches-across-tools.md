@@ -3,7 +3,7 @@ title: Reconcile cadence and off-switches across tools
 type: comparison
 status: active
 created: 2026-11-25
-updated: 2026-11-26
+updated: 2026-12-10
 sources:
   - id: research-gap-o9-cadence-and-staleness
     hash: eb353fed45cd
@@ -29,6 +29,9 @@ sources:
   - id: research-gap-m5-informers-caches
     hash: 1a6a4969c0c2
     ingested: 2026-11-26
+  - id: crossplane-pods-guide
+    hash: acc73d5ef3c1
+    ingested: 2026-12-10
 aliases: []
 tags: [comparison, reconciliation, intervals, backoff]
 ---
@@ -79,3 +82,6 @@ Note 2026-11-26: the "10-hour" cells for ACK and kro name different mechanisms. 
 ## Config Connector off switch and per-kind values from the o9 dossier
 
 Update 2026-11-26: the Config Connector off switch is the annotation `cnrm.cloud.google.com/reconcile-interval-in-seconds` set to 0, which the docs call irreversible, and two kinds (ComputeSSLCertificate and ServiceIdentity) ship with 0 in their service mappings ([[findings/config-connector-per-kind-reconcile-intervals-exist-only-as-five-terraform-service-mapping-overrides-and-262-of-267-reference-pages-show-600-seconds]]). The annotation does not change failure retries, and the backoff ceiling annotation is for direct controllers only from 1.160.0 ([[findings/config-connector-has-no-separate-drift-poll-and-the-failure-backoff-annotation-works-only-for-direct-controllers-from-1-160-0]]). [[sources/research-gap-o9-cadence-and-staleness]]
+## Crossplane trigger split from the Pods guide, 2026-12-10
+
+The Crossplane cells in the first table above that read "Not described" for event-triggered reconciles can now be filled in. The Pods guide says managed resources are watched for spec changes and deletion and polled for changes in the external system, so the periodic poll is the only path for external drift. Composites can be moved from polling to a watch on every composed resource with `--enable-realtime-compositions`, and a per-resource `crossplane.io/poll-interval` annotation overrides the global interval. A separate sync interval of one hour by default re-checks every resource. See [[findings/crossplane-watches-managed-resources-for-spec-changes-and-deletion-but-polls-them-to-see-external-drift]], [[findings/crossplane-real-time-compositions-watch-every-composed-resource-and-switch-off-poll-interval-for-composites]], and [[sources/crossplane-pods-guide]].
