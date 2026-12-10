@@ -840,3 +840,8 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - rationale: State that the finalizers blog labels agree with the documentation, remove the correction-note wording, and leave the kubectl --cascade string-value version marked as not established.
 - replaces: the "Reading the table" sentence saying two summaries (the finalizers blog and the design proposal) label the modes differently; the blog half is disproved and nothing on the wiki shows a design-proposal mismatch.
 - replaces: the "Correction note" lead-in and the "now read in full", "earlier summary" and "in this pass" wording in "Check against the finalizers blog".
+
+## [2026-12-10] repair | Strengthen or narrow the forced namespace finalization finding
+- todo: t-20261126-02e8
+- pages: findings/forcing-namespace-finalization-can-leave-orphan-objects-in-a-namespace-that-no-longer-exists-and-recreating-the-namespace-may-bring-them-back
+- rationale: No second source exists on the wiki, so the finding is narrowed with an explicit single-source Evidence limits section; the page stays draft.

@@ -34,7 +34,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#settle-the-updatefailure-versus-updatefailed-naming-in-the-config-connector-ready-example](#settle-the-updatefailure-versus-updatefailed-naming-in-the-config-connector-ready-example--status-open) — open
 - [#fix-the-missing-pull-request-number-and-process-wording-on-the-argo-cd-polling-finding](#fix-the-missing-pull-request-number-and-process-wording-on-the-argo-cd-polling-finding--status-open) — open
 - [#consolidate-and-promote-the-config-connector-dependency-graph-finding](#consolidate-and-promote-the-config-connector-dependency-graph-finding--status-open) — open
-- [#strengthen-or-narrow-the-forced-namespace-finalization-finding](#strengthen-or-narrow-the-forced-namespace-finalization-finding--status-open) — open
 - [#promote-or-corroborate-the-kro-radar-rating-finding-and-add-the-eks-and-bex-co-details](#promote-or-corroborate-the-kro-radar-rating-finding-and-add-the-eks-and-bexco-details--status-open) — open
 - [#remove-evolution-wording-from-the-radius-and-score-sandbox-finding](#remove-evolution-wording-from-the-radius-and-score-sandbox-finding--status-open) — open
 - [#remove-revision-wording-from-the-cluster-api-v1-15-release-candidate-finding](#remove-revision-wording-from-the-cluster-api-v115-release-candidate-finding--status-open) — open
@@ -223,14 +222,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **What:** Repair [[findings/config-connector-has-no-terraform-style-dependency-graph-and-argo-cd-deletes-children-without-ordering]]. The page is still draft and organized as stacked Update from sections. Its Argo CD half is acknowledged unconfirmed. It reports a practitioner's Argo CD no-ordering claim without noting that Argo CD documents reversed wave order on prune, and cascade-delete wave behavior is unestablished.
 - **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-3-controller-and-operator-mechanics]], [[outputs/products/flux-ramp-up]] against the wiki, and the outputs draw on these pages.
 - **Acceptance:** The page is consolidated, notes the documented prune wave order, and has a status matching its evidence.
-- **Drafted by:** agent on 2026-11-26
-
-## Strengthen or narrow the forced namespace finalization finding — status: open
-
-- **Id:** t-20261126-02e8
-- **What:** Repair [[findings/forcing-namespace-finalization-can-leave-orphan-objects-in-a-namespace-that-no-longer-exists-and-recreating-the-namespace-may-bring-them-back]]. The page is draft and rests on one practitioner statement with no condition for when orphans reappear.
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-3-controller-and-operator-mechanics]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** A second source or an explicit single-source caveat and reproduction condition is added.
 - **Drafted by:** agent on 2026-11-26
 
 ## Promote or corroborate the kro radar-rating finding and add the EKS and bex.co details — status: open
@@ -787,6 +778,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The correction is folded into the body and the kubectl version is stated or marked unknown.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. [[comparisons/background-foreground-and-orphan-propagation-modes]] now states that the blog's mode labels agree with the documentation and has no correction note; the kubectl release that first accepted string values for `--cascade` is marked as not established.
+- **Done by:** agent on 2026-12-10
+
+## Strengthen or narrow the forced namespace finalization finding — status: done (2026-12-10)
+
+- **Id:** t-20261126-02e8
+- **What:** Repair [[findings/forcing-namespace-finalization-can-leave-orphan-objects-in-a-namespace-that-no-longer-exists-and-recreating-the-namespace-may-bring-them-back]]. The page is draft and rests on one practitioner statement with no condition for when orphans reappear.
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-3-controller-and-operator-mechanics]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** A second source or an explicit single-source caveat and reproduction condition is added.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done by narrowing. [[findings/forcing-namespace-finalization-can-leave-orphan-objects-in-a-namespace-that-no-longer-exists-and-recreating-the-namespace-may-bring-them-back]] now carries an Evidence limits section that states the single-source caveat and that the source gives no reproduction condition. The page stays draft; a second source would need new research.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped
