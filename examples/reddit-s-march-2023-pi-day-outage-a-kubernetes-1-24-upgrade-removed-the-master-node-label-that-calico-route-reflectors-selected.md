@@ -30,9 +30,9 @@ The team terminated the worker nodes, which took about 20 minutes of API calls, 
 
 Logs from an agent that had not been affected showed API server logging jump fivefold at 19:04:49 UTC, OPA logs stop about five seconds before that, and Calico nodes drop routes to the upgraded control-plane node and then all routes. Calico runs a full mesh by default, and Reddit's large clusters used route reflectors whose node and peer selectors targeted the label `node-role.kubernetes.io/master`. Kubernetes 1.24 removed that label from running clusters, so the selectors matched nothing and routing collapsed. The post names inconsistency across bespoke clusters as the underlying cause and describes a program to standardize and codify them. See [[findings/hand-edited-calico-route-reflector-configuration-that-was-committed-nowhere-outlived-everyone-who-knew-about-it]] and [[findings/kubernetes-has-no-supported-downgrade-so-a-failed-control-plane-upgrade-forces-a-backup-restore-and-an-untested-restore-procedure-is-the-risk]].
 
-## What the earlier secondary account got right and what it did not establish
+## Source accounts
 
-The earlier Kubezilla retelling matched the main mechanism (the 1.24 label change and a Calico route reflector selector) and the 314-minute figure. Its reconstructed command output and timeline, and its 52 million user figure, are not in Reddit's post and are not carried here. This page supersedes [[examples/reddit-s-march-2023-pi-day-outage-is-known-only-from-the-k8s-af-index-and-a-secondary-retelling]].
+The primary source is Reddit's own post, "You Broke Reddit: The Pi-Day Outage", on the r/RedditEng community (https://www.reddit.com/r/RedditEng/comments/11xx5o0/you_broke_reddit_the_piday_outage/), summarized in [[sources/reddit-pi-day-outage-postmortem]]. The k8s.af index lists the incident as "involved: Calico CNI, Upgrades, labels". A third-party retelling on Kubezilla (https://kubezilla.io/kubernetes-horror-story-reddits-314-minute-pi-day-outage/) matches the main mechanism, the 1.24 label change and a Calico route reflector selector, and the 314-minute figure. Its reconstructed command output and timeline, and its figure of 52 million users, are not in Reddit's post and are not carried here.
 
 ## Related
 

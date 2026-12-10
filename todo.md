@@ -30,7 +30,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 
 - [#narrow-or-archive-the-single-blog-radius-finding](#narrow-or-archive-the-single-blog-radius-finding--status-open) — open
 - [#promote-or-corroborate-the-kro-radar-rating-finding-and-add-the-eks-and-bex-co-details](#promote-or-corroborate-the-kro-radar-rating-finding-and-add-the-eks-and-bexco-details--status-open) — open
-- [#describe-the-reddit-outage-example-without-reference-to-a-superseded-index-page](#describe-the-reddit-outage-example-without-reference-to-a-superseded-index-page--status-open) — open
 - [#decide-whether-to-restore-the-flux-five-minute-origin-speculation-in-part-2](#decide-whether-to-restore-the-flux-five-minute-origin-speculation-in-part-2--status-open) — open
 - [#replace-the-unreproducible-flux-adopter-count-in-the-part-1-output](#replace-the-unreproducible-flux-adopter-count-in-the-part-1-output--status-open) — open
 - [#confirm-cluster-api-outputs-paragraphs-carry-no-release-candidate-or-feature-gate-wording-after-v1150-shipped](#confirm-cluster-api-outputs-paragraphs-carry-no-release-candidate-or-feature-gate-wording-after-v1150-shipped--status-open) — open
@@ -178,14 +177,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **Acceptance:** The page cites the EKS and bex.co details it supports, or the output cites the entity pages directly.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: partly done. The EKS managed-kro and bex.co build-versus-compose details were added to [[findings/one-blog-reports-that-the-cncf-and-slashdata-q1-2026-radar-rated-kro-adopt-from-a-survey-of-more-than-400-developers]] with links to [[entities/kro/kro-releases-and-adoption]] and the bex.co example. Left open: the radar finding still has one source, so corroborating the radar rating needs the radar itself or an independent report of it.
-
-## Describe the Reddit outage example without reference to a superseded index page — status: open
-
-- **Id:** t-20261126-79b4
-- **What:** Repair [[examples/reddit-s-march-2023-pi-day-outage-a-kubernetes-1-24-upgrade-removed-the-master-node-label-that-calico-route-reflectors-selected]]. The page describes its sourcing history relative to a superseded index page. It also states a reconstructed timeline and a 52 million user count that come from a secondary retelling.
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/products/flux-ramp-up]], [[outputs/k8s-platform-rampup/part-1-core-architectural-principles]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** The page names its primary and secondary sources and drops the sourcing history.
-- **Drafted by:** agent on 2026-11-26
 
 ## Decide whether to restore the Flux five-minute origin speculation in Part 2 — status: open
 
@@ -792,6 +783,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The page states the incident facts and sources without self-reference.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. [[examples/skyscanner-s-2021-global-outage-an-incorrect-template-change-was-reconciled-by-argo-cd-into-deleting-478-services]] states the incident facts and cites its source summary without referring to the wiki itself; the "now holds" phrasing named in the todo was already absent.
+- **Done by:** agent on 2026-12-10
+
+## Describe the Reddit outage example without reference to a superseded index page — status: done (2026-12-10)
+
+- **Id:** t-20261126-79b4
+- **What:** Repair [[examples/reddit-s-march-2023-pi-day-outage-a-kubernetes-1-24-upgrade-removed-the-master-node-label-that-calico-route-reflectors-selected]]. The page describes its sourcing history relative to a superseded index page. It also states a reconstructed timeline and a 52 million user count that come from a secondary retelling.
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/products/flux-ramp-up]], [[outputs/k8s-platform-rampup/part-1-core-architectural-principles]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** The page names its primary and secondary sources and drops the sourcing history.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. [[examples/reddit-s-march-2023-pi-day-outage-a-kubernetes-1-24-upgrade-removed-the-master-node-label-that-calico-route-reflectors-selected]] names Reddit's post as the primary source and the Kubezilla article and k8s.af index as secondary, says which secondary-only figures are not carried, and no longer refers to the superseded index page.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped

@@ -956,3 +956,9 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - pages: examples/skyscanner-s-2021-global-outage-an-incorrect-template-change-was-reconciled-by-argo-cd-into-deleting-478-services
 - rationale: Remove the wiki self-reference in the last section and cite the source summary; wording only, no new claims.
 - replaces: "The wiki therefore records the deletion as the documented behavior and does not claim a specific Argo CD misconfiguration", now stated directly with the source citation.
+
+## [2026-12-10] repair | Describe the Reddit outage example without reference to a superseded index page
+- todo: t-20261126-79b4
+- pages: examples/reddit-s-march-2023-pi-day-outage-a-kubernetes-1-24-upgrade-removed-the-master-node-label-that-calico-route-reflectors-selected
+- rationale: Replace the sourcing-history section with a plain statement of the primary and secondary sources, dropping the link to the superseded index page; no new claims. The section is named "Source accounts" because a heading named "Sources" is the generated tail's name.
+- replaces: "What the earlier secondary account got right and what it did not establish" section, including its "This page supersedes" link to the superseded index page; now a Source accounts section naming Reddit's post, the k8s.af listing and the Kubezilla retelling, with the same not-carried figures.
