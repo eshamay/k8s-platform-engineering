@@ -26,12 +26,10 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#update-flux-ramp-up-waitfortermination-passage-with-the-timeout-behavior](#update-flux-ramp-up-waitfortermination-passage-with-the-timeout-behavior--status-open) — open
 - [#decide-on-the-19-partial-and-5-still-open-other-tool-gaps](#decide-on-the-19-partial-and-5-still-open-other-tool-gaps--status-open) — open
 - [#review-the-radius-single-blog-finding-that-the-other-tool-pass-marked-contradicted](#review-the-radius-single-blog-finding-that-the-other-tool-pass-marked-contradicted--status-open) — open
-- [#add-the-speaker-s-account-of-kcp-workspaces-to-the-part-1-kcp-passage](#add-the-speakers-account-of-kcp-workspaces-to-the-part-1-kcp-passage--status-open) — open
 
 - [#narrow-or-archive-the-single-blog-radius-finding](#narrow-or-archive-the-single-blog-radius-finding--status-open) — open
 - [#promote-or-corroborate-the-kro-radar-rating-finding-and-add-the-eks-and-bex-co-details](#promote-or-corroborate-the-kro-radar-rating-finding-and-add-the-eks-and-bexco-details--status-open) — open
 - [#decide-whether-to-restore-the-flux-five-minute-origin-speculation-in-part-2](#decide-whether-to-restore-the-flux-five-minute-origin-speculation-in-part-2--status-open) — open
-- [#replace-the-unreproducible-flux-adopter-count-in-the-part-1-output](#replace-the-unreproducible-flux-adopter-count-in-the-part-1-output--status-open) — open
 - [#confirm-cluster-api-outputs-paragraphs-carry-no-release-candidate-or-feature-gate-wording-after-v1150-shipped](#confirm-cluster-api-outputs-paragraphs-carry-no-release-candidate-or-feature-gate-wording-after-v1150-shipped--status-open) — open
 
 ## Open
@@ -153,14 +151,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **Acceptance:** The page is `active` (narrowed) or `archived`, with the Contradictions block resolved.
 - **Drafted by:** agent on 2026-11-26
 
-## Add the speaker's account of kcp workspaces to the part-1 kcp passage — status: open
-
-- **Id:** t-20261126-88b9
-- **What:** In `outputs/k8s-platform-rampup/part-1-core-architectural-principles.md`, the paragraph beginning "At the far edge of the idea is a project like kcp" could add that a KubeCon speaker describes a workspace as a Kubernetes API without nodes, created in about a second, and say plainly that the figure is an unmeasured spoken estimate. Outputs are not edited by ingest.
-- **Why:** The passage predates the ingest of the KubeCon kcp talk transcript. The addition is optional because the speaker's description agrees with the passage.
-- **Acceptance:** Passage revised through `sticki-summarize` or by hand, citing [[examples/a-kcp-speaker-says-a-workspace-takes-about-a-second-to-create-where-a-managed-cluster-takes-half-an-hour-to-an-hour]] and [[entities/kcp]].
-- **Drafted by:** agent on 2026-11-26
-
 ## Narrow or archive the single-blog Radius finding — status: open
 
 - **Id:** t-20261126-8a4e
@@ -185,12 +175,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **Why:** Two wiki pages disagree, and the output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) removed the speculation from [[outputs/k8s-platform-rampup/part-2-krm-and-api-machinery]] pending a ruling.
 - **Acceptance:** A decision is recorded either to keep the document as it stands or to restore the speculation, and the two findings agree.
 - **Drafted by:** agent on 2026-11-26
-
-## Replace the unreproducible Flux adopter count in the part-1 output — status: open
-
-- **Id:** t-20261210-9d8d
-Repair the paragraph in `outputs/k8s-platform-rampup/part-1-core-architectural-principles.md` that says "Flux's adopters data file lists more than 200 organizations, including Xenit, Sortlist, Tietoevry, Nexxiot, SoulCycle, and Luma Health". The Flux data file `1-flux-v2.yaml` has 127 entries (244 across the Flux, Flagger and legacy files), see [[sources/flux-adopters]] and [[entities/flux/flux-adoption]]. Outputs teach principles and carry no dated counts, so a wording such as "a list of over a hundred self-reported organizations" would fit. The same figure also sits in [[sources/research-flux-deep-dive]] and in gap g-20261125-feca as quoted history, which needs no change.
-- **Drafted by:** agent on 2026-12-10
 
 ## Confirm Cluster API outputs paragraphs carry no release-candidate or feature-gate wording after v1.15.0 shipped — status: open
 
@@ -793,6 +777,24 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The page names its primary and secondary sources and drops the sourcing history.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. [[examples/reddit-s-march-2023-pi-day-outage-a-kubernetes-1-24-upgrade-removed-the-master-node-label-that-calico-route-reflectors-selected]] names Reddit's post as the primary source and the Kubezilla article and k8s.af index as secondary, says which secondary-only figures are not carried, and no longer refers to the superseded index page.
+- **Done by:** agent on 2026-12-10
+
+## Add the speaker's account of kcp workspaces to the part-1 kcp passage — status: done (2026-12-10)
+
+- **Id:** t-20261126-88b9
+- **What:** In `outputs/k8s-platform-rampup/part-1-core-architectural-principles.md`, the paragraph beginning "At the far edge of the idea is a project like kcp" could add that a KubeCon speaker describes a workspace as a Kubernetes API without nodes, created in about a second, and say plainly that the figure is an unmeasured spoken estimate. Outputs are not edited by ingest.
+- **Why:** The passage predates the ingest of the KubeCon kcp talk transcript. The addition is optional because the speaker's description agrees with the passage.
+- **Acceptance:** Passage revised through `sticki-summarize` or by hand, citing [[examples/a-kcp-speaker-says-a-workspace-takes-about-a-second-to-create-where-a-managed-cluster-takes-half-an-hour-to-an-hour]] and [[entities/kcp]].
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. Part 1's kcp passage in `outputs/k8s-platform-rampup/part-1-core-architectural-principles.md` now carries the speaker's account of a workspace, attributed and stated qualitatively as an unmeasured spoken estimate, citing [[examples/a-kcp-speaker-says-a-workspace-takes-about-a-second-to-create-where-a-managed-cluster-takes-half-an-hour-to-an-hour]] and [[entities/kcp]].
+- **Done by:** agent on 2026-12-10
+
+## Replace the unreproducible Flux adopter count in the part-1 output — status: done (2026-12-10)
+
+- **Id:** t-20261210-9d8d
+Repair the paragraph in `outputs/k8s-platform-rampup/part-1-core-architectural-principles.md` that says "Flux's adopters data file lists more than 200 organizations, including Xenit, Sortlist, Tietoevry, Nexxiot, SoulCycle, and Luma Health". The Flux data file `1-flux-v2.yaml` has 127 entries (244 across the Flux, Flagger and legacy files), see [[sources/flux-adopters]] and [[entities/flux/flux-adoption]]. Outputs teach principles and carry no dated counts, so a wording such as "a list of over a hundred self-reported organizations" would fit. The same figure also sits in [[sources/research-flux-deep-dive]] and in gap g-20261125-feca as quoted history, which needs no change.
+- **Drafted by:** agent on 2026-12-10
+- **Outcome:** 2026-12-10: done. The part-1 adopter paragraph in `outputs/k8s-platform-rampup/part-1-core-architectural-principles.md` no longer states a count for the Flux adopters file and now links [[sources/flux-adopters]]; the named examples were kept because each appears in the raw file.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped

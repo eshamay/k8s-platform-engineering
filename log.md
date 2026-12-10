@@ -962,3 +962,12 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - pages: examples/reddit-s-march-2023-pi-day-outage-a-kubernetes-1-24-upgrade-removed-the-master-node-label-that-calico-route-reflectors-selected
 - rationale: Replace the sourcing-history section with a plain statement of the primary and secondary sources, dropping the link to the superseded index page; no new claims. The section is named "Source accounts" because a heading named "Sources" is the generated tail's name.
 - replaces: "What the earlier secondary account got right and what it did not establish" section, including its "This page supersedes" link to the superseded index page; now a Source accounts section naming Reddit's post, the k8s.af listing and the Kubezilla retelling, with the same not-carried figures.
+
+## [2026-12-10] summarize | outputs: part-1-core-architectural-principles: kcp workspace account, adopter count, caveat rewording
+- file: outputs/k8s-platform-rampup/part-1-core-architectural-principles.md
+- todos: t-20261126-88b9, t-20261210-9d8d, t-20261126-efed (Part 1 edits 10-21)
+- changes: added the attributed qualitative kcp workspace account; replaced the unreproducible Flux adopter count with a sourced qualitative statement; removed research narration from caveats; updated the kro orphan sentence to name the per-resource opt-out
+- replaces: the kcp passage's closing sentence gained an attributed account of workspaces, with the spoken one-second figure left out
+- replaces: "lists more than 200 organizations" became "a long run of self-reported organizations", since the count is not reproducible
+- replaces: sentences that said "the wiki" flags, records, holds, cites, found or notes were reworded to state the evidence caveat directly
+- replaces: the kro sentence that said only that kro deletes by default now also names the explicit per-resource opt-out
