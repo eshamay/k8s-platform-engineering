@@ -881,3 +881,11 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - pages: examples/config-connector-ready-condition-moves-through-updating-uptodate-and-updatefailure
 - rationale: Title and H1 now use the shipped reason UpdateFailed (old title kept as alias, slug kept); the resolved Contradictions block is removed and the status is active.
 - replaces: The Contradictions block (design said UpdateFailure, shipped code says UpdateFailed); the body already states the shipped reason and the finding page records the design-versus-shipped difference.
+
+## [2026-12-10] repair | Consolidate and promote the Config Connector dependency-graph finding
+- todo: t-20261126-4af1
+- pages: findings/config-connector-has-no-terraform-style-dependency-graph-and-argo-cd-deletes-children-without-ordering
+- rationale: Consolidated the stacked update sections into topical ones, attributed the Argo CD deletion claim to the practitioner, retitled (old title kept as alias), and promoted draft to active (three sources cited).
+- replaces: Observation sentence stating Argo CD deletion has no ordering as fact; now attributed to the author.
+- replaces: Evidence strength paragraph "single-author account ... not confirmed"; now graded per half with the documented reverse-wave prune order.
+- replaces: "Update from the o4 dossier" and "Update from the full read of the Medium post" narration ("now read in full", "page stays draft"); now topical sections with the same facts.

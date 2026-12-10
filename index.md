@@ -783,7 +783,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[findings/helm-values-and-kustomize-patches-leak-the-underlying-manifests-into-the-abstraction]] — abstraction leakage (draft)
 - [[findings/go-template-compositions-need-hand-written-ordering-and-deletion-guards]] — manual order and deletion safety (draft)
 - [[findings/radius-maturity-and-governance-claims-rest-on-a-single-third-party-blog]] — weak evidence caveat (contradicted)
-- [[findings/config-connector-has-no-terraform-style-dependency-graph-and-argo-cd-deletes-children-without-ordering]] — single-source ordering pitfall (draft)
+- [[findings/config-connector-has-no-terraform-style-dependency-graph-and-argo-cd-deletes-children-without-ordering]] — ordering pitfall: Config Connector half corroborated, Argo CD deletion half a practitioner report (active)
 - [[findings/controllers-that-act-with-their-own-cloud-identity-give-whoever-can-create-a-resource-that-identity-s-rights]] — blast radius of controller identity (draft)
 - [[findings/terraform-in-cluster-controllers-keep-state-in-secrets-gate-apply-on-git-approval-and-couple-to-specific-versions]] — state, approval, and version coupling (draft)
 - [[findings/a-portal-alone-gives-visibility-but-not-provisioning-so-ticket-queues-can-persist-according-to-a-kratix-vendor]] — vendor claim about portals (draft)
