@@ -199,6 +199,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[sources/argo-cd-applicationset-generators]] — Argo CD ApplicationSet overview and Generators overview: generators, templating, and multi-cluster fan-out (draft)
 - [[sources/function-kro-engine]] — function-kro README, fn.go, engine.go and executor source at commit e31601535601 (draft)
 - [[sources/crossplane-package-revision-types]] — package and revision spec and status fields, defaults and doc comments at commit 179431d8eb1c (draft)
+- [[sources/kro-crossplane-eks-idp-lab]] — third-party kro and Crossplane learning lab on EKS: README and manifests (draft)
 
 ## Examples
 
@@ -503,6 +504,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[examples/argo-cd-presync-hook-job-runs-a-database-migration-in-wave-minus-one]] — the guide's migration hook (draft)
 - [[examples/argo-cd-hook-skip-annotation-works-around-a-stuck-ingress-nginx-admission-job]] — Skip as a workaround (draft)
 - [[examples/an-applicationset-list-generator-fans-one-guestbook-template-out-to-three-clusters]] — List generator guestbook across three clusters (draft)
+- [[examples/kro-resource-graph-composes-crossplane-managed-resources-and-reads-their-status-in-a-third-party-lab]] — kro graph over Crossplane MRs, status flows MR to kro instance (draft)
 
 ## Comparisons
 
@@ -1006,7 +1008,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[findings/crossplane-dependency-version-upgrades-and-downgrades-are-alpha-and-downgrades-need-both-feature-flags]] — alpha dependency movement flags and risks (active)
 - [[findings/crossplane-activation-policy-and-history-defaults-are-documented-for-providers-and-configurations-and-were-not-found-for-functions]] — Automatic and Manual activation, one Inactive revision, Function case unconfirmed (active)
 - [[findings/function-kro-approximates-kro-built-in-conditions-from-one-run-and-writes-only-declared-status-paths-to-the-desired-xr]] — function-kro status and condition handling (active)
-- [[findings/no-documentation-was-found-of-a-standalone-kro-controller-feeding-a-crossplane-composite-and-function-kro-s-readiness-link-is-unlocated]] — negative finding on kro-to-Crossplane status propagation (active)
+- [[findings/no-documentation-was-found-of-a-standalone-kro-controller-feeding-a-crossplane-composite-and-function-kro-s-readiness-link-is-unlocated]] — no documented kro-to-composite path; third-party lab read (active)
 - [[findings/config-connector-s-static-config-table-lists-814-kinds-and-sets-direct-as-the-default-for-539-of-them]] — 814-entry source table with default and supported controllers (active)
 - [[findings/config-connector-routes-a-kind-to-its-controller-by-namespace-override-then-static-default-and-a-live-crd-label-shows-which-one-runs]] — routing precedence, annotation, and live CRD labels (active)
 - [[findings/config-connector-direct-terraform-and-dcl-reconcilers-share-one-jittered-requeue-so-the-controller-kind-alone-does-not-change-the-cadence]] — one jittered requeue for all three controller kinds (active)

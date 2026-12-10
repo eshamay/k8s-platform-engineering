@@ -3,7 +3,7 @@ title: "kro (kube-resource-orchestrator): Releases, ecosystem and adoption"
 type: entity
 status: active
 created: 2026-11-25
-updated: 2026-11-26
+updated: 2026-12-10
 facet_of: "[[entities/kro]]"
 sources:
   - id: bex-co-kro-radar-post
@@ -30,6 +30,9 @@ sources:
   - id: research-gap-o5-kro-ecosystem
     hash: 7905031da128
     ingested: 2026-11-26
+  - id: kro-crossplane-eks-idp-lab
+    hash: f0aca2c3a492
+    ingested: 2026-12-10
 ---
 
 # kro (kube-resource-orchestrator): Releases, ecosystem and adoption
@@ -41,6 +44,7 @@ A platform team defines a ResourceGraphDefinition that becomes a new CRD, and de
 ## Hosting under Argo CD and use inside Crossplane
 
 For Argo CD, the FAQ says to add an ownerReference and an `argocd.argoproj.io/tracking-id` annotation to every templated resource, which also partly answers how kro marks children. The FAQ example uses `controller: false` and `blockOwnerDeletion: true`. [[sources/research-gap-m2-ownership-gc]] AWS offers kro as a managed EKS capability that composes ACK resources. The Crossplane project's `function-kro` embeds kro's graph builder in a pipeline step. See [[examples/kro-resources-need-owner-references-and-tracking-ids-to-be-tracked-by-argo-cd]], [[examples/the-eks-kro-capability-composes-ack-s3-buckets-with-deployments-and-config-maps]], [[entities/function-kro]], and [[comparisons/crossplane-composition-functions-versus-kro-resource-graph-execution-models]]. [[sources/research-composite-resource]]
+A third-party learning lab runs kro 0.9.4 with Crossplane 2.4.2 and the AWS provider on EKS. In its default variant a kro ResourceGraphDefinition lists six Crossplane managed resources as graph nodes, with no composite resource, and gates dependents on each managed resource's `Ready` and `Synced` conditions. Its README says kro does not call the AWS API, so the provider is a separate need. The author calls the lab a learning design choice and not a production use. See [[examples/kro-resource-graph-composes-crossplane-managed-resources-and-reads-their-status-in-a-third-party-lab]]. [[sources/kro-crossplane-eks-idp-lab]]
 
 ## Released version v0.10.0, the Graph API, and governance
 

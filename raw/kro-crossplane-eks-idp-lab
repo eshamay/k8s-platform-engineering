@@ -1,0 +1,1139 @@
+kro-crossplane-eks-idp-lab (suzuki0430): README and kro/Crossplane manifests
+Source: https://github.com/suzuki0430/kro-crossplane-eks-idp-lab
+Fetched: 2026-12-10 via gh api (suzuki0430/kro-crossplane-eks-idp-lab@d607397747f2172bf05fec30cddcaccd0320e1f9)
+Files: README.md, platform/*.yaml, platform/composition/*.yaml, infrastructure/bootstrap.yaml. Scripts, tests, CRD copies, docs and images omitted.
+
+
+===== README.md =====
+# kro-crossplane-eks-idp-lab
+
+KRO + Crossplane + EKSで「S3付きアプリ」をセルフサービス化する、記事制作・社内開発者向け基盤（IDP）の学習用ラボです。
+ひとつの `StorageApp` からアプリ、専用S3、IAMロール、EKS Pod Identityを用意します。
+準備完了（Ready）の判定、権限不足からの復旧、アプリ削除後のデータ保持と再接続まで検証します。
+
+**実行済みの検証結果は [docs/verification.md](docs/verification.md) に記録しています。**
+2026-10-02に新規EKS上で、実S3の読み書き・権限不足からの復旧・削除後の保持と再接続を検証しました。
+[検証スクリーンショット](docs/screenshots/) と [実環境で見つけた注意点](docs/verification.md#実awsで見つかった3点と修正) も残しています。
+2026-10-04にはKROを入れない新規EKSで [Composition単独版](docs/composition-comparison.md) も検証しました。
+[編集可能な構成図](docs/diagrams/) も用意しています。
+CI（自動検査）はプルリクエスト（PR）の作成・更新と `main` への取り込み時に実行します。
+GitHub Actionsの画面にある `Run workflow`（ワークフロー実行）から手動でも実行できます。
+
+```mermaid
+flowchart LR
+  Developer[開発者] --> App[StorageApp]
+  App --> KRO[kro RGD]
+  KRO --> Workload[Deployment / Service / ServiceAccount]
+  KRO --> MR[Crossplane Managed Resources]
+  MR --> Providers[AWS Providers: S3 / IAM / EKS]
+  Providers --> Cloud[S3 / IAM Role / Pod Identity Association]
+  Workload -->|短期認証情報で読み書き| Cloud
+```
+
+CrossplaneのManaged Resource（MR）は、S3やIAMなどを管理するカスタムリソースです。
+既定の `COMPOSER=kro` では、Compositionは使わずKROが名前空間（Namespace）に属するMRを直接生成します。
+Crossplane v2単独でもKubernetesリソースを合成できるため、これは学習のための設計上の選択です。
+KRO本体はAWS APIを操作しません。S3やIAMの作成には、今回のAWS Providerのような実行担当が別に必要です。
+`COMPOSER=crossplane` では [XRD・Composition・Function](platform/composition/) を使います。
+同じAPI名を使うため、切り替えには別のLAB_IDと新規EKSが必要です。
+EKSとProviderの認証はeksctl / CloudFormationで先に用意し、起動依存を避けます。
+
+## バージョン
+
+| コンポーネント | 固定値 |
+|---|---|
+| KRO / Helmチャート | 0.9.4 |
+| Crossplane / Helmチャート | 2.4.2 |
+| AWS Provider（family / s3 / iam / eks） | 2.8.1 |
+| function-go-templating（Composition版のみ） | 0.13.0、[OCIダイジェスト固定](platform/composition/function.yaml) |
+| EKS | 1.36（パッチと `platformVersion` は実環境で記録） |
+| kindのKubernetes | 1.36.4、ダイジェスト固定 |
+| Go | 1.27.1、ビルダーイメージのダイジェスト固定 |
+| Helm / eksctl / kind | 3.22.0 / 0.230.0 / 0.33.0 |
+
+基本の一覧は [versions.env](versions.env)、Helmパッケージのハッシュは [charts.sha256](charts.sha256)。
+ダイジェストはイメージの内容を識別するハッシュ値です。同じバージョン名で内容が変わっても、取得するイメージを固定できます。
+AWS SDKは `app/go.mod` / `app/go.sum`、CRDはProvider 2.8.1のスナップショットとSHA256で固定します。
+EKSアドオンは初回作成時に1.36対応版を解決して `.local/addons.json` に保存し、再実行で再利用します。
+AWSが管理するEKSパッチやAMIを、永久に固定するという意味ではありません。
+
+今回の名前空間に属するMRは `*.aws.m.upbound.io/v1beta1` を使い、`deletionPolicy` を持ちません。
+S3保持は `managementPolicies: [Observe, Create, Update, LateInitialize]` で指定します。
+`providerConfigRef` には `name` と `kind` の両方が必要です。
+
+## 開発者に渡すAPI
+
+```yaml
+apiVersion: platform.example.com/v1alpha1
+kind: StorageApp
+metadata:
+  name: demo
+  namespace: idp-lab
+spec:
+  storageId: demo
+  image: ACCOUNT.dkr.ecr.ap-northeast-1.amazonaws.com/idplab-LAB/storage-api@sha256:DIGEST
+  replicas: 1
+```
+
+`storageId` は2〜16文字の小文字英数字・ハイフンで、先頭は英字、末尾は英数字。作成後は変更できません。
+同じラボ内ではひとつのStorageAppだけがそのIDを使います。削除完了後に同じIDで作り直すと、保持したバケットへ再接続します。
+APIは1〜3レプリカを許可します。リージョン、IAM権限、バケットの公開設定は管理者の設定です。
+
+## 前提と準備
+
+- AWS CLI v2と検証アカウントへのSSOアクセス
+- Go 1.27.1、kubectl 1.36、make、uv、curl、jq、Docker
+- 検証中のEKS / EC2 / EBS / パブリックIPv4 / S3 / ECR等の利用料金
+
+ワーカーノードは `m7i.xlarge` 1台。NATゲートウェイや外部ロードバランサーは作りません。
+公開サブネットのノードからAWS APIへ接続します。SSHは無効、Kubernetes APIの公開アクセスは管理者のIPv4 /32に限定します。
+ネットワーク構成と可用性は短時間の検証用です。
+
+```bash
+cp .env.example .env
+# プロファイル、期待するアカウントID、リージョン、一意なLAB_ID、自分のIPv4/32を設定
+aws sso login --profile YOUR_PROFILE
+make tools
+export PATH="$PWD/.local/bin:$PATH"
+```
+
+`.env`、`.local/`、kubeconfig、ログはGitに含めません。
+実アカウントと `EXPECTED_ACCOUNT_ID` が異なる場合は操作を止めます。
+
+## 作成と検証
+
+次を順番に実行します。各ターゲットは `scripts/*.sh` を呼ぶため、直接実行しても構いません。
+
+```bash
+make check test     # 静的検査、単体テスト、データ競合検出
+make graph          # kind + 実KRO + 実CRD。AWSの状態（status）のみ模擬
+make composition    # kind + 実Crossplane + 実Function。AWSの状態（status）のみ模擬
+make cluster        # EKS、VPC、ノード、Pod Identity Agent等
+make bootstrap      # Provider用IAM、権限境界、Pod Identity、ECR
+make platform       # COMPOSERに応じた定義、Crossplane、6種類のMR、RBAC
+make image          # ECRへプッシュし、ダイジェストを保存
+make demo           # 開発者ServiceAccountとしてStorageAppを作成
+make verify         # HTTPバイナリ往復・404・RBAC
+make verify-api     # storageId不変、replicas範囲、実1→2→1スケール
+make verify-iam     # IAMシミュレーターで権限境界を評価
+make failure        # 一時的なDeny→Ready=False→権限復旧
+make retention      # アプリ削除→S3保持→再接続→元データをHTTP GET
+make cleanup        # EKS・VPC・ECR・IAMを削除。S3は保持
+```
+
+`make cluster` は新規作成用です。既存EKSのアップグレードには使いません。
+今回のアプリデプロイはCLIから実行しました。`make demo` の実体は `scripts/05-demo.sh` で、
+開発者ServiceAccountとしてStorageAppを `kubectl apply` します。GitHub Actionsは検証用で、EKSへのデプロイは行いません。
+作成途中の障害や後片付けは [docs/operations.md](docs/operations.md) を参照してください。
+
+## アプリを触る
+
+```bash
+export KUBECONFIG="$PWD/.local/kubeconfig"
+kubectl -n idp-lab get storageapp demo -o yaml
+kubectl -n idp-lab port-forward service/storage-demo 8080:80 --address=127.0.0.1
+# 別ターミナル
+curl -f -X PUT --data-binary 'hello idp' http://127.0.0.1:8080/objects/hello.txt
+curl -f http://127.0.0.1:8080/objects/hello.txt
+```
+
+| API | 意味 |
+|---|---|
+| `GET /healthz` | 生存確認。AWS障害でも成功 |
+| `GET /readyz` | Pod専用オブジェクトを保存・取得・削除し、内容の一致を確認 |
+| `PUT /objects/{key}` | 最大1 MiBを `uploads/` 配下へ保存 |
+| `GET /objects/{key}` | 最大1 MiBを取得。存在しなければ404 |
+
+公開HTTP認証は実装していません。ClusterIPのServiceに対して、`kubectl port-forward` でローカルホストから接続します。
+readiness probe（Podの準備状態を確認する処理）はS3 APIリクエストを発生させます。障害時に一時オブジェクトの削除に失敗した場合も、
+同じPodの `_health/` キーを再利用し、ユーザーデータは削除しません。
+
+## 権限と運用の境界
+
+- ProviderもアプリもPod Identityを使用。AWSアクセスキーを保存しない。
+- Providerの権限をS3 / IAM / EKSに分離し、ラボの名前・IAMパス・クラスタに限定。
+- アプリIAMロールの作成時に権限境界（permissions boundary）を必須化。IAM Providerは境界を外せない。
+- アプリは自身のバケットだけにアクセス。ユーザーオブジェクトの削除権限は持たない。
+- Pod Identityの信頼条件をクラスタARN、Namespace、ServiceAccountに限定。
+- Pod Identityの関連付け直後に認証設定がPodへ渡るまでの遅延に備え、アプリのIPv4用認証環境変数と専用トークンのマウントを明示。
+- KROのRBAC（リソースへの操作権限）はClusterRoleの集約機能で必要な型だけ追加。開発者はMRやConfigMapを書き換えられない。
+- Crossplane本体は標準Helmチャート由来のクラスタ全体の権限を持つ。開発者用RBACとは別で、[IAM・認証レビュー](docs/security-review.md#composition版のrbac) に記録。
+- S3の公開ブロックとAES256暗号化も、アプリ削除時に保持。
+- アプリはroot以外のユーザーで実行。ファイルシステムは読み取り専用にし、Linuxの追加権限（capabilities）はすべて無効化。
+
+名前空間を共有する学習デモです。悪意ある利用者間の分離、イメージ許可制、監査・バックアップ・保持期限・
+管理クラスタの復旧・RGDの段階的更新は、自社IDPへの採用前に別途設計が必要です。
+
+## 参考
+
+- [KRO 0.9.4](https://github.com/kubernetes-sigs/kro/releases/tag/v0.9.4)
+- [Crossplane 2.4.2](https://github.com/crossplane/crossplane/releases/tag/v2.4.2)
+- [AWS Provider 2.8.1](https://github.com/crossplane-contrib/provider-upjet-aws/releases/tag/v2.8.1)
+- [Crossplane v2の変更](https://docs.crossplane.io/v2.4/whats-new/)
+- [EKS Pod Identityの信頼ポリシー](https://docs.aws.amazon.com/eks/latest/userguide/pod-id-role.html)
+
+===== platform/composition/xrd.yaml =====
+# Same developer input as the KRO example, on a cluster without KRO.
+apiVersion: apiextensions.crossplane.io/v2
+kind: CompositeResourceDefinition
+metadata:
+  name: storageapps.platform.example.com
+spec:
+  scope: Namespaced
+  group: platform.example.com
+  names:
+    kind: StorageApp
+    plural: storageapps
+  defaultCompositionRef:
+    name: storage-app
+  enforcedCompositionRef:
+    name: storage-app
+  versions:
+    - name: v1alpha1
+      served: true
+      referenceable: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              required: [storageId, image]
+              properties:
+                storageId:
+                  type: string
+                  maxLength: 16
+                  pattern: '^[a-z][a-z0-9-]*[a-z0-9]$'
+                  x-kubernetes-validations:
+                    - rule: self == oldSelf
+                      message: storageId is immutable; recreate to reconnect.
+                image:
+                  type: string
+                replicas:
+                  type: integer
+                  default: 1
+                  minimum: 1
+                  maximum: 3
+            status:
+              type: object
+              properties:
+                bucketName: {type: string}
+                endpoint: {type: string}
+                availableReplicas: {type: integer}
+                storageMessage: {type: string}
+                identityMessage: {type: string}
+                associationMessage: {type: string}
+
+===== platform/composition/composition.yaml =====
+# A single Go-templating Function composes native Kubernetes resources and AWS MRs.
+# Initial creation is gated explicitly; once created, resources stay in desired state
+# during upstream failures. Crossplane garbage collection governs deletion order.
+apiVersion: apiextensions.crossplane.io/v1
+kind: Composition
+metadata:
+  name: storage-app
+spec:
+  compositeTypeRef:
+    apiVersion: platform.example.com/v1alpha1
+    kind: StorageApp
+  mode: Pipeline
+  pipeline:
+    - step: render-storage-app
+      functionRef:
+        name: function-go-templating
+      requirements:
+        requiredResources:
+          - requirementName: platform
+            apiVersion: v1
+            kind: ConfigMap
+            name: storage-platform
+            namespace: idp-lab
+      input:
+        apiVersion: gotemplating.fn.crossplane.io/v1beta1
+        kind: GoTemplate
+        source: Inline
+        inline:
+          template: |
+            {{- $xr := .observed.composite.resource -}}
+            {{- $namespace := $xr.metadata.namespace -}}
+            {{- $replicas := int $xr.spec.replicas -}}
+            {{- $name := printf "storage-%s" $xr.spec.storageId -}}
+            {{- $extra := .requiredResources | default .extraResources | default dict -}}
+            {{- $items := (index $extra "platform").items | default list -}}
+            {{- if ne (len $items) 1 }}{{ fail "Expected one storage-platform ConfigMap; refusing to drop desired resources" }}{{ end -}}
+            {{- $config := (index $items 0).resource.data -}}
+            {{- $bucketName := printf "%s%s" $config.bucketPrefix $xr.spec.storageId -}}
+            {{- $roleName := printf "idplab-%s-%s" $config.labId $xr.spec.storageId -}}
+            {{- $ready := dict -}}
+            {{- $messages := dict -}}
+            {{- $seen := dict -}}
+            {{- range $id := list "bucket" "publicAccess" "encryption" "role" "rolePolicy" "association" "serviceAccount" "deployment" "service" -}}
+              {{- $r := getComposedResource $ $id | default dict -}}
+              {{- $_ := set $seen $id $r -}}
+              {{- $available := false -}}
+              {{- $synced := false -}}
+              {{- $message := "" -}}
+              {{- range $c := dig "status" "conditions" (list) $r -}}
+                {{- if eq $c.type "Ready" }}{{ $available = eq $c.status "True" }}{{ end -}}
+                {{- if eq $c.type "Synced" }}{{ $synced = eq $c.status "True" }}{{ $message = $c.message | default "" }}{{ end -}}
+              {{- end -}}
+              {{- $_ := set $ready $id (and $available $synced) -}}
+              {{- $_ := set $messages $id $message -}}
+            {{- end -}}
+            {{- $role := index $seen "role" -}}
+            {{- $roleArn := dig "status" "atProvider" "arn" "" $role -}}
+            {{- $association := index $seen "association" -}}
+            {{- $associationId := dig "status" "atProvider" "associationId" "" $association -}}
+            {{- $deployment := index $seen "deployment" -}}
+            {{- $available := int (dig "status" "availableReplicas" 0 $deployment) -}}
+            {{- $deploymentReady := and (not (empty $deployment)) (eq $available $replicas) (eq (int (dig "status" "updatedReplicas" 0 $deployment)) $replicas) (eq (int (dig "status" "observedGeneration" 0 $deployment)) (int (dig "metadata" "generation" -1 $deployment))) -}}
+            {{- $_ := set $ready "deployment" $deploymentReady -}}
+            {{- $_ := set $ready "serviceAccount" (not (empty (index $seen "serviceAccount"))) -}}
+            {{- $_ := set $ready "service" (not (empty (index $seen "service"))) -}}
+            {{- $allReady := true -}}
+            {{- range $value := $ready }}{{ if not $value }}{{ $allReady = false }}{{ end }}{{ end -}}
+            # Explicit XR readiness prevents a partially rendered graph from becoming Ready.
+            ---
+            apiVersion: platform.example.com/v1alpha1
+            kind: StorageApp
+            metadata:
+              annotations:
+                gotemplating.fn.crossplane.io/ready: {{ ternary "True" "False" $allReady | quote }}
+            status:
+              bucketName: {{ $bucketName | quote }}
+              endpoint: {{ printf "http://%s.%s.svc.cluster.local" $name $namespace | quote }}
+              availableReplicas: {{ $available }}
+              storageMessage: {{ index $messages "bucket" | quote }}
+              identityMessage: {{ index $messages "role" | quote }}
+              associationMessage: {{ index $messages "association" | quote }}
+            ---
+            apiVersion: s3.aws.m.upbound.io/v1beta1
+            kind: Bucket
+            metadata:
+              name: storage-{{ $xr.spec.storageId }}
+              annotations:
+                crossplane.io/external-name: {{ $config.bucketPrefix }}{{ $xr.spec.storageId }}
+                gotemplating.fn.crossplane.io/composition-resource-name: bucket
+                gotemplating.fn.crossplane.io/ready: {{ ternary "True" "False" (index $ready "bucket") | quote }}
+              namespace: '{{ $namespace }}'
+            spec:
+              managementPolicies:
+              - Observe
+              - Create
+              - Update
+              - LateInitialize
+              providerConfigRef:
+                name: aws
+                kind: ProviderConfig
+              forProvider:
+                region: {{ $config.region }}
+                forceDestroy: false
+                tags:
+                  ManagedBy: kro-crossplane-idp-lab
+                  LabId: {{ $config.labId }}
+                  StorageId: {{ $xr.spec.storageId }}
+            {{- if or (not (empty (index $seen "publicAccess"))) (index $ready "bucket") }}
+            ---
+            apiVersion: s3.aws.m.upbound.io/v1beta1
+            kind: BucketPublicAccessBlock
+            metadata:
+              name: storage-{{ $xr.spec.storageId }}
+              namespace: '{{ $namespace }}'
+              annotations:
+                gotemplating.fn.crossplane.io/composition-resource-name: publicAccess
+                gotemplating.fn.crossplane.io/ready: {{ ternary "True" "False" (index $ready "publicAccess") | quote }}
+            spec:
+              managementPolicies:
+              - Observe
+              - Create
+              - Update
+              - LateInitialize
+              providerConfigRef:
+                name: aws
+                kind: ProviderConfig
+              forProvider:
+                region: {{ $config.region }}
+                bucket: {{ $bucketName }}
+                blockPublicAcls: true
+                blockPublicPolicy: true
+                ignorePublicAcls: true
+                restrictPublicBuckets: true
+            {{- end }}
+            {{- if or (not (empty (index $seen "encryption"))) (index $ready "bucket") }}
+            ---
+            apiVersion: s3.aws.m.upbound.io/v1beta1
+            kind: BucketServerSideEncryptionConfiguration
+            metadata:
+              name: storage-{{ $xr.spec.storageId }}
+              namespace: '{{ $namespace }}'
+              annotations:
+                gotemplating.fn.crossplane.io/composition-resource-name: encryption
+                gotemplating.fn.crossplane.io/ready: {{ ternary "True" "False" (index $ready "encryption") | quote }}
+            spec:
+              managementPolicies:
+              - Observe
+              - Create
+              - Update
+              - LateInitialize
+              providerConfigRef:
+                name: aws
+                kind: ProviderConfig
+              forProvider:
+                region: {{ $config.region }}
+                bucket: {{ $bucketName }}
+                rule:
+                - applyServerSideEncryptionByDefault:
+                    sseAlgorithm: AES256
+            {{- end }}
+            ---
+            apiVersion: v1
+            kind: ServiceAccount
+            metadata:
+              name: storage-{{ $xr.spec.storageId }}
+              namespace: '{{ $namespace }}'
+              annotations:
+                gotemplating.fn.crossplane.io/composition-resource-name: serviceAccount
+                gotemplating.fn.crossplane.io/ready: {{ ternary "True" "False" (index $ready "serviceAccount") | quote }}
+            automountServiceAccountToken: false
+            ---
+            apiVersion: iam.aws.m.upbound.io/v1beta1
+            kind: Role
+            metadata:
+              name: storage-{{ $xr.spec.storageId }}
+              annotations:
+                crossplane.io/external-name: idplab-{{ $config.labId }}-{{ $xr.spec.storageId }}
+                gotemplating.fn.crossplane.io/composition-resource-name: role
+                gotemplating.fn.crossplane.io/ready: {{ ternary "True" "False" (index $ready "role") | quote }}
+              namespace: '{{ $namespace }}'
+            spec:
+              managementPolicies:
+              - '*'
+              providerConfigRef:
+                name: aws
+                kind: ProviderConfig
+              forProvider:
+                path: /idplab/{{ $config.labId }}/workloads/
+                permissionsBoundary: {{ $config.boundaryArn }}
+                assumeRolePolicy: |
+                  {"Version":"2012-10-17","Statement":[{
+                    "Effect":"Allow","Principal":{"Service":"pods.eks.amazonaws.com"},
+                    "Action":["sts:AssumeRole","sts:TagSession"],
+                    "Condition":{"StringEquals":{
+                      "aws:RequestTag/eks-cluster-arn":"{{ $config.clusterArn }}",
+                      "aws:RequestTag/kubernetes-namespace":"{{ $namespace }}",
+                      "aws:RequestTag/kubernetes-service-account":"{{ $name }}"
+                    }}
+                  }]}
+                tags:
+                  ManagedBy: kro-crossplane-idp-lab
+                  LabId: {{ $config.labId }}
+            {{- if or (not (empty (index $seen "rolePolicy"))) (and (index $ready "bucket") (index $ready "role")) }}
+            ---
+            apiVersion: iam.aws.m.upbound.io/v1beta1
+            kind: RolePolicy
+            metadata:
+              name: storage-{{ $xr.spec.storageId }}
+              namespace: '{{ $namespace }}'
+              annotations:
+                gotemplating.fn.crossplane.io/composition-resource-name: rolePolicy
+                gotemplating.fn.crossplane.io/ready: {{ ternary "True" "False" (index $ready "rolePolicy") | quote }}
+            spec:
+              managementPolicies:
+              - '*'
+              providerConfigRef:
+                name: aws
+                kind: ProviderConfig
+              forProvider:
+                role: {{ $roleName }}
+                policy: |
+                  {"Version":"2012-10-17","Statement":[
+                    {"Effect":"Allow","Action":["s3:GetObject","s3:PutObject"],
+                     "Resource":["arn:aws:s3:::{{ $bucketName }}/uploads/*",
+                                 "arn:aws:s3:::{{ $bucketName }}/_health/*"]},
+                    {"Effect":"Allow","Action":"s3:DeleteObject",
+                     "Resource":"arn:aws:s3:::{{ $bucketName }}/_health/*"},
+                    {"Effect":"Allow","Action":"s3:ListBucket",
+                     "Resource":"arn:aws:s3:::{{ $bucketName }}"}
+                  ]}
+            {{- end }}
+            {{- if or (not (empty (index $seen "association"))) (and (index $ready "rolePolicy") (index $ready "role") (ne $roleArn "")) }}
+            ---
+            apiVersion: eks.aws.m.upbound.io/v1beta1
+            kind: PodIdentityAssociation
+            metadata:
+              name: storage-{{ $xr.spec.storageId }}
+              annotations:
+                platform.example.com/policy: {{ $name }}
+                gotemplating.fn.crossplane.io/composition-resource-name: association
+                gotemplating.fn.crossplane.io/ready: {{ ternary "True" "False" (index $ready "association") | quote }}
+              namespace: '{{ $namespace }}'
+            spec:
+              managementPolicies:
+              - '*'
+              providerConfigRef:
+                name: aws
+                kind: ProviderConfig
+              forProvider:
+                region: {{ $config.region }}
+                clusterName: {{ $config.clusterName }}
+                namespace: {{ $namespace }}
+                serviceAccount: {{ $name }}
+                roleArn: {{ $roleArn }}
+                disableSessionTags: false
+                tags:
+                  ManagedBy: kro-crossplane-idp-lab
+                  LabId: {{ $config.labId }}
+            {{- end }}
+            {{- if or (not (empty (index $seen "deployment"))) (and (index $ready "association") (index $ready "publicAccess") (index $ready "encryption") (ne $associationId "")) }}
+            ---
+            apiVersion: apps/v1
+            kind: Deployment
+            metadata:
+              name: storage-{{ $xr.spec.storageId }}
+              namespace: '{{ $namespace }}'
+              annotations:
+                gotemplating.fn.crossplane.io/composition-resource-name: deployment
+                gotemplating.fn.crossplane.io/ready: {{ ternary "True" "False" (index $ready "deployment") | quote }}
+            spec:
+              replicas: {{ $replicas }}
+              progressDeadlineSeconds: 180
+              selector:
+                matchLabels:
+                  app.kubernetes.io/name: storage-{{ $xr.spec.storageId }}
+              template:
+                metadata:
+                  labels:
+                    app.kubernetes.io/name: storage-{{ $xr.spec.storageId }}
+                  annotations:
+                    platform.example.com/association: {{ $associationId }}
+                    platform.example.com/public-access: {{ $name }}
+                    platform.example.com/encryption: {{ $name }}
+                spec:
+                  serviceAccountName: {{ $name }}
+                  automountServiceAccountToken: false
+                  terminationGracePeriodSeconds: 15
+                  securityContext:
+                    runAsNonRoot: true
+                    runAsUser: 65532
+                    runAsGroup: 65532
+                    seccompProfile:
+                      type: RuntimeDefault
+                  containers:
+                  - name: api
+                    image: {{ $xr.spec.image | quote }}
+                    imagePullPolicy: IfNotPresent
+                    ports:
+                    - name: http
+                      containerPort: 8080
+                    env:
+                    - name: AWS_REGION
+                      value: {{ $config.region }}
+                    - name: S3_BUCKET
+                      value: {{ $bucketName }}
+                    - name: AWS_EC2_METADATA_DISABLED
+                      value: 'true'
+                    - name: AWS_CONTAINER_CREDENTIALS_FULL_URI
+                      value: http://169.254.170.23/v1/credentials
+                    - name: AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE
+                      value: /var/run/secrets/pods.eks.amazonaws.com/serviceaccount/eks-pod-identity-token
+                    - name: HOSTNAME
+                      valueFrom:
+                        fieldRef:
+                          fieldPath: metadata.name
+                    volumeMounts:
+                    - name: eks-pod-identity-token
+                      mountPath: /var/run/secrets/pods.eks.amazonaws.com/serviceaccount
+                      readOnly: true
+                    readinessProbe:
+                      httpGet:
+                        path: /readyz
+                        port: http
+                      periodSeconds: 10
+                      timeoutSeconds: 5
+                      failureThreshold: 2
+                    livenessProbe:
+                      httpGet:
+                        path: /healthz
+                        port: http
+                      periodSeconds: 20
+                      timeoutSeconds: 2
+                    resources:
+                      requests:
+                        cpu: 50m
+                        memory: 64Mi
+                      limits:
+                        cpu: 500m
+                        memory: 128Mi
+                    securityContext:
+                      readOnlyRootFilesystem: true
+                      allowPrivilegeEscalation: false
+                      capabilities:
+                        drop:
+                        - ALL
+                  volumes:
+                  - name: eks-pod-identity-token
+                    projected:
+                      defaultMode: 420
+                      sources:
+                      - serviceAccountToken:
+                          audience: pods.eks.amazonaws.com
+                          expirationSeconds: 86400
+                          path: eks-pod-identity-token
+            {{- end }}
+            {{- if or (not (empty (index $seen "service"))) (not (empty $deployment)) }}
+            ---
+            apiVersion: v1
+            kind: Service
+            metadata:
+              name: storage-{{ $xr.spec.storageId }}
+              namespace: '{{ $namespace }}'
+              annotations:
+                gotemplating.fn.crossplane.io/composition-resource-name: service
+                gotemplating.fn.crossplane.io/ready: {{ ternary "True" "False" (index $ready "service") | quote }}
+            spec:
+              type: ClusterIP
+              selector:
+                app.kubernetes.io/name: storage-{{ $xr.spec.storageId }}
+              ports:
+              - port: 80
+                targetPort: http
+            {{- end }}
+
+===== platform/composition/function.yaml =====
+# function-go-templating v0.13.0; OCI index digest verified on 2026-10-04.
+apiVersion: pkg.crossplane.io/v1
+kind: Function
+metadata:
+  name: function-go-templating
+spec:
+  package: xpkg.crossplane.io/crossplane-contrib/function-go-templating@sha256:d57fcf0b05f50d7ed7fa3a2e754fdc536aa78c22fc38505074d2dab114dda0ec
+  revisionHistoryLimit: 1
+
+===== platform/activation.yaml =====
+apiVersion: apiextensions.crossplane.io/v1alpha1
+kind: ManagedResourceActivationPolicy
+metadata:
+  name: storage-app
+spec:
+  activate:
+    - buckets.s3.aws.m.upbound.io
+    - bucketpublicaccessblocks.s3.aws.m.upbound.io
+    - bucketserversideencryptionconfigurations.s3.aws.m.upbound.io
+    - roles.iam.aws.m.upbound.io
+    - rolepolicies.iam.aws.m.upbound.io
+    - podidentityassociations.eks.aws.m.upbound.io
+
+===== platform/crossplane-values.yaml =====
+provider:
+  defaultActivations: []
+resourcesCrossplane:
+  requests: {cpu: 100m, memory: 256Mi}
+  limits: {cpu: '1', memory: 512Mi}
+
+===== platform/kro-values.yaml =====
+rbac:
+  mode: aggregation
+deployment:
+  resources:
+    requests: {cpu: 100m, memory: 128Mi}
+    limits: {cpu: '1', memory: 512Mi}
+
+===== platform/rbac.yaml =====
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: kro-storage-app
+  labels:
+    rbac.kro.run/aggregate-to-controller: 'true'
+rules:
+  - apiGroups: ['']
+    resources: [configmaps]
+    verbs: [get, list, watch]
+  - apiGroups: ['']
+    resources: [services, serviceaccounts]
+    verbs: [get, list, watch, create, update, patch, delete]
+  - apiGroups: [apps]
+    resources: [deployments]
+    verbs: [get, list, watch, create, update, patch, delete]
+  - apiGroups: [s3.aws.m.upbound.io]
+    resources: [buckets, bucketpublicaccessblocks, bucketserversideencryptionconfigurations]
+    verbs: [get, list, watch, create, update, patch, delete]
+  - apiGroups: [iam.aws.m.upbound.io]
+    resources: [roles, rolepolicies]
+    verbs: [get, list, watch, create, update, patch, delete]
+  - apiGroups: [eks.aws.m.upbound.io]
+    resources: [podidentityassociations]
+    verbs: [get, list, watch, create, update, patch, delete]
+  - apiGroups: [platform.example.com]
+    resources: [storageapps, storageapps/status, storageapps/finalizers]
+    verbs: [get, list, watch, create, update, patch, delete]
+
+===== platform/storage-app.yaml =====
+apiVersion: kro.run/v1alpha1
+kind: ResourceGraphDefinition
+metadata:
+  name: storage-app
+spec:
+  schema:
+    apiVersion: v1alpha1
+    group: platform.example.com
+    kind: StorageApp
+    scope: Namespaced
+    spec:
+      # Stable storage identity allows explicit reconnection after deleting an app.
+      # One active StorageApp per storageId in this lab namespace.
+      storageId: string | required=true immutable=true maxLength=16 pattern="^[a-z][a-z0-9-]*[a-z0-9]$"
+      image: string | required=true
+      replicas: integer | default=1 minimum=1 maximum=3
+    status:
+      bucketName: ${bucket.metadata.annotations['crossplane.io/external-name']}
+      endpoint: http://${service.metadata.name}.${schema.metadata.namespace}.svc.cluster.local
+      availableReplicas: ${deployment.status.?availableReplicas.orValue(0)}
+      storageMessage: ${bucket.status.?conditions.orValue([]).filter(c, c.type == 'Synced').map(c, c.?message.orValue('')).join('; ')}
+      identityMessage: ${role.status.?conditions.orValue([]).filter(c, c.type == 'Synced').map(c, c.?message.orValue('')).join('; ')}
+      associationMessage: ${association.status.?conditions.orValue([]).filter(c, c.type == 'Synced').map(c, c.?message.orValue('')).join('; ')}
+  resources:
+    - id: platformConfig
+      externalRef:
+        apiVersion: v1
+        kind: ConfigMap
+        metadata:
+          name: storage-platform
+    - id: bucket
+      readyWhen:
+        - ${bucket.status.conditions.exists(c, c.type == 'Ready' && c.status == 'True')}
+        - ${bucket.status.conditions.exists(c, c.type == 'Synced' && c.status == 'True')}
+      template:
+        apiVersion: s3.aws.m.upbound.io/v1beta1
+        kind: Bucket
+        metadata:
+          name: storage-${schema.spec.storageId}
+          annotations:
+            crossplane.io/external-name: ${platformConfig.data.bucketPrefix}${schema.spec.storageId}
+        spec:
+          # No Delete action: removing the MR preserves both bucket and objects.
+          managementPolicies: [Observe, Create, Update, LateInitialize]
+          providerConfigRef: {name: aws, kind: ProviderConfig}
+          forProvider:
+            region: ${platformConfig.data.region}
+            forceDestroy: false
+            tags:
+              ManagedBy: kro-crossplane-idp-lab
+              LabId: ${platformConfig.data.labId}
+              StorageId: ${schema.spec.storageId}
+    - id: publicAccess
+      readyWhen:
+        - ${publicAccess.status.conditions.exists(c, c.type == 'Ready' && c.status == 'True')}
+        - ${publicAccess.status.conditions.exists(c, c.type == 'Synced' && c.status == 'True')}
+      template:
+        apiVersion: s3.aws.m.upbound.io/v1beta1
+        kind: BucketPublicAccessBlock
+        metadata:
+          name: storage-${schema.spec.storageId}
+        spec:
+          # The retained bucket must also retain its protection settings.
+          managementPolicies: [Observe, Create, Update, LateInitialize]
+          providerConfigRef: {name: aws, kind: ProviderConfig}
+          forProvider:
+            region: ${platformConfig.data.region}
+            bucket: ${bucket.metadata.annotations['crossplane.io/external-name']}
+            blockPublicAcls: true
+            blockPublicPolicy: true
+            ignorePublicAcls: true
+            restrictPublicBuckets: true
+    - id: encryption
+      readyWhen:
+        - ${encryption.status.conditions.exists(c, c.type == 'Ready' && c.status == 'True')}
+        - ${encryption.status.conditions.exists(c, c.type == 'Synced' && c.status == 'True')}
+      template:
+        apiVersion: s3.aws.m.upbound.io/v1beta1
+        kind: BucketServerSideEncryptionConfiguration
+        metadata:
+          name: storage-${schema.spec.storageId}
+        spec:
+          managementPolicies: [Observe, Create, Update, LateInitialize]
+          providerConfigRef: {name: aws, kind: ProviderConfig}
+          forProvider:
+            region: ${platformConfig.data.region}
+            bucket: ${bucket.metadata.annotations['crossplane.io/external-name']}
+            rule:
+              - applyServerSideEncryptionByDefault:
+                  sseAlgorithm: AES256
+    - id: serviceAccount
+      template:
+        apiVersion: v1
+        kind: ServiceAccount
+        metadata:
+          name: storage-${schema.spec.storageId}
+        automountServiceAccountToken: false
+    - id: role
+      readyWhen:
+        - ${role.status.conditions.exists(c, c.type == 'Ready' && c.status == 'True')}
+        - ${role.status.conditions.exists(c, c.type == 'Synced' && c.status == 'True')}
+      template:
+        apiVersion: iam.aws.m.upbound.io/v1beta1
+        kind: Role
+        metadata:
+          name: storage-${schema.spec.storageId}
+          annotations:
+            crossplane.io/external-name: idplab-${platformConfig.data.labId}-${schema.spec.storageId}
+        spec:
+          managementPolicies: ['*']
+          providerConfigRef: {name: aws, kind: ProviderConfig}
+          forProvider:
+            path: /idplab/${platformConfig.data.labId}/workloads/
+            permissionsBoundary: ${platformConfig.data.boundaryArn}
+            assumeRolePolicy: |
+              {"Version":"2012-10-17","Statement":[{
+                "Effect":"Allow","Principal":{"Service":"pods.eks.amazonaws.com"},
+                "Action":["sts:AssumeRole","sts:TagSession"],
+                "Condition":{"StringEquals":{
+                  "aws:RequestTag/eks-cluster-arn":"${platformConfig.data.clusterArn}",
+                  "aws:RequestTag/kubernetes-namespace":"${schema.metadata.namespace}",
+                  "aws:RequestTag/kubernetes-service-account":"${serviceAccount.metadata.name}"
+                }}
+              }]}
+            tags:
+              ManagedBy: kro-crossplane-idp-lab
+              LabId: ${platformConfig.data.labId}
+    - id: rolePolicy
+      readyWhen:
+        - ${rolePolicy.status.conditions.exists(c, c.type == 'Ready' && c.status == 'True')}
+        - ${rolePolicy.status.conditions.exists(c, c.type == 'Synced' && c.status == 'True')}
+      template:
+        apiVersion: iam.aws.m.upbound.io/v1beta1
+        kind: RolePolicy
+        metadata:
+          name: storage-${schema.spec.storageId}
+        spec:
+          managementPolicies: ['*']
+          providerConfigRef: {name: aws, kind: ProviderConfig}
+          forProvider:
+            role: ${role.metadata.annotations['crossplane.io/external-name']}
+            policy: |
+              {"Version":"2012-10-17","Statement":[
+                {"Effect":"Allow","Action":["s3:GetObject","s3:PutObject"],
+                 "Resource":["arn:aws:s3:::${bucket.metadata.annotations['crossplane.io/external-name']}/uploads/*",
+                             "arn:aws:s3:::${bucket.metadata.annotations['crossplane.io/external-name']}/_health/*"]},
+                {"Effect":"Allow","Action":"s3:DeleteObject",
+                 "Resource":"arn:aws:s3:::${bucket.metadata.annotations['crossplane.io/external-name']}/_health/*"},
+                {"Effect":"Allow","Action":"s3:ListBucket",
+                 "Resource":"arn:aws:s3:::${bucket.metadata.annotations['crossplane.io/external-name']}"}
+              ]}
+    - id: association
+      readyWhen:
+        - ${association.status.conditions.exists(c, c.type == 'Ready' && c.status == 'True')}
+        - ${association.status.conditions.exists(c, c.type == 'Synced' && c.status == 'True')}
+      template:
+        apiVersion: eks.aws.m.upbound.io/v1beta1
+        kind: PodIdentityAssociation
+        metadata:
+          name: storage-${schema.spec.storageId}
+          annotations:
+            # A real reference makes policy readiness an explicit graph dependency.
+            platform.example.com/policy: ${rolePolicy.metadata.name}
+        spec:
+          managementPolicies: ['*']
+          providerConfigRef: {name: aws, kind: ProviderConfig}
+          forProvider:
+            region: ${platformConfig.data.region}
+            clusterName: ${platformConfig.data.clusterName}
+            namespace: ${schema.metadata.namespace}
+            serviceAccount: ${serviceAccount.metadata.name}
+            roleArn: ${role.status.atProvider.arn}
+            disableSessionTags: false
+            tags:
+              ManagedBy: kro-crossplane-idp-lab
+              LabId: ${platformConfig.data.labId}
+    - id: deployment
+      readyWhen:
+        - ${deployment.status.observedGeneration == deployment.metadata.generation}
+        - ${deployment.status.?updatedReplicas.orValue(0) == deployment.spec.replicas}
+        - ${deployment.status.?availableReplicas.orValue(0) == deployment.spec.replicas}
+      template:
+        apiVersion: apps/v1
+        kind: Deployment
+        metadata:
+          name: storage-${schema.spec.storageId}
+        spec:
+          replicas: ${schema.spec.replicas}
+          progressDeadlineSeconds: 180
+          selector:
+            matchLabels: {app.kubernetes.io/name: 'storage-${schema.spec.storageId}'}
+          template:
+            metadata:
+              labels: {app.kubernetes.io/name: 'storage-${schema.spec.storageId}'}
+              annotations:
+                platform.example.com/association: ${association.status.atProvider.associationId}
+                platform.example.com/public-access: ${publicAccess.metadata.name}
+                platform.example.com/encryption: ${encryption.metadata.name}
+            spec:
+              serviceAccountName: ${serviceAccount.metadata.name}
+              automountServiceAccountToken: false
+              terminationGracePeriodSeconds: 15
+              securityContext:
+                runAsNonRoot: true
+                runAsUser: 65532
+                runAsGroup: 65532
+                seccompProfile: {type: RuntimeDefault}
+              containers:
+                - name: api
+                  image: ${schema.spec.image}
+                  imagePullPolicy: IfNotPresent
+                  ports: [{name: http, containerPort: 8080}]
+                  env:
+                    - {name: AWS_REGION, value: '${platformConfig.data.region}'}
+                    - {name: S3_BUCKET, value: "${bucket.metadata.annotations['crossplane.io/external-name']}"}
+                    - {name: AWS_EC2_METADATA_DISABLED, value: 'true'}
+                    # Association creation is eventually consistent. Declaring the
+                    # documented IPv4 agent contract avoids relying on admission
+                    # injection being ready for the first Pod. SDK retries can then
+                    # recover as the association becomes effective, without a restart.
+                    - name: AWS_CONTAINER_CREDENTIALS_FULL_URI
+                      value: http://169.254.170.23/v1/credentials
+                    - name: AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE
+                      value: /var/run/secrets/pods.eks.amazonaws.com/serviceaccount/eks-pod-identity-token
+                    - name: HOSTNAME
+                      valueFrom: {fieldRef: {fieldPath: metadata.name}}
+                  volumeMounts:
+                    - name: eks-pod-identity-token
+                      mountPath: /var/run/secrets/pods.eks.amazonaws.com/serviceaccount
+                      readOnly: true
+                  readinessProbe:
+                    httpGet: {path: /readyz, port: http}
+                    periodSeconds: 10
+                    timeoutSeconds: 5
+                    failureThreshold: 2
+                  livenessProbe:
+                    httpGet: {path: /healthz, port: http}
+                    periodSeconds: 20
+                    timeoutSeconds: 2
+                  resources:
+                    requests: {cpu: 50m, memory: 64Mi}
+                    limits: {cpu: 500m, memory: 128Mi}
+                  securityContext:
+                    readOnlyRootFilesystem: true
+                    allowPrivilegeEscalation: false
+                    capabilities: {drop: [ALL]}
+              volumes:
+                - name: eks-pod-identity-token
+                  projected:
+                    defaultMode: 420
+                    sources:
+                      - serviceAccountToken:
+                          audience: pods.eks.amazonaws.com
+                          expirationSeconds: 86400
+                          path: eks-pod-identity-token
+    - id: service
+      template:
+        apiVersion: v1
+        kind: Service
+        metadata:
+          name: storage-${schema.spec.storageId}
+        spec:
+          type: ClusterIP
+          selector: {app.kubernetes.io/name: 'storage-${schema.spec.storageId}'}
+          ports: [{port: 80, targetPort: http}]
+
+===== platform/tenant.yaml =====
+apiVersion: aws.m.upbound.io/v1beta1
+kind: ProviderConfig
+metadata:
+  name: aws
+  namespace: idp-lab
+spec:
+  credentials:
+    source: PodIdentity
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: storage-app-developer
+  namespace: idp-lab
+rules:
+  - apiGroups: [platform.example.com]
+    resources: [storageapps]
+    verbs: [get, list, watch, create, update, patch, delete]
+  - apiGroups: ['']
+    resources: [pods, events, services]
+    verbs: [get, list, watch]
+  - apiGroups: ['']
+    resources: [pods/log]
+    verbs: [get]
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: developer-demo
+  namespace: idp-lab
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: storage-app-developer-demo
+  namespace: idp-lab
+subjects:
+  - kind: ServiceAccount
+    name: developer-demo
+    namespace: idp-lab
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: storage-app-developer
+
+===== infrastructure/bootstrap.yaml =====
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Scoped provider identities and an image repository for the disposable IDP lab.
+Parameters:
+  LabId:
+    Type: String
+    AllowedPattern: '[a-z0-9]{6,12}'
+Resources:
+  WorkloadBoundary:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      ManagedPolicyName: !Sub 'idplab-${LabId}-workload-boundary'
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Action: [s3:GetObject, s3:PutObject]
+            Resource:
+              - !Sub 'arn:${AWS::Partition}:s3:::idplab-${AWS::AccountId}-${LabId}-*/uploads/*'
+              - !Sub 'arn:${AWS::Partition}:s3:::idplab-${AWS::AccountId}-${LabId}-*/_health/*'
+          - Effect: Allow
+            Action: s3:DeleteObject
+            Resource: !Sub 'arn:${AWS::Partition}:s3:::idplab-${AWS::AccountId}-${LabId}-*/_health/*'
+          - Effect: Allow
+            Action: s3:ListBucket
+            Resource: !Sub 'arn:${AWS::Partition}:s3:::idplab-${AWS::AccountId}-${LabId}-*'
+  S3ProviderRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub 'idplab-${LabId}-provider-s3'
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: pods.eks.amazonaws.com}
+            Action: [sts:AssumeRole, sts:TagSession]
+            Condition:
+              StringEquals:
+                aws:RequestTag/eks-cluster-arn: !Sub 'arn:${AWS::Partition}:eks:${AWS::Region}:${AWS::AccountId}:cluster/idplab-${LabId}'
+                aws:RequestTag/kubernetes-namespace: crossplane-system
+                aws:RequestTag/kubernetes-service-account: provider-aws-s3
+      Policies:
+        - PolicyName: lab-buckets
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                # Bucket refresh permissions do not grant access to object contents.
+                Action: [s3:CreateBucket, 's3:GetBucket*', s3:GetAccelerateConfiguration, s3:GetLifecycleConfiguration, s3:GetReplicationConfiguration, s3:GetEncryptionConfiguration, s3:ListBucket, s3:PutBucketTagging, s3:PutEncryptionConfiguration, s3:PutBucketPublicAccessBlock]
+                Resource: !Sub 'arn:${AWS::Partition}:s3:::idplab-${AWS::AccountId}-${LabId}-*'
+      Tags: [{Key: ManagedBy, Value: kro-crossplane-idp-lab}, {Key: LabId, Value: !Ref LabId}]
+  IAMProviderRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub 'idplab-${LabId}-provider-iam'
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: pods.eks.amazonaws.com}
+            Action: [sts:AssumeRole, sts:TagSession]
+            Condition:
+              StringEquals:
+                aws:RequestTag/eks-cluster-arn: !Sub 'arn:${AWS::Partition}:eks:${AWS::Region}:${AWS::AccountId}:cluster/idplab-${LabId}'
+                aws:RequestTag/kubernetes-namespace: crossplane-system
+                aws:RequestTag/kubernetes-service-account: provider-aws-iam
+      Policies:
+        - PolicyName: bounded-workload-roles
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              # GetRole accepts only a name. Before creation there is no path to
+              # resolve, so observing a missing role needs this root-path ARN.
+              # This grants read-only metadata access to this lab's role names.
+              - Effect: Allow
+                Action: iam:GetRole
+                Resource: !Sub 'arn:${AWS::Partition}:iam::${AWS::AccountId}:role/idplab-${LabId}-*'
+              - Effect: Allow
+                Action: [iam:CreateRole, iam:PutRolePermissionsBoundary]
+                Resource: !Sub 'arn:${AWS::Partition}:iam::${AWS::AccountId}:role/idplab/${LabId}/workloads/*'
+                Condition:
+                  StringEquals:
+                    iam:PermissionsBoundary: !Ref WorkloadBoundary
+              - Effect: Allow
+                Action: [iam:GetRole, iam:DeleteRole, iam:UpdateRole, iam:UpdateRoleDescription, iam:UpdateAssumeRolePolicy, iam:TagRole, iam:UntagRole, iam:ListRoleTags, iam:ListRolePolicies, iam:ListAttachedRolePolicies, iam:ListInstanceProfilesForRole, iam:GetRolePolicy, iam:PutRolePolicy, iam:DeleteRolePolicy]
+                Resource: !Sub 'arn:${AWS::Partition}:iam::${AWS::AccountId}:role/idplab/${LabId}/workloads/*'
+      Tags: [{Key: ManagedBy, Value: kro-crossplane-idp-lab}, {Key: LabId, Value: !Ref LabId}]
+  EKSProviderRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub 'idplab-${LabId}-provider-eks'
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: pods.eks.amazonaws.com}
+            Action: [sts:AssumeRole, sts:TagSession]
+            Condition:
+              StringEquals:
+                aws:RequestTag/eks-cluster-arn: !Sub 'arn:${AWS::Partition}:eks:${AWS::Region}:${AWS::AccountId}:cluster/idplab-${LabId}'
+                aws:RequestTag/kubernetes-namespace: crossplane-system
+                aws:RequestTag/kubernetes-service-account: provider-aws-eks
+      Policies:
+        - PolicyName: lab-pod-identities
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [eks:DescribeCluster, eks:CreatePodIdentityAssociation, eks:ListPodIdentityAssociations]
+                Resource: !Sub 'arn:${AWS::Partition}:eks:${AWS::Region}:${AWS::AccountId}:cluster/idplab-${LabId}'
+              - Effect: Allow
+                Action: [eks:DescribePodIdentityAssociation, eks:UpdatePodIdentityAssociation, eks:DeletePodIdentityAssociation, eks:TagResource, eks:UntagResource, eks:ListTagsForResource]
+                Resource: !Sub 'arn:${AWS::Partition}:eks:${AWS::Region}:${AWS::AccountId}:podidentityassociation/idplab-${LabId}/*'
+              # EKS validates the target role before creating an association.
+              - Effect: Allow
+                Action: iam:GetRole
+                Resource: !Sub 'arn:${AWS::Partition}:iam::${AWS::AccountId}:role/idplab/${LabId}/workloads/*'
+              - Effect: Allow
+                Action: iam:PassRole
+                Resource: !Sub 'arn:${AWS::Partition}:iam::${AWS::AccountId}:role/idplab/${LabId}/workloads/*'
+                Condition:
+                  StringEquals: {iam:PassedToService: pods.eks.amazonaws.com}
+      Tags: [{Key: ManagedBy, Value: kro-crossplane-idp-lab}, {Key: LabId, Value: !Ref LabId}]
+  S3ProviderIdentity:
+    Type: AWS::EKS::PodIdentityAssociation
+    Properties:
+      ClusterName: !Sub 'idplab-${LabId}'
+      Namespace: crossplane-system
+      ServiceAccount: provider-aws-s3
+      RoleArn: !GetAtt S3ProviderRole.Arn
+  IAMProviderIdentity:
+    Type: AWS::EKS::PodIdentityAssociation
+    Properties:
+      ClusterName: !Sub 'idplab-${LabId}'
+      Namespace: crossplane-system
+      ServiceAccount: provider-aws-iam
+      RoleArn: !GetAtt IAMProviderRole.Arn
+  EKSProviderIdentity:
+    Type: AWS::EKS::PodIdentityAssociation
+    Properties:
+      ClusterName: !Sub 'idplab-${LabId}'
+      Namespace: crossplane-system
+      ServiceAccount: provider-aws-eks
+      RoleArn: !GetAtt EKSProviderRole.Arn
+  AppImages:
+    Type: AWS::ECR::Repository
+    Properties:
+      RepositoryName: !Sub 'idplab-${LabId}/storage-api'
+      ImageTagMutability: IMMUTABLE
+      EmptyOnDelete: true
+      ImageScanningConfiguration: {ScanOnPush: true}
+      Tags: [{Key: ManagedBy, Value: kro-crossplane-idp-lab}, {Key: LabId, Value: !Ref LabId}]
+Outputs:
+  BoundaryArn: {Value: !Ref WorkloadBoundary}
+  RepositoryUri: {Value: !GetAtt AppImages.RepositoryUri}

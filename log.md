@@ -503,3 +503,13 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - fact conflicts: none
 - gaps drafted: 0 (evidence noted on g-20261125-b74e)
 - rationale: todo t-20261126-22b9 asked for the renamed package revision type files; the types settle that Functions share the revisionActivationPolicy and revisionHistoryLimit fields, and the dispositions rows for both halves of the todo were updated.
+
+## [2026-12-10] ingest | kro-crossplane-eks-idp-lab (suzuki0430): README and kro/Crossplane manifests
+- source: https://github.com/suzuki0430/kro-crossplane-eks-idp-lab at commit d607397747f2172bf05fec30cddcaccd0320e1f9 (personal lab, README in Japanese)
+- raw: raw/kro-crossplane-eks-idp-lab (sha256: f0aca2c3a492)
+- pages touched: findings/no-documentation-was-found-of-a-standalone-kro-controller-feeding-a-crossplane-composite-and-function-kro-s-readiness-link-is-unlocated, entities/kro/kro-releases-and-adoption
+- new pages: sources/kro-crossplane-eks-idp-lab, examples/kro-resource-graph-composes-crossplane-managed-resources-and-reads-their-status-in-a-third-party-lab
+- contradictions raised: 0
+- fact conflicts: none
+- gaps drafted: 0 (note added to g-20261125-a9a9)
+- rationale: the manifests wire kro and Crossplane managed resources together (not a composite), so an example page was created; status flows from managed resources into the kro instance.
