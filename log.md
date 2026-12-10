@@ -705,3 +705,11 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - rationale: Fold the pull request 8080 correction into "Related v2 changes" and remove the self-contradicting correction section.
 - replaces: "Related v2 changes" sentence saying only the title of pull request 8080 was read, replaced by what the pull request covers.
 - replaces: The "Pull request 8080 does not change this" correction section, folded into "Related v2 changes"; its b1 recheck citation moved to the end of that paragraph.
+
+## [2026-12-10] repair | Consolidate the Crossplane v1 claims versus v2 composites comparison
+- todo: t-20261126-9c1b
+- pages: comparisons/crossplane-v1-claims-versus-v2-namespaced-composite-resources
+- rationale: Give one claims statement, cite the 404 finding for the claims page path, and drop correction and verification-pass wording.
+- replaces: Summary sentence saying claims are removed for new-style XRDs, replaced by one statement that also covers legacy composites.
+- replaces: "closes the earlier doubt about claim support in v2" in Reading the table, removed as process wording.
+- replaces: Correction narrative and "Further verified points" in the dated update section, restated in timeless voice under the heading "Claims and the v1 XRD API"; no claim or citation dropped.

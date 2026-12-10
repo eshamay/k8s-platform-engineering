@@ -34,7 +34,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#reconcile-the-kep-5647-flag-layout-finding-with-its-correction-note](#reconcile-the-kep-5647-flag-layout-finding-with-its-correction-note--status-open) — open
 - [#add-the-argo-cd-integration-detail-to-the-eks-kro-capability-example](#add-the-argo-cd-integration-detail-to-the-eks-kro-capability-example--status-open) — open
 - [#remove-research-process-wording-from-the-universal-control-plane-concept-and-the-evidence-dispositions-finding](#remove-research-process-wording-from-the-universal-control-plane-concept-and-the-evidence-dispositions-finding--status-open) — open
-- [#consolidate-the-crossplane-v1-claims-versus-v2-composites-comparison](#consolidate-the-crossplane-v1-claims-versus-v2-composites-comparison--status-open) — open
 - [#narrow-or-archive-the-single-blog-radius-finding](#narrow-or-archive-the-single-blog-radius-finding--status-open) — open
 - [#consolidate-the-forced-finalizer-removal-finding](#consolidate-the-forced-finalizer-removal-finding--status-open) — open
 - [#consolidate-the-propagation-modes-comparison-and-settle-the-kubectl-cascade-version](#consolidate-the-propagation-modes-comparison-and-settle-the-kubectl-cascade-version--status-open) — open
@@ -241,14 +240,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **What:** Repair [[concepts/universal-control-plane]], [[findings/evidence-and-fact-check-pass-gap-dispositions]]. Both pages use research-process wording such as so far, later pass and now carrying version labels, which the timeless-voice rule discourages for pages that outputs draw on.
 - **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-1-core-architectural-principles]] against the wiki, and the outputs draw on these pages.
 - **Acceptance:** Both pages state facts without process or revision wording.
-- **Drafted by:** agent on 2026-11-26
-
-## Consolidate the Crossplane v1 claims versus v2 composites comparison — status: open
-
-- **Id:** t-20261126-9c1b
-- **What:** Repair [[comparisons/crossplane-v1-claims-versus-v2-namespaced-composite-resources]]. The page is built from dated correction and update notes. Its summary line says claims are removed for new-style XRDs, while a later note says claims remain supported for legacy cluster-scoped composites. It also says the wiki did not check URL redirects, which the 404 finding already answers, and uses wording such as wiki found no removal date.
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-2-krm-and-api-machinery]], [[outputs/k8s-platform-rampup/part-4-platform-abstractions]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** The page gives one consistent claims statement and drops the process wording.
 - **Drafted by:** agent on 2026-11-26
 
 ## Narrow or archive the single-blog Radius finding — status: open
@@ -768,6 +759,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The body states what pull request 8080 covers and the correction block is folded in.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. [[findings/upjet-and-crossplane-runtime-source-still-reports-reconcilesuccess-while-an-async-operation-runs]] now states in "Related v2 changes" that pull request 8080 fixes XR-level stale condition replay and not async managed-resource signaling, and the separate correction section is removed.
+- **Done by:** agent on 2026-12-10
+
+## Consolidate the Crossplane v1 claims versus v2 composites comparison — status: done (2026-12-10)
+
+- **Id:** t-20261126-9c1b
+- **What:** Repair [[comparisons/crossplane-v1-claims-versus-v2-namespaced-composite-resources]]. The page is built from dated correction and update notes. Its summary line says claims are removed for new-style XRDs, while a later note says claims remain supported for legacy cluster-scoped composites. It also says the wiki did not check URL redirects, which the 404 finding already answers, and uses wording such as wiki found no removal date.
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-2-krm-and-api-machinery]], [[outputs/k8s-platform-rampup/part-4-platform-abstractions]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** The page gives one consistent claims statement and drops the process wording.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. [[comparisons/crossplane-v1-claims-versus-v2-namespaced-composite-resources]] now gives one claims statement (not offered by v2 XRDs, supported for legacy composites on the v1 XRD API), cites the 404 finding for the claims page path, and drops the correction and verification-pass wording.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped

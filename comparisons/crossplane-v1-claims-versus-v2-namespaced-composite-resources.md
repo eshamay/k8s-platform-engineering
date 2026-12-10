@@ -19,7 +19,7 @@ tags: [crossplane, claims, v1, v2, namespaces]
 
 ## Summary
 
-In v1 a namespaced claim sat in front of a cluster-scoped XR, which is how a team got a namespaced API. In v2 XRs are namespaced themselves, and claims are removed for new-style XRDs. [[sources/research-composite-resource]]
+In v1 a namespaced claim sat in front of a cluster-scoped XR, which is how a team got a namespaced API. In v2 XRs are namespaced themselves, so a v2 XRD does not offer claims. Claims remain supported only for legacy cluster-scoped composites defined through the v1 XRD API, which is deprecated but still served. [[sources/research-composite-resource]] [[sources/research-gap-g3-crossplane-v2]]
 
 ## Side by side
 
@@ -36,14 +36,14 @@ In v1 a namespaced claim sat in front of a cluster-scoped XR, which is how a tea
 
 ## Reading the table
 
-Sources are mixed in age. The claim rows come from the v1.20 pages. The v2 rows come from the upgrade guide, the v2.5 XRD and composite resources pages, and the XRD CRD manifest shipped with the v2.5 docs, which closes the earlier doubt about claim support in v2. The deletion-ordering row follows the earlier wiki finding that claims order deletion through the claim's delete policy, see [[examples/crossplane-foreground-and-pipeline-deletion-policies-order-composed-resource-teardown]].
+Sources are mixed in age. The claim rows come from the v1.20 pages. The v2 rows come from the upgrade guide, the v2.5 XRD and composite resources pages, and the XRD CRD manifest shipped with the v2.5 docs, which shows which XRD API version can offer claims. The deletion-ordering row follows the finding that claims order deletion through the claim's delete policy, see [[examples/crossplane-foreground-and-pipeline-deletion-policies-order-composed-resource-teardown]]. The v1.20 claims concept page is reachable only at its versioned path, see [[findings/the-old-crossplane-latest-concepts-urls-return-404-and-the-docs-redirect-rules-only-cover-end-of-life-versions]].
 
 ## Related
 
 [[examples/a-v1-crossplane-claim-fronts-a-cluster-scoped-composite-resource]], [[findings/crossplane-v2-removed-features-and-offers-no-automated-migration-for-v1-composites]], [[findings/older-claims-and-patch-and-transform-material-no-longer-matches-current-crossplane]], [[concepts/composite-resource]]
 
-## Update from the v2.5 verification pass (2026-11-26)
+## Claims and the v1 XRD API
 
-Correction (2026-11-26): the earlier version of this page placed `LegacyCluster` in the v2 column on the strength of a third-party blog. The primary sources say otherwise. The v2 XRD API enumerates only `Namespaced` and `Cluster` and rejects `claimNames` with a CEL rule, while the v1 XRD API defaults to `LegacyCluster` and only `LegacyCluster` XRs can offer claims. The v1 XRD API is deprecated but served and still the storage version in the v2.5 manifest. [[sources/research-gap-g3-crossplane-v2]]
+The v2 XRD API enumerates only `Namespaced` and `Cluster` scopes and rejects `claimNames` with a CEL rule, while the v1 XRD API defaults to `LegacyCluster`, and only `LegacyCluster` XRs can offer claims. The v1 XRD API is deprecated but still served and is still the storage version in the v2.5 manifest. `LegacyCluster` therefore belongs in the v1 column, not the v2 column. [[sources/research-gap-g3-crossplane-v2]]
 
-Further verified points: the v2.5 `composition/` docs directory has no claims page (v1.20 had `concepts/claims.md`), legacy cluster-scoped XRs are always deleted with the Background policy, claim-to-XR sync through server-side apply is a beta flag on by default (`--enable-ssa-claims`), and the v2.5.0 notes say claims "remain supported in Crossplane v2". A legacy cluster-scoped XR cannot compose namespaced resources. No date or plan to deprecate claims was found. The deletion-ordering row still follows the claim controller's delete policy for v1, and the legacy-XR Background rule above describes the XR itself. See [[findings/the-crossplane-xrd-docs-list-legacycluster-beside-v2-scopes-although-it-exists-only-on-the-v1-xrd-api]].
+Other points from the v2.5 sources: the v2.5 `composition/` docs directory has no claims page, where v1.20 had `concepts/claims.md`. Legacy cluster-scoped XRs are always deleted with the Background policy. Claim-to-XR sync through server-side apply is a beta flag that is on by default (`--enable-ssa-claims`). The v2.5.0 release notes say claims "remain supported in Crossplane v2". A legacy cluster-scoped XR cannot compose namespaced resources. The sources give no date or plan for removing claims. The deletion-ordering row still follows the claim controller's delete policy for v1, and the Background rule above describes the legacy XR itself. See [[findings/the-crossplane-xrd-docs-list-legacycluster-beside-v2-scopes-although-it-exists-only-on-the-v1-xrd-api]].
