@@ -842,7 +842,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[findings/handing-replicas-between-git-and-an-hpa-can-reset-the-count-or-leave-an-application-permanently-out-of-sync]] — two opposite HPA handoff failures (active)
 - [[findings/resources-are-orphaned-when-a-controller-misses-the-delete-or-the-finalizer-is-added-too-late]] — orphaning without forced removal (active)
 - [[findings/no-source-quantifies-how-often-forced-finalizer-removal-orphans-guarded-resources]] — no rate exists in the evidence (draft)
-- [[findings/no-named-organization-postmortem-was-found-for-a-gitops-revert-loop-a-gitops-outage-or-controller-retry-amplification]] — evidence caveat (draft)
+- [[findings/no-named-organization-postmortem-was-found-for-a-gitops-revert-loop-a-gitops-outage-or-controller-retry-amplification]] — evidence caveat: no named postmortem for an autoscaler revert loop or retry amplification, with Skyscanner as the named GitOps outage exception (active)
 - [[findings/a-status-patch-or-update-on-every-pass-keeps-a-controller-in-a-self-sustaining-reconcile-loop]] — unconditional status writes (active)
 - [[findings/volatile-text-in-a-condition-message-defeats-the-equality-check-and-causes-a-reconcile-storm]] — message text breaks the equality check (active)
 - [[findings/applying-one-object-twice-in-a-reconcile-with-owns-and-no-predicate-loops-on-its-own-resource-version]] — double apply loop (active)

@@ -941,3 +941,12 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - replaces: GitOps update text saying the Skyscanner outage remains known only from the k8s.af index, which the Skyscanner section contradicts.
 - replaces: Named-incident update account of the targeted pass reading only Jetstack, the Reddit secondary retelling and the kro/Config Connector/ACK/Cluster API "superseded" correction; keeps the finding that those trackers were read and no named postmortems exist.
 - replaces: Skyscanner, Reddit and Spotify update text ("no longer known only from", read dates, "superseded" sentences), now statements that each is documented by a primary source.
+
+## [2026-12-10] repair | Repair the GitOps revert-loop postmortem absence finding
+- todo: t-20261126-e86f
+- pages: findings/no-named-organization-postmortem-was-found-for-a-gitops-revert-loop-a-gitops-outage-or-controller-retry-amplification
+- rationale: Narrow the absence claim to the autoscaler revert loop and retry amplification, state Skyscanner's first-party post as the GitOps outage exception, delete the resolved Contradictions block, and set active (three sources cited). Slug kept; old title kept as an alias.
+- replaces: Title, H1 and Observation claim of no named postmortem for a GitOps-caused outage, narrowed with Skyscanner stated as the named exception.
+- replaces: The Contradictions block, resolved by the narrowed title and Observation.
+- replaces: Leads section statement that the Skyscanner primary page returned empty and is SECONDARY-ONLY; section renamed "Unread leads" and the Airbnb, archive-age and johal.in statements are unchanged.
+- replaces: "The 2026-11-26 operator dossier" and "it is recorded in" narration, and the heading "Update from the operator loop dossier" (now "Operator loop evidence"); "the earlier control-plane postmortems" is now "the control-plane postmortems".

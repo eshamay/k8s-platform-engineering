@@ -1,7 +1,7 @@
 ---
-title: No named-organization postmortem was found for a GitOps revert loop, a GitOps outage, or controller retry amplification
+title: No named-organization postmortem was found for a GitOps revert loop with an autoscaler or for controller retry amplification
 type: finding
-status: contradicted
+status: active
 created: 2026-11-26
 updated: 2026-11-26
 sources:
@@ -14,35 +14,30 @@ sources:
   - id: research-gap-g1-operator-loop-failures
     hash: baca2cdf965d
     ingested: 2026-11-26
-aliases: []
+aliases: ["No named-organization postmortem was found for a GitOps revert loop, a GitOps outage, or controller retry amplification"]
 tags: [evidence-gap, postmortem, gitops, k8s-af, skyscanner, airbnb]
 ---
 
-# No named-organization postmortem was found for a GitOps revert loop, a GitOps outage, or controller retry amplification
+# No named-organization postmortem was found for a GitOps revert loop with an autoscaler or for controller retry amplification
 
 ## Observation
 
-The dossier found real incidents but no named organization's primary postmortem for a GitOps revert loop with an autoscaler, a GitOps-caused outage, or Kubernetes controller retry amplification and stale caches. The incidents it did find are anonymous issue reports and one unnamed customer story. [[sources/research-gap-g1-gitops-drift-incidents]]
+The dossier found real incidents but no named organization's primary postmortem for a GitOps revert loop with an autoscaler, or for Kubernetes controller retry amplification and stale caches. The incidents it did find for those cases are anonymous issue reports and one unnamed customer story. [[sources/research-gap-g1-gitops-drift-incidents]]
 
-## Leads that stay unread
+A named, first-party postmortem does exist for a GitOps-caused outage. Skyscanner's 2021 post describes a template change that Argo CD reconciled into deleting 478 services in every region, see [[sources/skyscanner-namespace-deletion-postmortem]] and [[examples/skyscanner-s-2021-global-outage-an-incorrect-template-change-was-reconciled-by-argo-cd-into-deleting-478-services]].
 
-The k8s.af index lists a 2021 Skyscanner post as "involved: Gitops, templating, namespace deletion" with a global outage, but the primary Medium page returned empty and a mirror fetch was denied, so the mechanism is unverified and the entry is SECONDARY-ONLY. It lists Airbnb's KubeCon NA 2020 talk with "involved: MutatingAdmissionWebhook, CPU Limits, OOMKill, kube2iam, HPA", also unread and SECONDARY-ONLY. The archive is mostly 2017 to 2021 stories, with 2023 as the newest entry. A page at johal.in that claimed a 2026 postmortem scraped empty, and its claims are not recorded.
+## Unread leads
+
+The k8s.af index lists a 2021 Skyscanner post as "involved: Gitops, templating, namespace deletion" with a global outage, and the primary post was read in full from a Wayback Machine capture. It lists Airbnb's KubeCon NA 2020 talk with "involved: MutatingAdmissionWebhook, CPU Limits, OOMKill, kube2iam, HPA", which is unread and SECONDARY-ONLY. The archive is mostly 2017 to 2021 stories, with 2023 as the newest entry. A page at johal.in that claimed a 2026 postmortem scraped empty, and its claims are not recorded.
 
 ## Caveats
 
-The web search tool returned empty results for most queries, so this absence is weak evidence. The evidence that does exist is listed in [[sources/research-gap-g1-gitops-drift-incidents]], and the earlier control-plane postmortems are in [[findings/no-primary-postmortem-was-found-for-a-crd-deletion-cascade-or-an-etcd-quota-alarm]].
+The web search tool returned empty results for most queries, so this absence is weak evidence. The evidence that does exist is listed in [[sources/research-gap-g1-gitops-drift-incidents]], and the control-plane postmortems are in [[findings/no-primary-postmortem-was-found-for-a-crd-deletion-cascade-or-an-etcd-quota-alarm]].
 
 ## Related
 
 [[findings/retry-storms-and-unbounded-retries]], [[concepts/pitfalls-and-case-studies]], [[findings/the-pitfalls-dossier-rests-on-index-summaries-an-older-crossplane-version-and-few-primary-incident-reports]], [[examples/the-argo-cd-users-file-lists-452-self-reported-adopters]]
 
-## Update from the operator loop dossier
+## Operator loop evidence
 
-The 2026-11-26 operator dossier also found no named-organization postmortem of controller retry amplification or stale caches. It did find issue-level cases that touch the same ground, namely [[examples/longhorn-issue-14121-a-backup-target-outage-grew-longhorn-manager-memory-about-25-fold]] for retries and [[examples/kubernetes-issue-115658-a-client-go-relist-could-drop-the-delete-event-for-a-short-lived-object]] for a lost event, and it is recorded in [[findings/no-formal-organization-authored-postmortem-of-an-operator-failure-was-found]]. Source: [[sources/research-gap-g1-operator-loop-failures]].
-
-## Contradictions
-
-> [!WARNING]
-> The claim above that no named organization's primary postmortem exists for a GitOps-caused outage is no longer true for Skyscanner.
-
-The Observation and the Leads sections say the Skyscanner 2021 post was unread and SECONDARY-ONLY. On 2026-11-26 the primary post was read in full from a Wayback Machine capture. It is a named-organization, first-party account of a GitOps-caused global outage: a template change was reconciled by Argo CD into deleting 478 services in every region. See [[sources/skyscanner-namespace-deletion-postmortem]] and [[examples/skyscanner-s-2021-global-outage-an-incorrect-template-change-was-reconciled-by-argo-cd-into-deleting-478-services]]. The negative claim still holds for a GitOps revert loop with an autoscaler and for controller retry amplification, and for Airbnb's unread talk. Suggested resolution: narrow the page title and Observation to those remaining cases.
+The operator loop dossier also found no named-organization postmortem of controller retry amplification or stale caches. It did find issue-level cases that touch the same ground, namely [[examples/longhorn-issue-14121-a-backup-target-outage-grew-longhorn-manager-memory-about-25-fold]] for retries and [[examples/kubernetes-issue-115658-a-client-go-relist-could-drop-the-delete-event-for-a-short-lived-object]] for a lost event, and the absence is recorded in [[findings/no-formal-organization-authored-postmortem-of-an-operator-failure-was-found]]. Source: [[sources/research-gap-g1-operator-loop-failures]].

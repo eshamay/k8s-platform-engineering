@@ -30,7 +30,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 
 - [#narrow-or-archive-the-single-blog-radius-finding](#narrow-or-archive-the-single-blog-radius-finding--status-open) — open
 - [#promote-or-corroborate-the-kro-radar-rating-finding-and-add-the-eks-and-bex-co-details](#promote-or-corroborate-the-kro-radar-rating-finding-and-add-the-eks-and-bexco-details--status-open) — open
-- [#repair-the-gitops-revert-loop-postmortem-absence-finding](#repair-the-gitops-revert-loop-postmortem-absence-finding--status-open) — open
 - [#remove-self-referential-phrasing-from-the-skyscanner-outage-example](#remove-self-referential-phrasing-from-the-skyscanner-outage-example--status-open) — open
 - [#describe-the-reddit-outage-example-without-reference-to-a-superseded-index-page](#describe-the-reddit-outage-example-without-reference-to-a-superseded-index-page--status-open) — open
 - [#decide-whether-to-restore-the-flux-five-minute-origin-speculation-in-part-2](#decide-whether-to-restore-the-flux-five-minute-origin-speculation-in-part-2--status-open) — open
@@ -180,14 +179,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **Acceptance:** The page cites the EKS and bex.co details it supports, or the output cites the entity pages directly.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: partly done. The EKS managed-kro and bex.co build-versus-compose details were added to [[findings/one-blog-reports-that-the-cncf-and-slashdata-q1-2026-radar-rated-kro-adopt-from-a-survey-of-more-than-400-developers]] with links to [[entities/kro/kro-releases-and-adoption]] and the bex.co example. Left open: the radar finding still has one source, so corroborating the radar rating needs the radar itself or an independent report of it.
-
-## Repair the GitOps revert-loop postmortem absence finding — status: open
-
-- **Id:** t-20261126-e86f
-- **What:** Repair [[findings/no-named-organization-postmortem-was-found-for-a-gitops-revert-loop-a-gitops-outage-or-controller-retry-amplification]]. The page is marked contradicted and its text carries process wording such as now holds and still found.
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-5-platform-architecture-principles-and-operating-at-scale]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** The page states the absence evidence with dates, and its status matches the evidence.
-- **Drafted by:** agent on 2026-11-26
 
 ## Remove self-referential phrasing from the Skyscanner outage example — status: open
 
@@ -790,6 +781,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The page is updated to match the primary-source pages, or marked superseded with a successor.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. [[findings/the-pitfalls-dossier-rests-on-index-summaries-an-older-crossplane-version-and-few-primary-incident-reports]] now says the Skyscanner, Reddit, Spotify and Jetstack cases (and the OpenAI and Neon outages) are covered by primary-source pages and that only Monzo and Airbnb remain index-only; the update sections became topical sections and the title was retitled with the old title kept as an alias.
+- **Done by:** agent on 2026-12-10
+
+## Repair the GitOps revert-loop postmortem absence finding — status: done (2026-12-10)
+
+- **Id:** t-20261126-e86f
+- **What:** Repair [[findings/no-named-organization-postmortem-was-found-for-a-gitops-revert-loop-a-gitops-outage-or-controller-retry-amplification]]. The page is marked contradicted and its text carries process wording such as now holds and still found.
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-5-platform-architecture-principles-and-operating-at-scale]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** The page states the absence evidence with dates, and its status matches the evidence.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. [[findings/no-named-organization-postmortem-was-found-for-a-gitops-revert-loop-a-gitops-outage-or-controller-retry-amplification]] is narrowed to the GitOps revert loop with an autoscaler and controller retry amplification, names Skyscanner's 2021 post as the first-party GitOps outage postmortem, drops the Contradictions block and process wording, and is set to active.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped
