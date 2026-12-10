@@ -32,7 +32,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#narrow-or-archive-the-single-blog-radius-finding](#narrow-or-archive-the-single-blog-radius-finding--status-open) — open
 - [#promote-or-corroborate-the-kro-radar-rating-finding-and-add-the-eks-and-bex-co-details](#promote-or-corroborate-the-kro-radar-rating-finding-and-add-the-eks-and-bexco-details--status-open) — open
 - [#update-or-supersede-the-scale-dossier-finding-that-tells-readers-to-recheck-digest-figures](#update-or-supersede-the-scale-dossier-finding-that-tells-readers-to-recheck-digest-figures--status-open) — open
-- [#remove-process-wording-from-the-research-landscape-page](#remove-process-wording-from-the-research-landscape-page--status-open) — open
 - [#repair-the-gitops-revert-loop-postmortem-absence-finding](#repair-the-gitops-revert-loop-postmortem-absence-finding--status-open) — open
 - [#remove-self-referential-phrasing-from-the-skyscanner-outage-example](#remove-self-referential-phrasing-from-the-skyscanner-outage-example--status-open) — open
 - [#describe-the-reddit-outage-example-without-reference-to-a-superseded-index-page](#describe-the-reddit-outage-example-without-reference-to-a-superseded-index-page--status-open) — open
@@ -198,14 +197,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **What:** Repair [[findings/the-scale-dossier-relies-on-model-digests-for-most-numbers-so-limits-need-rechecking]]. The page tells readers to distrust figures that the recheck dossier says were compared with raw text and matched. It is stale and self-contradictory.
 - **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-4-platform-abstractions]] against the wiki, and the outputs draw on these pages.
 - **Acceptance:** The page is updated to the recheck result or marked superseded.
-- **Drafted by:** agent on 2026-11-26
-
-## Remove process wording from the research landscape page — status: open
-
-- **Id:** t-20261126-343d
-- **What:** Repair [[sources/research-landscape]]. The page has many process-language phrases (the wiki found, the wiki's evidence, source URLs recorded in those summaries, and a 180-day staleness window described as the wiki's own).
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-4-platform-abstractions]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** The page states the landscape facts without process wording.
 - **Drafted by:** agent on 2026-11-26
 
 ## Repair the GitOps revert-loop postmortem absence finding — status: open
@@ -787,6 +778,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** Both pages state facts without process or revision wording.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. [[concepts/universal-control-plane]] and [[findings/evidence-and-fact-check-pass-gap-dispositions]] state their facts without dossier-narration, pass, refresh or sequence-number wording, and the dispositions page no longer says the Skyscanner, Reddit and Spotify primaries were unreadable.
+- **Done by:** agent on 2026-12-10
+
+## Remove process wording from the research landscape page — status: done (2026-12-10)
+
+- **Id:** t-20261126-343d
+- **What:** Repair [[sources/research-landscape]]. The page has many process-language phrases (the wiki found, the wiki's evidence, source URLs recorded in those summaries, and a 180-day staleness window described as the wiki's own).
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-4-platform-abstractions]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** The page states the landscape facts without process wording.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. [[sources/research-landscape]] states the landscape facts without wiki self-reference; the process phrases the todo listed were already absent, and the remaining wiki-referring phrases were reworded.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped

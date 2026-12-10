@@ -911,3 +911,12 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - replaces: "What the pass changed" section, renamed "What the dispositions settle", with the group 1 paragraph updated to name the Skyscanner, Reddit and Spotify primaries the table already records.
 - replaces: "The Skyscanner, Reddit and Spotify primaries were unreadable" sentence, dropped because the table records them as read.
 - replaces: "Refresh on 2026-11-26" section, renamed "Primary incident reports", as a statement of the current dispositions without seq numbers.
+
+## [2026-12-10] repair | Remove process wording from the research landscape page
+- todo: t-20261126-343d
+- pages: sources/research-landscape
+- rationale: Remove the remaining wiki self-references and the "drafted as gaps" process phrase; no new claims.
+- replaces: "The wiki generalizes that advice in" now names the linked concept page as the subject.
+- replaces: "The wiki's own Flux pages cover it from other dossiers" now "Other sources cover it".
+- replaces: "They are drafted as gaps in" now "They are tracked in".
+- replaces: "Other dossiers in this wiki cover kro and API machinery" now "Other source pages cover kro and API machinery".

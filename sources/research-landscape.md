@@ -24,7 +24,7 @@ tags: [landscape, argo-cd, flux, crossplane, config-connector, ack, cluster-api,
 
 The dossier maps the Kubernetes platform-tooling landscape into three layers that are easy to conflate. Delivery tools (Argo CD and Flux) move desired state from Git, OCI, or Helm into a cluster and keep it there. Provisioning controllers (Config Connector, ACK, Azure Service Operator v2, Crossplane, tofu-controller, Terraform Operator, and Cluster API) turn custom resources into calls against a cloud or infrastructure API. Platform and portal tools (Backstage, Port, Kratix, and Cozystack) define the user-facing surface, whether that is a catalog, an orchestration framework behind a portal, or a whole packaged PaaS.
 
-The sources mostly agree on the layering and differ on where one tool ends and another begins. The dossier's own advice for tutorial writers is that delivery tools move manifests, provisioning controllers reconcile external resources, and platform frameworks define the user-facing API, and that most production stacks combine one tool from each layer. The wiki generalizes that advice in [[concepts/tooling-landscape]].
+The sources mostly agree on the layering and differ on where one tool ends and another begins. The dossier's own advice for tutorial writers is that delivery tools move manifests, provisioning controllers reconcile external resources, and platform frameworks define the user-facing API, and that most production stacks combine one tool from each layer. [[concepts/tooling-landscape]] generalizes that advice.
 
 Evidence is mostly official documentation, one self-reported adopters registry, one single-author practitioner blog, and three vendor sources. The dossier found no independent benchmarks for the footprint or portal claims.
 
@@ -59,7 +59,7 @@ Evidence is mostly official documentation, one self-reported adopters registry, 
 ### Use-case and pitfall synthesis
 
 - The dossier's typical splits are Argo CD or Flux delivering Config Connector resources from Git for Google Cloud shops, ACK per service for AWS-only teams, ASO v2 with workload identity for Azure-only teams, Cluster API for fleets, tofu-controller or Terraform Operator for large Terraform estates, and Kratix for multi-cluster segmentation including PCI clusters. See [[examples/google-cloud-shops-deliver-config-connector-resources-from-git-while-the-controller-s-own-identity-makes-the-cloud-calls]] and [[examples/teams-with-large-terraform-estates-run-terraform-inside-the-cluster-with-tofu-controller-or-terraform-operator]].
-- Flux handles ordering through `dependsOn` between Kustomizations, but the dossier says that detail comes from general knowledge and not from a fetched source. The wiki's own Flux pages cover it from other dossiers. See [[examples/flux-dependson-and-health-checks-gate-rollout]].
+- Flux handles ordering through `dependsOn` between Kustomizations, but the dossier says that detail comes from general knowledge and not from a fetched source. Other sources cover it. See [[examples/flux-dependson-and-health-checks-gate-rollout]].
 - ASO generates CRDs from ARM schemas to keep up with Azure, while ACK splits controllers per service so install scope stays small but each service has its own release cadence.
 
 ## Cross-source synthesis
@@ -69,5 +69,5 @@ The three-layer view in [[concepts/tooling-landscape]] is the main product of th
 ## Discrepancies and open questions
 
 - The Akuity, Port, and Syntasso sources are positioned by vendor interest, so the Argo CD footprint claim and the "portal is not enough" claim have no independent counterweight. See [[findings/landscape-comparisons-of-argo-cd-flux-port-and-kratix-come-from-vendors-with-no-independent-benchmarks]].
-- The dossier's own open questions are Config Connector namespaced versus cluster mode and deletion policy behavior, Kratix Destination and GitStateStore mechanics, the maintenance state of Terraform Operator and tofu-controller after Weaveworks' wind-down, and a direct Config Connector versus Crossplane comparison. They are drafted as gaps in [[open-knowledge-gaps]].
-- The dossier did not cover kro, Kubernetes API machinery docs, KEPs, postmortems, or conference talks. Other dossiers in this wiki cover kro and API machinery.
+- The dossier's own open questions are Config Connector namespaced versus cluster mode and deletion policy behavior, Kratix Destination and GitStateStore mechanics, the maintenance state of Terraform Operator and tofu-controller after Weaveworks' wind-down, and a direct Config Connector versus Crossplane comparison. They are tracked in [[open-knowledge-gaps]].
+- The dossier did not cover kro, Kubernetes API machinery docs, KEPs, postmortems, or conference talks. Other source pages cover kro and API machinery.
