@@ -672,3 +672,9 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - replaces: "did not test ... not read in this pass" text and the "What it does not settle" heading, answered by the m4 dossier; now "Ordering relative to the dry-run". The line that the dossier read only the changelog and main.go is dropped as research-process wording.
 - replaces: "Update from the Flux and Kubernetes recheck" section; its facts are in Observation and the ordering section.
 - replaces: "Update from the m4 dossier" section; its facts are in the ordering section.
+
+## [2026-12-10] repair | Remove verification wording from the HelmChart shard label finding
+- todo: t-20261126-5f8e
+- pages: findings/a-flux-helmchart-generated-from-a-helmrelease-takes-its-shard-label-from-spec-chart-metadata-labels
+- rationale: The page had no literal "now verified" phrase; the one piece of verification wording ("is not verified") now states what the docs leave undocumented.
+- replaces: "so the exact error a user would see is not verified", replaced by a plain statement that the docs do not describe the symptom.

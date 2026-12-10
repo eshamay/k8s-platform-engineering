@@ -22,7 +22,7 @@ URL: https://github.com/fluxcd/website/blob/main/content/en/flux/installation/co
 
 ## What happens when the label is missing
 
-The main controllers are told to ignore any keyed object with `--watch-label-selector=!sharding.fluxcd.io/key`. If a HelmRelease carries the shard key but its chart does not, the chart is handled by a different controller than the one that needs its artifact. The docs do not spell out the failure symptom, so the exact error a user would see is not verified.
+The main controllers are told to ignore any keyed object with `--watch-label-selector=!sharding.fluxcd.io/key`. If a HelmRelease carries the shard key but its chart does not, the chart is handled by a different controller than the one that needs its artifact. The docs do not describe the failure symptom, so the error a user would see is not documented.
 
 ## Related
 

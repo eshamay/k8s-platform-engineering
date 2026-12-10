@@ -63,7 +63,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#remove-history-wording-from-the-force-conflicts-strip-or-adopt-decision](#remove-history-wording-from-the-force-conflicts-strip-or-adopt-decision--status-open) — open
 - [#describe-evidence-and-not-research-passes-in-the-o3-pass-flux-postmortem-finding](#describe-evidence-and-not-research-passes-in-the-o3-pass-flux-postmortem-finding--status-open) — open
 - [#remove-self-referential-phrasing-from-the-skyscanner-outage-example](#remove-self-referential-phrasing-from-the-skyscanner-outage-example--status-open) — open
-- [#remove-verification-wording-from-the-helmchart-shard-label-finding](#remove-verification-wording-from-the-helmchart-shard-label-finding--status-open) — open
 - [#remove-pass-wording-from-the-flux-image-automation-kinds-finding](#remove-pass-wording-from-the-flux-image-automation-kinds-finding--status-open) — open
 - [#remove-accumulation-wording-from-the-flux-composite-tracking-finding](#remove-accumulation-wording-from-the-flux-composite-tracking-finding--status-open) — open
 - [#describe-the-reddit-outage-example-without-reference-to-a-superseded-index-page](#describe-the-reddit-outage-example-without-reference-to-a-superseded-index-page--status-open) — open
@@ -480,14 +479,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **Acceptance:** The page states the incident facts and sources without self-reference.
 - **Drafted by:** agent on 2026-11-26
 
-## Remove verification wording from the HelmChart shard label finding — status: open
-
-- **Id:** t-20261126-5f8e
-- **What:** Repair [[findings/a-flux-helmchart-generated-from-a-helmrelease-takes-its-shard-label-from-spec-chart-metadata-labels]]. The page uses now verified language.
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/products/flux-ramp-up]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** The page states the label behavior and its source.
-- **Drafted by:** agent on 2026-11-26
-
 ## Remove pass wording from the Flux image automation kinds finding — status: open
 
 - **Id:** t-20261126-53d7
@@ -763,6 +754,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** The page states the flag history without verification wording.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. Rewrote [[findings/helm-controller-has-had-a-repeatable-override-manager-flag-since-v1-5-0-and-it-is-unrelated-to-helm-v4-server-side-apply]] so the flag history, the Helm v4 relation and the before-dry-run ordering are stated directly, and removed the two Update sections and the verification wording. The tag `verified` in its frontmatter is left for the orchestrator to decide.
+- **Done by:** agent on 2026-12-10
+
+## Remove verification wording from the HelmChart shard label finding — status: done (2026-12-10)
+
+- **Id:** t-20261126-5f8e
+- **What:** Repair [[findings/a-flux-helmchart-generated-from-a-helmrelease-takes-its-shard-label-from-spec-chart-metadata-labels]]. The page uses now verified language.
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/products/flux-ramp-up]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** The page states the label behavior and its source.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. The page had no literal "now verified" phrase. Replaced its one piece of verification wording ("is not verified") in [[findings/a-flux-helmchart-generated-from-a-helmrelease-takes-its-shard-label-from-spec-chart-metadata-labels]] with a statement of what the sharding page leaves undocumented; the label behavior and its source were already stated.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped
