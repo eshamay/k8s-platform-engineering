@@ -3,7 +3,7 @@ title: Other-tool coverage pass gap dispositions
 type: overview
 status: active
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-10
 frozen: 2026-12-07
 sources:
   - id: research-gap-o1-argocd-flux-gitops
@@ -33,6 +33,9 @@ sources:
   - id: research-gap-o9-cadence-and-staleness
     hash: eb353fed45cd
     ingested: 2026-11-26
+  - id: flux-ocirepository-docs
+    hash: c82ad7bd43e8
+    ingested: 2026-12-10
 aliases: []
 tags: [triage, gap-dispositions, other-tool-coverage-pass, research-dossier]
 ---
@@ -53,7 +56,7 @@ Counts: 11 resolved-candidate, 19 partial, 5 still-open, 0 needs-different-sourc
 | Argo CD versus Flux head-to-head behavior | o1-argocd-flux-gitops | partial | [[sources/research-gap-o1-argocd-flux-gitops]]; [[comparisons/flux-versus-argo-cd-drift-and-prune-defaults]]; [[findings/no-neutral-benchmark-or-cncf-comparison-of-argo-cd-and-flux-was-found-so-the-comparison-rests-on-each-project-s-own-documentation]] | Documented prune, self-heal and drift defaults are now side by side from primary docs, but no neutral benchmark or CNCF comparison was found and AppProject multi-tenancy, notification-controller and UI or CLI docs were not read. |
 | Argo CD multi-cluster hub-and-spoke and ApplicationSets | o1-argocd-flux-gitops | partial | [[findings/argo-cd-reaches-into-registered-clusters-from-a-hub-and-the-argocd-agent-pull-model-is-a-labs-project-of-unverified-maturity]]; [[findings/applicationset-generators-have-documented-limits-matrix-takes-two-children-nesting-is-once-and-pull-request-polling-defaults-to-30-minutes]]; [[findings/applicationset-rollingsync-is-beta-forces-autosync-off-and-watches-only-application-health]] | The mechanics and documented generator limits are settled, while any quantified scale limit, argocd-agent maturity and adopter write-ups remain unfound. |
 | Secret management in GitOps agents | o1-argocd-flux-gitops | partial | [[findings/argo-cd-recommends-destination-cluster-secret-operators-and-warns-that-generation-plugins-cache-plaintext-manifests-in-redis]]; [[findings/flux-kustomize-controller-decrypts-only-sops-and-requires-metadata-kind-and-apiversion-to-stay-in-plaintext]]; [[decisions/supply-gitops-secrets-from-a-destination-cluster-operator-a-generation-plugin-or-controller-side-sops]] | Both projects' documented positions are read, but failure modes for either approach were not collected and the Argo CD page's silence on SOPS and ksops is unverified as a position. |
-| Git versus OCI as the canonical GitOps source | o1-argocd-flux-gitops | partial | [[findings/flux-verifies-cosign-and-notation-signatures-on-oci-artifacts-while-the-argo-cd-pages-read-document-no-oci-signature-verification]]; [[decisions/git-versus-oci-as-the-canonical-source]] | Signature verification is settled on the Flux side and absent from the Argo CD pages read, but no independent evidence that signed OCI beats Git and no registry rate limits were found. |
+| Git versus OCI as the canonical GitOps source | o1-argocd-flux-gitops | partial | [[findings/flux-verifies-cosign-and-notation-signatures-on-oci-artifacts-while-the-argo-cd-pages-read-document-no-oci-signature-verification]]; [[findings/ocirepository-signature-verification-reruns-on-a-key-or-policy-change-but-not-on-a-rotation-of-the-public-sigstore-trust-roots]]; [[decisions/git-versus-oci-as-the-canonical-source]]; [[sources/flux-ocirepository-docs]] | Signature verification is settled on the Flux side, now from the full OCIRepository spec, and absent from the Argo CD pages read, but no independent evidence that signed OCI beats Git and no registry rate limits were found. |
 | Adoption, observe-only, and ignore-differences controls | o1-argocd-flux-gitops | resolved-candidate | [[findings/argo-cd-ignoredifferences-only-affects-the-diff-unless-respectignoredifferences-is-set-and-then-only-for-resources-that-already-exist]]; [[findings/a-flux-ignore-rule-without-a-target-selector-matches-every-object-the-kustomization-manages]]; [[comparisons/exemption-and-ignore-controls-across-tools]] | Both tools' ignore and exemption controls are documented from primary pages, and the no-observe-only-mode result is a negative finding from the pages read, so the user should accept it knowingly. |
 | Flux source-controller internals and artifact serving under leader election | o2-flux-internals | partial | [[findings/flux-source-controller-starts-its-artifact-server-only-after-winning-leader-election-and-standbys-fail-readiness]]; [[findings/the-stock-flux-source-controller-keeps-artifacts-in-an-emptydir-with-one-minute-retention-so-a-restart-rebuilds-them]] | Serving, readiness and storage defaults are read from source, but lease durations, dependent-controller behavior during a restart and any supported persistent configuration were not found. |
 | Flux sharding in production and the HelmChart labeling rule | o2-flux-internals | partial | [[findings/a-flux-helmchart-generated-from-a-helmrelease-takes-its-shard-label-from-spec-chart-metadata-labels]]; [[examples/cozystack-s-flux-shard-operator-creates-helm-controller-shards-at-about-100-helmreleases-per-shard]] | The labeling rule is verified, but production evidence is a design target in one README with no measured outcome and the docs do not state the failure symptom of a label mismatch. |
@@ -124,7 +127,7 @@ Save the page or a transcript into `raw/` and re-run ingest for the cluster list
 
 | Cluster | URL | Reason |
 |---|---|---|
-| o1-argocd-flux-gitops | https://github.com/fluxcd/website/blob/main/content/en/flux/components/source/ocirepositories.md | 404; docs live in controller repos (read there instead) |
+| o1-argocd-flux-gitops | https://github.com/fluxcd/website/blob/main/content/en/flux/components/source/ocirepositories.md | 404; docs live in controller repos. Fetched and ingested from fluxcd/source-controller `docs/spec/v1/ocirepositories.md`, see [[sources/flux-ocirepository-docs]] |
 | o1-argocd-flux-gitops | https://github.com/fluxcd/flux2 (CHANGELOG.md, docs/adopters.md, ADOPTERS.md) | 404 at those paths |
 | o1-argocd-flux-gitops | https://github.com/argoproj/argo-cd/blob/main/docs/user-guide/resource_hooks.md and docs/operator-manual/applicationset.md | 404 |
 | o1-argocd-flux-gitops | web_search query: Flux vs Argo CD comparison CNCF case study migrated adopter | web_search returned zero results |

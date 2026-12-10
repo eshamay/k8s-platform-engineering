@@ -3,7 +3,7 @@ title: Flux
 type: entity
 status: active
 created: 2026-11-25
-updated: 2026-11-26
+updated: 2026-12-10
 sources:
   - id: krm-platform-vocabulary
     hash: 731a6941f9db
@@ -11,6 +11,9 @@ sources:
   - id: research-universal-control-plane
     hash: 037575049a4c
     ingested: 2026-11-25
+  - id: flux-ocirepository-docs
+    hash: c82ad7bd43e8
+    ingested: 2026-12-10
 aliases: [Flux CD, FluxCD]
 tags: [tool, gitops]
 ---
@@ -24,6 +27,7 @@ A GitOps tool that runs in-cluster and pulls KRM manifests from Git, then applie
 Flux is a set of single-purpose controllers (source, kustomize, helm, notification, and image automation) that communicate through CRDs. In the documentation's words, "The APIs comprise Kubernetes custom resources, which can be created and updated by a cluster user, or by other automation tooling." The Kustomization API provides `dependsOn` (apply after dependencies are Ready), `prune` (delete objects removed from Git), `healthChecks` and `wait` (readiness gating), and `force` (recreate on immutable-field change, risky for StatefulSets). Drift is corrected on an interval through server-side apply dry runs, and CRDs and their controllers must be reconciled before the custom resources that use them. [[sources/research-universal-control-plane]]
 
 See [[findings/destructive-deletion-of-external-resources]], [[findings/immutable-fields-and-drift-collisions]], [[comparisons/ordering-models-flux-argo-cd-kro-crossplane]], and [[entities/argo-cd]].
+Sources are not limited to Git. The source controller also has an OCIRepository kind that pulls an OCI artifact, optionally verifies its Cosign or Notation signature, and stores it as an Artifact in the same way as a Git source. See [[entities/flux/flux-architecture-and-scale]] and [[entities/flux/flux-adoption]]. [[sources/flux-ocirepository-docs]]
 
 ## Facets
 

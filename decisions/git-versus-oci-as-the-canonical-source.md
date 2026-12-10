@@ -3,7 +3,7 @@ title: Git versus OCI as the canonical source
 type: decision
 status: active
 created: 2026-11-25
-updated: 2026-11-26
+updated: 2026-12-10
 sources:
   - id: research-gitops-pull-based-delivery
     hash: 335ba8f50b2b
@@ -14,6 +14,9 @@ sources:
   - id: research-gap-o1-argocd-flux-gitops
     hash: 3a5f956bbd5a
     ingested: 2026-11-26
+  - id: flux-ocirepository-docs
+    hash: c82ad7bd43e8
+    ingested: 2026-12-10
 aliases: []
 tags: [gitops, oci, git, supply-chain]
 ---
@@ -47,3 +50,4 @@ Morgan Stanley moved the source of truth from a self-hosted Git provider to S3 b
 ## Evidence from primary documentation (o1 dossier)
 
 Flux OCIRepository reconciles on digest change and verifies Cosign and Notation signatures, with keyless identity matching and a pinnable trust root. Argo CD documents `oci://` Application sources and an OCI ApplicationSet generator, and its source-integrity page covers Git GPG only, with no OCI signature verification found in the pages read. Flux's own cheatsheet frames OCI as useful when Git does not hold the final manifests. No independent security review or measured benefit of signed OCI over Git was found, and no registry rate limits were documented in the pages read. This page presents options and evidence and makes no recommendation. See [[findings/flux-verifies-cosign-and-notation-signatures-on-oci-artifacts-while-the-argo-cd-pages-read-document-no-oci-signature-verification]] and [[sources/research-gap-o1-argocd-flux-gitops]].
+The OCIRepository spec read at a pinned source-controller commit adds three points to the Flux side. First, change detection is by resolved digest, so a re-pushed mutable tag is followed and only `.spec.ref.digest` pins the content, see [[findings/an-ocirepository-follows-a-mutable-tag-by-resolved-digest-and-only-a-digest-reference-pins-the-artifact]]. Second, signature verification reruns when keys or the trust policy change, but not on a rotation of the public Sigstore trust anchors unless the trust root is pinned, and keyless verification does not work through an object-level proxy, see [[findings/ocirepository-signature-verification-reruns-on-a-key-or-policy-change-but-not-on-a-rotation-of-the-public-sigstore-trust-roots]]. Third, the cluster authenticates to the registry with a pull Secret, a ServiceAccount token, or cloud workload identity, so the credentials the cluster holds move from a Git host to a registry rather than disappearing. The Argo CD OCI page, by contrast, expects an image with a single layer, while OCIRepository selects a layer by media type and otherwise takes the first. The spec says nothing about registry rate limits or about measured benefits over Git. [[sources/flux-ocirepository-docs]]

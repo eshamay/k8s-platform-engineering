@@ -420,3 +420,13 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 - fact conflicts: none
 - gaps drafted: finalizer-based deletion of in-cluster dependents versus owner references
 - rationale: secondary vendor blog that corroborates the primary-source controller pattern; no new concept, finding or comparison page because the primary sources already cover its claims. Todo t-20261126-e191 row for the OneUptime post resolved in the dispositions table.
+
+## [2026-12-10] ingest | Flux source-controller docs: OCIRepository v1 API
+- source: Flux source-controller OCIRepository v1 spec, https://github.com/fluxcd/source-controller/blob/main/docs/spec/v1/ocirepositories.md at 3d5214d0b48a
+- raw: raw/flux-ocirepository-docs (sha256: c82ad7bd43e8)
+- pages touched: entities/flux, entities/flux/flux-adoption, entities/flux/flux-architecture-and-scale, findings/flux-verifies-cosign-and-notation-signatures-on-oci-artifacts-while-the-argo-cd-pages-read-document-no-oci-signature-verification, decisions/git-versus-oci-as-the-canonical-source, examples/flux-d2-gitless-gitops-fleet-with-signed-oci-artifacts, findings/mutable-remote-references-change-what-a-commit-renders, findings/other-tool-coverage-pass-gap-dispositions
+- new pages: sources/flux-ocirepository-docs, findings/an-ocirepository-follows-a-mutable-tag-by-resolved-digest-and-only-a-digest-reference-pins-the-artifact, findings/ocirepository-signature-verification-reruns-on-a-key-or-policy-change-but-not-on-a-rotation-of-the-public-sigstore-trust-roots
+- contradictions raised: none
+- fact conflicts: none
+- gaps drafted: none (evidence noted on g-20261125-e797)
+- rationale: todo t-20261126-51e6, the spec moved from fluxcd/website to the source-controller repository; the full text replaces earlier fragment quotes. The page does not say how Kustomization or HelmRelease consume the Artifact.

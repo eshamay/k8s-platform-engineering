@@ -192,6 +192,7 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[sources/config-connector-managing-deleting-resources]] — Config Connector docs: Managing and deleting resources; acquisition by name or ID, resourceID restrictions, abandon annotation (draft)
 - [[sources/crossplane-runtime-issue-1150]] — crossplane-runtime issue 1150 full thread: Connect() before the deleted check, refused usage create in a terminating namespace, 1113 interaction (draft)
 - [[sources/oneuptime-finalizers-custom-controllers]] — vendor how-to blog on the finalizer controller pattern, secondary source (2026) (draft)
+- [[sources/flux-ocirepository-docs]] — Source: Flux source-controller OCIRepository v1 spec; digest polling, ref, layer selection, auth, Cosign and Notation verification (draft)
 
 ## Examples
 
@@ -1016,6 +1017,8 @@ Categorized catalog of every page in the wiki. Updated on every ingest.
 - [[findings/config-connector-has-three-installation-types-and-they-differ-in-who-picks-the-version-whether-custom-workloads-can-share-the-cluster-and-which-clusters-qualify]] — manual, Config Controller, and add-on compared on version control, workload limits, and cluster type (draft)
 - [[findings/config-connector-identity-uses-workload-identity-federation-on-gke-and-an-imported-service-account-key-elsewhere]] — GKE identity through Workload Identity Federation, other clusters through an imported key (draft)
 - [[findings/config-connector-acquires-by-name-or-id-only-service-generated-id-kinds-need-resourceid-and-three-kinds-cannot-be-acquired]] — Config Connector acquisition limits: 33 kinds need resourceID, 3 kinds cannot be acquired (draft)
+- [[findings/an-ocirepository-follows-a-mutable-tag-by-resolved-digest-and-only-a-digest-reference-pins-the-artifact]] — OCIRepository change detection by digest and tag pinning (draft)
+- [[findings/ocirepository-signature-verification-reruns-on-a-key-or-policy-change-but-not-on-a-rotation-of-the-public-sigstore-trust-roots]] — verification triggers, trust root pinning, proxy limit (draft)
 
 ## Methodologies
 

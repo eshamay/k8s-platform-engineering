@@ -3,7 +3,7 @@ title: "Flux: Architecture and scale"
 type: entity
 status: active
 created: 2026-11-25
-updated: 2026-11-26
+updated: 2026-12-10
 facet_of: "[[entities/flux]]"
 sources:
   - id: research-gitops-pull-based-delivery
@@ -27,6 +27,9 @@ sources:
   - id: research-gap-o2-flux-internals
     hash: 866650ffd3aa
     ingested: 2026-11-26
+  - id: flux-ocirepository-docs
+    hash: c82ad7bd43e8
+    ingested: 2026-12-10
 ---
 
 # Flux: Architecture and scale
@@ -65,3 +68,6 @@ The source-, kustomize- and helm-controller each build their own manager and nar
 Source-controller stores artifacts under `/data` and serves them from an in-process HTTP file server on `:9090`. It starts that server only after winning leader election, and standby replicas fail the `leader-election` readiness check, so extra replicas add failover and no capacity. The stock manifest runs one replica with a Recreate strategy and emptyDir volumes, with a one-minute artifact retention TTL. See [[findings/flux-source-controller-starts-its-artifact-server-only-after-winning-leader-election-and-standbys-fail-readiness]] and [[findings/the-stock-flux-source-controller-keeps-artifacts-in-an-emptydir-with-one-minute-retention-so-a-restart-rebuilds-them]].
 
 For sharding, a HelmChart generated from a HelmRelease takes its shard label from `.spec.chart.metadata.labels`, notification-controller and source-watcher do not support sharding, and Cozystack automates helm-controller shards at about 100 HelmReleases each. See [[findings/a-flux-helmchart-generated-from-a-helmrelease-takes-its-shard-label-from-spec-chart-metadata-labels]], [[findings/flux-notification-controller-and-source-watcher-do-not-support-sharding-and-the-documented-recipe-leaves-image-automation-unsharded]], and [[examples/cozystack-s-flux-shard-operator-creates-helm-controller-shards-at-about-100-helmreleases-per-shard]]. The image automation kinds are `image.toolkit.fluxcd.io/v1`, see [[findings/flux-image-automation-kinds-are-image-toolkit-fluxcd-io-v1-with-older-versions-still-in-the-api-directory]] and [[decisions/gate-flux-image-automation-with-semver-ranges-a-separate-push-branch-or-staging-only-automation]]. For composites, health comes from kstatus or CEL `healthCheckExprs`, see [[findings/flux-tracks-composite-resources-through-its-inventory-and-kstatus-or-cel-health-checks-and-documents-no-owner-reference-recipe-or-kro-guidance]] and [[examples/flux2-issue-5855-kstatus-saw-crossplane-resources-without-a-ready-condition-as-ready-and-maintainers-recommended-an-observedgeneration-cel-expression]]. The docs were read on `main` on 2026-11-26. [[sources/research-gap-o2-flux-internals]]
+## OCIRepository as a source kind
+
+An OCIRepository is the source-controller kind for an OCI repository. It polls on a required interval, resolves `.spec.ref` (a tag, a semver range with an optional filter, or a digest, defaulting to `latest`) to a digest, and builds a new `.tar.gz` Artifact only when the digest changes. The Artifact revision is `<tag>@<digest>`, and the file is served in-cluster from `.status.artifact.url`, the same storage and HTTP serving described above. A spec change is handled at once and a registry change waits for the interval, or for a reconcile request. By default the controller extracts the first layer of the artifact, and `.spec.layerSelector` picks a layer by media type (for example a Helm chart layer) and either extracts it or copies the tarball unchanged. `.spec.ignore` and `.sourceignore` files use `.gitignore` syntax to drop files when the Artifact is built. The status reports `Reconciling`, `Ready`, `ArtifactInStorage`, `FetchFailed` and `SourceVerified` conditions and is compatible with [[entities/kstatus]]. See [[findings/an-ocirepository-follows-a-mutable-tag-by-resolved-digest-and-only-a-digest-reference-pins-the-artifact]] and [[findings/ocirepository-signature-verification-reruns-on-a-key-or-policy-change-but-not-on-a-rotation-of-the-public-sigstore-trust-roots]]. The page read does not describe how a Kustomization or HelmRelease consumes the Artifact. [[sources/flux-ocirepository-docs]]
