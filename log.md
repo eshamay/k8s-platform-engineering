@@ -622,3 +622,7 @@ todo.md t-20261126-a2e4 (open), which says to run bin/gh_links.py --check, is dr
 
 ## [2026-12-10] todo | done | t-20261126-38ff
 - marked done; outcome recorded
+
+## [2026-12-10] repair | Commit the Giant Swarm source page left out of seq 100
+- page: sources/giantswarm-argocd-to-flux
+- rationale: the seq 100 ingest commit (6b32c87) carried the raw file, example, index entry and event, but left the source page itself untracked. This commits the page unchanged.
