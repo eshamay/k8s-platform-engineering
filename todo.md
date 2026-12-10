@@ -47,7 +47,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - [#fix-the-missing-pull-request-number-and-process-wording-on-the-argo-cd-polling-finding](#fix-the-missing-pull-request-number-and-process-wording-on-the-argo-cd-polling-finding--status-open) — open
 - [#consolidate-and-promote-the-config-connector-dependency-graph-finding](#consolidate-and-promote-the-config-connector-dependency-graph-finding--status-open) — open
 - [#strengthen-or-narrow-the-forced-namespace-finalization-finding](#strengthen-or-narrow-the-forced-namespace-finalization-finding--status-open) — open
-- [#recheck-the-cluster-api-machinehealthcheck-short-circuit-finding-against-v1-15-0-final](#recheck-the-cluster-api-machinehealthcheck-short-circuit-finding-against-v1150-final--status-open) — open
 - [#promote-or-corroborate-the-kro-radar-rating-finding-and-add-the-eks-and-bex-co-details](#promote-or-corroborate-the-kro-radar-rating-finding-and-add-the-eks-and-bexco-details--status-open) — open
 - [#tighten-the-crossplane-v2-4-and-v2-5-memory-example](#tighten-the-crossplane-v24-and-v25-memory-example--status-open) — open
 - [#remove-evolution-wording-from-the-radius-and-score-sandbox-finding](#remove-evolution-wording-from-the-radius-and-score-sandbox-finding--status-open) — open
@@ -362,14 +361,6 @@ H2 slug is the anchor for each entry; refer to entries with `[[#slug]]`.
 - **What:** Repair [[findings/forcing-namespace-finalization-can-leave-orphan-objects-in-a-namespace-that-no-longer-exists-and-recreating-the-namespace-may-bring-them-back]]. The page is draft and rests on one practitioner statement with no condition for when orphans reappear.
 - **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-3-controller-and-operator-mechanics]] against the wiki, and the outputs draw on these pages.
 - **Acceptance:** A second source or an explicit single-source caveat and reproduction condition is added.
-- **Drafted by:** agent on 2026-11-26
-
-## Recheck the Cluster API MachineHealthCheck short-circuit finding against v1.15.0 final — status: open
-
-- **Id:** t-20261126-9ae0
-- **What:** Repair [[findings/the-cluster-api-machine-health-check-short-circuit-is-off-by-default-so-remediation-is-unbounded-until-a-threshold-is-set]]. The page is read at a release-candidate tag (v1.15.0-rc.0) and the final release is not confirmed by the sources.
-- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-3-controller-and-operator-mechanics]] against the wiki, and the outputs draw on these pages.
-- **Acceptance:** The page is confirmed or corrected against the final release.
 - **Drafted by:** agent on 2026-11-26
 
 ## Promote or corroborate the kro radar-rating finding and add the EKS and bex.co details — status: open
@@ -751,6 +742,16 @@ Done and dropped todos are archived in [[todo-archive]] (118 done, 2 dropped as 
 - **Acceptance:** Pages and outputs corrected or confirmed against the final release.
 - **Drafted by:** agent on 2026-11-26
 - **Outcome:** 2026-12-10: done. Cluster API v1.15.0 shipped on 2026-12-08 and its notes were ingested as [[sources/cluster-api-v1-15-0-release]] (seq 101). At the tag, ClusterTopology is beta and on by default, and the MachineHealthCheck short-circuit threshold still defaults to 100 percent, so it is off by default. Wiki pages were corrected, and the release-candidate finding is superseded. A follow-up todo lists the output paragraphs to check.
+- **Done by:** agent on 2026-12-10
+
+## Recheck the Cluster API MachineHealthCheck short-circuit finding against v1.15.0 final — status: done (2026-12-10)
+
+- **Id:** t-20261126-9ae0
+- **What:** Repair [[findings/the-cluster-api-machine-health-check-short-circuit-is-off-by-default-so-remediation-is-unbounded-until-a-threshold-is-set]]. The page is read at a release-candidate tag (v1.15.0-rc.0) and the final release is not confirmed by the sources.
+- **Why:** The output review of 2026-11-26 ([[findings/outputs-review-2026-11-26]]) found this while checking [[outputs/k8s-platform-rampup/part-3-controller-and-operator-mechanics]] against the wiki, and the outputs draw on these pages.
+- **Acceptance:** The page is confirmed or corrected against the final release.
+- **Drafted by:** agent on 2026-11-26
+- **Outcome:** 2026-12-10: done. The short-circuit finding was checked against the v1.15.0 tag through [[sources/cluster-api-v1-15-0-release]] (seq 101). The v1beta2 types and the health-checking guide at the tag still give `unhealthyLessThanOrEqualTo` a default of 100 percent, so the finding is confirmed for the final release.
 - **Done by:** agent on 2026-12-10
 
 ## Dropped
